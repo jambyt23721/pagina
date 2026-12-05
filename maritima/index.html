@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<!-- Archivo: index.html -->
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Global Maritime Logistics | NVOCC &amp; Freight Forwarder Internacional</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            navy: '#091a2b',
+            ocean: '#0284c7',
+            amberc: '#f59e0b',
+            canvas: '#f8fafc',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-[#f8fafc] text-[#091a2b] font-sans antialiased pt-16 sm:pt-20">
+
+  <header class="fixed top-0 inset-x-0 z-50 bg-[#091a2b]/95 backdrop-blur-md border-b border-white/10 shadow-lg">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" aria-label="Navegación principal">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <a href="index.html" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-lg bg-[#0284c7] flex items-center justify-center shadow-md group-hover:bg-[#f59e0b] transition-colors">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 17l2.5-5h13L21 17M5.5 12V7a1 1 0 011-1h11a1 1 0 011 1v5M12 6V3m-4 18c1.5 1 3 1 4 0s2.5-1 4 0m-12 0c1.5 1 3 1 4 0" />
+            </svg>
+          </div>
+          <div>
+            <span class="block text-white font-extrabold tracking-tight text-base sm:text-lg leading-none">GLOBAL MARITIME</span>
+            <span class="block text-[#f59e0b] text-[10px] sm:text-xs font-semibold tracking-widest uppercase mt-0.5">NVOCC · Ocean Freight</span>
+          </div>
+        </a>
+
+        <div class="hidden md:flex items-center gap-2">
+          <a href="index.html" aria-current="page" class="px-4 py-2 rounded-lg text-sm font-semibold text-white bg-[#0284c7] shadow-sm">
+            Inicio &amp; Operaciones
+          </a>
+          <a href="cargas.html" class="px-4 py-2 rounded-lg text-sm font-medium text-slate-200 hover:text-white hover:bg-white/10 transition-colors">
+            Cargas &amp; Flota
+          </a>
+          <a href="cotizacion.html" class="ml-2 px-5 py-2.5 rounded-lg text-sm font-bold text-[#091a2b] bg-[#f59e0b] hover:bg-amber-400 transition-colors shadow-md">
+            Cotización &amp; Aduanas
+          </a>
+        </div>
+
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          class="md:hidden inline-flex items-center justify-center p-2 rounded-lg text-slate-200 hover:text-white hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-[#0284c7]"
+          aria-controls="mobile-menu"
+          aria-expanded="false"
+          aria-label="Abrir menú de navegación"
+        >
+          <svg id="icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="icon-close" class="hidden w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="mobile-menu" class="hidden md:hidden pb-4 pt-2 border-t border-white/10 space-y-1">
+        <a href="index.html" aria-current="page" class="block px-4 py-2.5 rounded-lg text-sm font-semibold text-white bg-[#0284c7]">
+          Inicio &amp; Operaciones
+        </a>
+        <a href="cargas.html" class="block px-4 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:text-white hover:bg-white/10">
+          Cargas &amp; Flota
+        </a>
+        <a href="cotizacion.html" class="block px-4 py-2.5 rounded-lg text-sm font-bold text-[#091a2b] bg-[#f59e0b] mt-2">
+          Cotización &amp; Aduanas
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="relative bg-[#091a2b] text-white overflow-hidden">
+      <div class="absolute inset-0 opacity-20 bg-[radial-gradient(#0284c7_1px,transparent_1px)] [background-size:24px_24px]"></div>
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24 grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0284c7]/20 border border-[#0284c7]/40 text-sky-300 text-xs font-semibold uppercase tracking-wider">
+            <span class="w-2 h-2 rounded-full bg-[#f59e0b] animate-pulse"></span>
+            Licencia NVOCC · Freight Forwarder Global · FIATA &amp; OEA
+          </div>
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+            Exportación Marítima Global con <span class="text-[#f59e0b]">Precisión Portuaria</span>
+          </h1>
+          <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+            Gestionamos embarques internacionales FCL, LCL, carga proyecto OOG, mercancías peligrosas IMDG y cadena de frío Reefer con asignación garantizada de espacio en buque, despacho aduanal integral y emisión directa de Bill of Lading.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4 pt-2">
+            <a href="cotizacion.html" class="inline-flex items-center justify-center px-6 py-3.5 rounded-lg bg-[#f59e0b] hover:bg-amber-400 text-[#091a2b] font-bold text-sm sm:text-base shadow-lg transition-all">
+              Solicitar Tarifa Spot / Booking
+              <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </a>
+            <a href="cargas.html" class="inline-flex items-center justify-center px-6 py-3.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-sm sm:text-base transition-all">
+              Explorar Flota &amp; Equipos
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="bg-slate-900/80 border border-white/15 rounded-2xl p-6 shadow-2xl space-y-5">
+            <div class="flex items-center justify-between border-b border-white/10 pb-4">
+              <div>
+                <p class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Centro de Control Marítimo</p>
+                <h2 class="text-lg font-bold text-white">Estado Operativo en Tiempo Real</h2>
+              </div>
+              <span class="px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-300 text-xs font-bold border border-emerald-500/30">
+                OPERANDO 24/7
+              </span>
+            </div>
+            <div class="space-y-3 text-sm">
+              <div class="flex justify-between items-center p-3 rounded-lg bg-white/5 border border-white/5">
+                <span class="text-slate-300">Ventana Cut-Off Documental</span>
+                <span class="font-bold text-[#f59e0b]">48h pre-ETA</span>
+              </div>
+              <div class="flex justify-between items-center p-3 rounded-lg bg-white/5 border border-white/5">
+                <span class="text-slate-300">Transmisión SOLAS VGM</span>
+                <span class="font-bold text-sky-300">EDI / VERMAS Automático</span>
+              </div>
+              <div class="flex justify-between items-center p-3 rounded-lg bg-white/5 border border-white/5">
+                <span class="text-slate-300">Cobertura de Contratos Navieros</span>
+                <span class="font-bold text-white">Top 12 Líneas Mundiales</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-10">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+        <div class="bg-white rounded-xl p-5 sm:p-6 shadow-md border-t-4 border-[#0284c7]">
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Puertos Conectados</p>
+          <p class="text-2xl sm:text-3xl font-extrabold text-[#091a2b] mt-1">145+</p>
+          <p class="text-xs text-slate-600 mt-1">Terminales hubs y feeder globales</p>
+        </div>
+        <div class="bg-white rounded-xl p-5 sm:p-6 shadow-md border-t-4 border-[#f59e0b]">
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Cumplimiento de Zarpe</p>
+          <p class="text-2xl sm:text-3xl font-extrabold text-[#091a2b] mt-1">98.4%</p>
+          <p class="text-xs text-slate-600 mt-1">Confiabilidad de itinerario semanal</p>
+        </div>
+        <div class="bg-white rounded-xl p-5 sm:p-6 shadow-md border-t-4 border-[#091a2b]">
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Certificación IMO</p>
+          <p class="text-2xl sm:text-3xl font-extrabold text-[#091a2b] mt-1">Clases 1-9</p>
+          <p class="text-xs text-slate-600 mt-1">Auditoría IMDG, DGD y estiba segura</p>
+        </div>
+        <div class="bg-white rounded-xl p-5 sm:p-6 shadow-md border-t-4 border-[#0284c7]">
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Monitoreo AIS</p>
+          <p class="text-2xl sm:text-3xl font-extrabold text-[#091a2b] mt-1">24/7</p>
+          <p class="text-xs text-slate-600 mt-1">Telemetría satelital y alertas de ETA</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-[#0284c7]">Red Troncal Activa</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#091a2b] mt-1">Rutas Marítimas Troncales</h2>
+          <p class="text-slate-600 mt-2 max-w-2xl">
+            Salidas semanales fijas (Fixed-Day Weekly) con tiempos de tránsito optimizados y acuerdos directos en alianzas oceánicas.
+          </p>
+        </div>
+        <a href="cotizacion.html" class="text-sm font-bold text-[#0284c7] hover:text-[#091a2b] inline-flex items-center">
+          Consultar próximo zarpe &rarr;
+        </a>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <article class="bg-white rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-2.5 py-1 rounded-md bg-sky-50 text-[#0284c7] text-xs font-bold uppercase">América</span>
+              <span class="text-xs font-semibold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded">Zarpe Semanal</span>
+            </div>
+            <h3 class="text-lg font-bold text-[#091a2b] mb-3">Corredor Transamericano</h3>
+            <ul class="space-y-2.5 text-sm text-slate-600">
+              <li class="flex justify-between border-b border-slate-100 pb-1.5">
+                <span>Cartagena &rarr; Houston</span>
+                <span class="font-bold text-[#091a2b]">6 días</span>
+              </li>
+              <li class="flex justify-between border-b border-slate-100 pb-1.5">
+                <span>Callao &rarr; Manzanillo</span>
+                <span class="font-bold text-[#091a2b]">9 días</span>
+              </li>
+              <li class="flex justify-between">
+                <span>Santos &rarr; Savannah</span>
+                <span class="font-bold text-[#091a2b]">14 días</span>
+              </li>
+            </ul>
+          </div>
+          <p class="text-xs text-slate-500 mt-5 pt-3 border-t border-slate-100">Servicios directos FCL, LCL &amp; Reefer.</p>
+        </article>
+
+        <article class="bg-white rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-2.5 py-1 rounded-md bg-sky-50 text-[#0284c7] text-xs font-bold uppercase">Europa</span>
+              <span class="text-xs font-semibold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded">Alta Frecuencia</span>
+            </div>
+            <h3 class="text-lg font-bold text-[#091a2b] mb-3">Atlántico &amp; Mediterráneo</h3>
+            <ul class="space-y-2.5 text-sm text-slate-600">
+              <li class="flex justify-between border-b border-slate-100 pb-1.5">
+                <span>Veracruz &rarr; Róterdam</span>
+                <span class="font-bold text-[#091a2b]">16 días</span>
+              </li>
+              <li class="flex justify-between border-b border-slate-100 pb-1.5">
+                <span>Callao &rarr; Algeciras</span>
+                <span class="font-bold text-[#091a2b]">18 días</span>
+              </li>
+              <li class="flex justify-between">
+                <span>Santos &rarr; Hamburgo</span>
+                <span class="font-bold text-[#091a2b]">19 días</span>
+              </li>
+            </ul>
+          </div>
+          <p class="text-xs text-slate-500 mt-5 pt-3 border-t border-slate-100">Conexión intermodal barcaza/ferrocarril EU.</p>
+        </article>
+
+        <article class="bg-white rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-2.5 py-1 rounded-md bg-amber-50 text-amber-700 text-xs font-bold uppercase">Asia-Pacífico</span>
+              <span class="text-xs font-semibold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded">Express Loop</span>
+            </div>
+            <h3 class="text-lg font-bold text-[#091a2b] mb-3">Ruta Transpacífica</h3>
+            <ul class="space-y-2.5 text-sm text-slate-600">
+              <li class="flex justify-between border-b border-slate-100 pb-1.5">
+                <span>Manzanillo &rarr; Shanghái</span>
+                <span class="font-bold text-[#091a2b]">21 días</span>
+              </li>
+              <li class="flex justify-between border-b border-slate-100 pb-1.5">
+                <span>Chancay &rarr; Ningbo</span>
+                <span class="font-bold text-[#091a2b]">23 días</span>
+              </li>
+              <li class="flex justify-between">
+                <span>San Antonio &rarr; Busan</span>
+                <span class="font-bold text-[#091a2b]">26 días</span>
+              </li>
+            </ul>
+          </div>
+          <p class="text-xs text-slate-500 mt-5 pt-3 border-t border-slate-100">Prioridad para carga minera, agro y OOG.</p>
+        </article>
+
+        <article class="bg-white rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-2.5 py-1 rounded-md bg-amber-50 text-amber-700 text-xs font-bold uppercase">Medio Oriente</span>
+              <span class="text-xs font-semibold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded">Hub Jebel Ali</span>
+            </div>
+            <h3 class="text-lg font-bold text-[#091a2b] mb-3">Golfo Pérsico &amp; Mar Rojo</h3>
+            <ul class="space-y-2.5 text-sm text-slate-600">
+              <li class="flex justify-between border-b border-slate-100 pb-1.5">
+                <span>Algeciras &rarr; Jebel Ali</span>
+                <span class="font-bold text-[#091a2b]">15 días</span>
+              </li>
+              <li class="flex justify-between border-b border-slate-100 pb-1.5">
+                <span>Cartagena &rarr; Dammam</span>
+                <span class="font-bold text-[#091a2b]">29 días</span>
+              </li>
+              <li class="flex justify-between">
+                <span>Santos &rarr; Sohar</span>
+                <span class="font-bold text-[#091a2b]">27 días</span>
+              </li>
+            </ul>
+          </div>
+          <p class="text-xs text-slate-500 mt-5 pt-3 border-t border-slate-100">Especialistas en proyecto energético e ISO Tank.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="bg-[#091a2b] text-white py-14 sm:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-12">
+          <span class="text-xs font-bold uppercase tracking-widest text-[#f59e0b]">SOP Internacional</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold mt-2">Flujo Operativo de Exportación Paso a Paso</h2>
+          <p class="text-slate-300 mt-3 text-sm sm:text-base">
+            Control estricto desde el retiro de unidad vacía en depósito hasta la liberación documental en destino.
+          </p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="relative bg-white/5 border border-white/10 rounded-xl p-6">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-[#0284c7] text-white font-extrabold text-sm mb-4">01</span>
+            <h3 class="text-lg font-bold text-white mb-2">Booking y Posicionamiento</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Confirmación de reserva naviera (Booking Note), emisión de orden de retiro de equipo vacío (EIR), inspección IICL y posicionamiento oportuno en planta de carga.
+            </p>
+          </div>
+
+          <div class="relative bg-white/5 border border-white/10 rounded-xl p-6">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-[#0284c7] text-white font-extrabold text-sm mb-4">02</span>
+            <h3 class="text-lg font-bold text-white mb-2">Trincaje y Certificado SOLAS VGM</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Estiba técnica, trincaje certificado (lashing/chocking), colocación de precinto de alta seguridad ISO 17712 y pesaje oficial para emisión del VGM antes del cut-off físico.
+            </p>
+          </div>
+
+          <div class="relative bg-white/5 border border-white/10 rounded-xl p-6">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-[#0284c7] text-white font-extrabold text-sm mb-4">03</span>
+            <h3 class="text-lg font-bold text-white mb-2">Despacho Aduanal DUA / DAM</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Validación de partida arancelaria (HS Code), transmisión electrónica de la Declaración Aduanera de Exportación (DUA/DAM), gestión de canal de control y levante autorizado.
+            </p>
+          </div>
+
+          <div class="relative bg-white/5 border border-white/10 rounded-xl p-6">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-[#f59e0b] text-[#091a2b] font-extrabold text-sm mb-4">04</span>
+            <h3 class="text-lg font-bold text-white mb-2">Emisión de Bill of Lading</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Aprobación de matriz (Shipping Instructions), emisión de HBL/MBL tras el zarpe efectivo en modalidad Original, Express Release (Sea Waybill) o Telex Release.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-[#06121e] text-slate-300 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div>
+        <span class="text-white font-extrabold text-lg tracking-tight">GLOBAL MARITIME</span>
+        <p class="text-xs text-[#f59e0b] font-semibold uppercase tracking-widest mt-1">NVOCC · Freight Forwarder</p>
+        <p class="text-sm text-slate-400 mt-3">
+          Soluciones integrales de exportación marítima bajo estándares FIATA, SOLAS e IMDG.
+        </p>
+      </div>
+      <div>
+        <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-3">Navegación</h4>
+        <ul class="space-y-2 text-sm">
+          <li><a href="index.html" class="hover:text-[#f59e0b] transition-colors">Inicio &amp; Operaciones</a></li>
+          <li><a href="cargas.html" class="hover:text-[#f59e0b] transition-colors">Especialización de Cargas</a></li>
+          <li><a href="cotizacion.html" class="hover:text-[#f59e0b] transition-colors">Cotización &amp; Incoterms</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-3">Cumplimiento</h4>
+        <ul class="space-y-2 text-sm text-slate-400">
+          <li>Convenio SOLAS VGM</li>
+          <li>Código Marítimo IMDG</li>
+          <li>Incoterms® 2020 ICC</li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-3">Desk Exportaciones</h4>
+        <p class="text-sm text-slate-400">export.desk@globalmaritime.com</p>
+        <p class="text-sm text-slate-400 mt-1">Mesa AOG / Reefer 24/7</p>
+      </div>
+    </div>
+    <div class="border-t border-white/10 py-5 text-center text-xs text-slate-500">
+      &copy; 2026 Global Maritime Logistics S.A. Todos los derechos reservados.
+    </div>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('icon-open');
+    const iconClose = document.getElementById('icon-close');
+
+    menuBtn.addEventListener('click', () => {
+      const isExpanded = menuBtn.getAttribute('aria-expanded') === 'true';
+      menuBtn.setAttribute('aria-expanded', String(!isExpanded));
+      mobileMenu.classList.toggle('hidden');
+      iconOpen.classList.toggle('hidden');
+      iconClose.classList.toggle('hidden');
+    });
+  </script>
+</body>
+</html>

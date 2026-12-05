@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<!-- Archivo: cargas.html -->
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Especialización de Cargas &amp; Flota | Global Maritime Logistics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            navy: '#091a2b',
+            ocean: '#0284c7',
+            amberc: '#f59e0b',
+            canvas: '#f8fafc',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-[#f8fafc] text-[#091a2b] font-sans antialiased pt-16 sm:pt-20">
+
+  <header class="fixed top-0 inset-x-0 z-50 bg-[#091a2b]/95 backdrop-blur-md border-b border-white/10 shadow-lg">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" aria-label="Navegación principal">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <a href="index.html" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-lg bg-[#0284c7] flex items-center justify-center shadow-md group-hover:bg-[#f59e0b] transition-colors">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 17l2.5-5h13L21 17M5.5 12V7a1 1 0 011-1h11a1 1 0 011 1v5M12 6V3m-4 18c1.5 1 3 1 4 0s2.5-1 4 0m-12 0c1.5 1 3 1 4 0" />
+            </svg>
+          </div>
+          <div>
+            <span class="block text-white font-extrabold tracking-tight text-base sm:text-lg leading-none">GLOBAL MARITIME</span>
+            <span class="block text-[#f59e0b] text-[10px] sm:text-xs font-semibold tracking-widest uppercase mt-0.5">NVOCC · Ocean Freight</span>
+          </div>
+        </a>
+
+        <div class="hidden md:flex items-center gap-2">
+          <a href="index.html" class="px-4 py-2 rounded-lg text-sm font-medium text-slate-200 hover:text-white hover:bg-white/10 transition-colors">
+            Inicio &amp; Operaciones
+          </a>
+          <a href="cargas.html" aria-current="page" class="px-4 py-2 rounded-lg text-sm font-semibold text-white bg-[#0284c7] shadow-sm">
+            Cargas &amp; Flota
+          </a>
+          <a href="cotizacion.html" class="ml-2 px-5 py-2.5 rounded-lg text-sm font-bold text-[#091a2b] bg-[#f59e0b] hover:bg-amber-400 transition-colors shadow-md">
+            Cotización &amp; Aduanas
+          </a>
+        </div>
+
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          class="md:hidden inline-flex items-center justify-center p-2 rounded-lg text-slate-200 hover:text-white hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-[#0284c7]"
+          aria-controls="mobile-menu"
+          aria-expanded="false"
+          aria-label="Abrir menú de navegación"
+        >
+          <svg id="icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="icon-close" class="hidden w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="mobile-menu" class="hidden md:hidden pb-4 pt-2 border-t border-white/10 space-y-1">
+        <a href="index.html" class="block px-4 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:text-white hover:bg-white/10">
+          Inicio &amp; Operaciones
+        </a>
+        <a href="cargas.html" aria-current="page" class="block px-4 py-2.5 rounded-lg text-sm font-semibold text-white bg-[#0284c7]">
+          Cargas &amp; Flota
+        </a>
+        <a href="cotizacion.html" class="block px-4 py-2.5 rounded-lg text-sm font-bold text-[#091a2b] bg-[#f59e0b] mt-2">
+          Cotización &amp; Aduanas
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="bg-[#091a2b] text-white py-12 sm:py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <span class="text-xs font-bold uppercase tracking-widest text-[#f59e0b]">Ingeniería de Estiba &amp; Equipamiento</span>
+        <h1 class="text-3xl sm:text-4xl font-extrabold mt-2">Especialización de Cargas &amp; Flota</h1>
+        <p class="text-slate-300 mt-3 max-w-3xl text-sm sm:text-base">
+          Desde contenedores secos estándar hasta proyectos sobredimensionados Break Bulk, graneles líquidos en Flexitank/ISO Tank y mercancías reguladas por el Código IMDG.
+        </p>
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+        <div id="filter-buttons" class="flex flex-wrap gap-2.5" role="group" aria-label="Filtrar cargas por categoría">
+          <button type="button" data-filter="all" class="filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-[#091a2b] text-white border border-[#091a2b] transition-all">
+            Todas
+          </button>
+          <button type="button" data-filter="fcl-lcl" class="filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white text-[#091a2b] border border-slate-300 hover:border-[#0284c7] transition-all">
+            Contenedorizada FCL/LCL
+          </button>
+          <button type="button" data-filter="oog" class="filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white text-[#091a2b] border border-slate-300 hover:border-[#0284c7] transition-all">
+            Sobredimensionada &amp; Proyecto OOG
+          </button>
+          <button type="button" data-filter="graneles" class="filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white text-[#091a2b] border border-slate-300 hover:border-[#0284c7] transition-all">
+            Graneles &amp; Líquidos
+          </button>
+          <button type="button" data-filter="imo-reefer" class="filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white text-[#091a2b] border border-slate-300 hover:border-[#0284c7] transition-all">
+            Peligrosa IMO &amp; Reefer
+          </button>
+        </div>
+        <p class="text-xs font-semibold text-slate-500">
+          Mostrando <span id="cargo-count" class="text-[#0284c7] font-bold">6</span> categorías operativas
+        </p>
+      </div>
+
+      <div id="cargo-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <article data-category="fcl-lcl" class="cargo-card bg-white rounded-xl border border-slate-200 shadow-sm hover:shadow-lg transition-all p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-2.5 py-1 rounded bg-sky-50 text-[#0284c7] text-xs font-bold uppercase">FCL / LCL</span>
+              <span class="text-xs font-semibold text-slate-400">20'DV · 40'DV · 40'HC</span>
+            </div>
+            <h2 class="text-xl font-bold text-[#091a2b] mb-2">Carga General Seca</h2>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+              Transporte de mercancía paletizada, cajas, big bags y maquinaria ligera en contenedores cerrados exclusivos (FCL) o consolidados semanales (LCL) con tarifas por m³ o tonelada.
+            </p>
+            <ul class="text-xs text-slate-600 space-y-1.5 border-t border-slate-100 pt-3">
+              <li><strong class="text-[#091a2b]">Seguridad:</strong> Bolsas de aire (dunnage bags) y mallas anti-corrimiento.</li>
+              <li><strong class="text-[#091a2b]">Cobertura:</strong> Desconsolidación directa en almacén fiscal (CFS).</li>
+            </ul>
+          </div>
+          <a href="cotizacion.html" class="mt-5 inline-flex items-center text-xs font-bold uppercase tracking-wider text-[#0284c7] hover:text-[#f59e0b]">
+            Cotizar embarque FCL/LCL &rarr;
+          </a>
+        </article>
+
+        <article data-category="imo-reefer" class="cargo-card bg-white rounded-xl border border-slate-200 shadow-sm hover:shadow-lg transition-all p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-2.5 py-1 rounded bg-cyan-50 text-cyan-700 text-xs font-bold uppercase">Reefer · Cadena Frío</span>
+              <span class="text-xs font-semibold text-slate-400">-30°C a +30°C</span>
+            </div>
+            <h2 class="text-xl font-bold text-[#091a2b] mb-2">Carga Refrigerada (Reefer)</h2>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+              Contenedores activos de 20'RF y 40'HRF con Atmósfera Controlada (CA), control de humedad, ventilación ajustable y monitoreo satelital remoto para perecederos y farma.
+            </p>
+            <ul class="text-xs text-slate-600 space-y-1.5 border-t border-slate-100 pt-3">
+              <li><strong class="text-[#091a2b]">Protocolo:</strong> Inspección Pre-Trip (PTI), Genset y data loggers USB.</li>
+              <li><strong class="text-[#091a2b]">Tratamiento:</strong> Cold Treatment USDA / SENASA certificado.</li>
+            </ul>
+          </div>
+          <a href="cotizacion.html" class="mt-5 inline-flex items-center text-xs font-bold uppercase tracking-wider text-[#0284c7] hover:text-[#f59e0b]">
+            Reservar equipo Reefer &rarr;
+          </a>
+        </article>
+
+        <article data-category="oog" class="cargo-card bg-white rounded-xl border border-slate-200 shadow-sm hover:shadow-lg transition-all p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-2.5 py-1 rounded bg-amber-50 text-amber-700 text-xs font-bold uppercase">Proyecto / OOG</span>
+              <span class="text-xs font-semibold text-slate-400">Flat Rack · Open Top</span>
+            </div>
+            <h2 class="text-xl font-bold text-[#091a2b] mb-2">Carga Proyecto / Break Bulk</h2>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+              Embarques fuera de medida (Out of Gauge) y carga suelta pesada (Heavy Lift): turbinas, transformadores, calderas y estructuras metálicas en Flat Rack, Open Top o cubierta.
+            </p>
+            <ul class="text-xs text-slate-600 space-y-1.5 border-t border-slate-100 pt-3">
+              <li><strong class="text-[#091a2b]">Ingeniería:</strong> Planos de estiba 3D, eslingas certificadas y surveyor marino.</li>
+              <li><strong class="text-[#091a2b]">Operativa:</strong> Carga directa bajo gancho (Hook-to-Hook).</li>
+            </ul>
+          </div>
+          <a href="cotizacion.html" class="mt-5 inline-flex items-center text-xs font-bold uppercase tracking-wider text-[#0284c7] hover:text-[#f59e0b]">
+            Evaluar factibilidad OOG &rarr;
+          </a>
+        </article>
+
+        <article data-category="imo-reefer" class="cargo-card bg-white rounded-xl border border-slate-200 shadow-sm hover:shadow-lg transition-all p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-2.5 py-1 rounded bg-red-50 text-red-700 text-xs font-bold uppercase">IMO · IMDG</span>
+              <span class="text-xs font-semibold text-slate-400">Clases 1 a 9</span>
+            </div>
+            <h2 class="text-xl font-bold text-[#091a2b] mb-2">Mercancías Peligrosas (Código IMDG)</h2>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+              Gestión normativa integral para químicos, baterías de litio, gases, inflamables y corrosivos (Clases 1–9) cumpliendo segregación a bordo y normativa portuaria internacional.
+            </p>
+            <ul class="text-xs text-slate-600 space-y-1.5 border-t border-slate-100 pt-3">
+              <li><strong class="text-[#091a2b]">Documentación:</strong> Revisión de MSDS, DGD, Número UN y Grupo de Embalaje.</li>
+              <li><strong class="text-[#091a2b]">Etiquetado:</strong> Rótulos IMO reglamentarios en 4 caras del contenedor.</li>
+            </ul>
+          </div>
+          <a href="cotizacion.html" class="mt-5 inline-flex items-center text-xs font-bold uppercase tracking-wider text-[#0284c7] hover:text-[#f59e0b]">
+            Solicitar aprobación IMO &rarr;
+          </a>
+        </article>
+
+        <article data-category="graneles" class="cargo-card bg-white rounded-xl border border-slate-200 shadow-sm hover:shadow-lg transition-all p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-2.5 py-1 rounded bg-emerald-50 text-emerald-700 text-xs font-bold uppercase">Graneles &amp; Líquidos</span>
+              <span class="text-xs font-semibold text-slate-400">ISO Tank · Supramax</span>
+            </div>
+            <h2 class="text-xl font-bold text-[#091a2b] mb-2">Graneles Sólidos y Líquidos</h2>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+              Transporte de líquidos grado alimenticio o químico en Flexitanks (hasta 24,000 L) e ISO Tanks T11/T75, además de fletamento (Chartering) en buques graneleros Supramax/Handymax.
+            </p>
+            <ul class="text-xs text-slate-600 space-y-1.5 border-t border-slate-100 pt-3">
+              <li><strong class="text-[#091a2b]">Líquidos:</strong> Válvula de descarga inferior, manta calefactora y certificado limpio.</li>
+              <li><strong class="text-[#091a2b]">Sólidos:</strong> Minerales, concentrados, granos y fertilizantes a granel.</li>
+            </ul>
+          </div>
+          <a href="cotizacion.html" class="mt-5 inline-flex items-center text-xs font-bold uppercase tracking-wider text-[#0284c7] hover:text-[#f59e0b]">
+            Cotizar granel / ISO Tank &rarr;
+          </a>
+        </article>
+
+        <article data-category="oog" class="cargo-card bg-white rounded-xl border border-slate-200 shadow-sm hover:shadow-lg transition-all p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-2.5 py-1 rounded bg-amber-50 text-amber-700 text-xs font-bold uppercase">Ro-Ro · Vehicular</span>
+              <span class="text-xs font-semibold text-slate-400">Autopropulsado / MAFI</span>
+            </div>
+            <h2 class="text-xl font-bold text-[#091a2b] mb-2">Carga Rodante (Ro-Ro)</h2>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+              Embarque Roll-on/Roll-off en buques Car Carrier y Con-Ro para flotas automotrices, camiones mineros, maquinaria agrícola amarilla y cargas estáticas sobre plataformas MAFI.
+            </p>
+            <ul class="text-xs text-slate-600 space-y-1.5 border-t border-slate-100 pt-3">
+              <li><strong class="text-[#091a2b]">Protección:</strong> Estiba bajo cubierta climatizada sin exposición salina.</li>
+              <li><strong class="text-[#091a2b]">Rampa:</strong> Capacidad de rampa popa hasta 150 toneladas métricas.</li>
+            </ul>
+          </div>
+          <a href="cotizacion.html" class="mt-5 inline-flex items-center text-xs font-bold uppercase tracking-wider text-[#0284c7] hover:text-[#f59e0b]">
+            Cotizar espacio Ro-Ro &rarr;
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 sm:pb-24">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-md overflow-hidden">
+        <div class="bg-[#091a2b] text-white px-6 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-[#f59e0b]">Especificaciones Técnicas ISO</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold">Tabla Comparativa de Equipamiento Estándar</h2>
+          </div>
+          <span class="text-xs text-slate-300">Valores referenciales sujetos a serie de naviera</span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-100 text-[#091a2b] text-xs uppercase tracking-wider border-b border-slate-200">
+                <th class="py-4 px-5 font-bold">Tipo de Equipo</th>
+                <th class="py-4 px-5 font-bold">Dimensiones Internas (L × A × H)</th>
+                <th class="py-4 px-5 font-bold">Capacidad Cúbica</th>
+                <th class="py-4 px-5 font-bold">Carga Útil Máx. (Payload)</th>
+                <th class="py-4 px-5 font-bold">Aplicación Principal</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 text-sm">
+              <tr class="hover:bg-slate-50 transition-colors">
+                <td class="py-4 px-5 font-bold text-[#091a2b]">20'DV <span class="block text-xs font-normal text-slate-500">Dry Van Estándar</span></td>
+                <td class="py-4 px-5 font-mono text-xs sm:text-sm">5,898 × 2,352 × 2,393 mm</td>
+                <td class="py-4 px-5 font-semibold text-[#0284c7]">33.2 m³</td>
+                <td class="py-4 px-5 font-bold text-[#091a2b]">28,200 kg</td>
+                <td class="py-4 px-5 text-slate-600">Carga seca pesada / alta densidad</td>
+              </tr>
+              <tr class="hover:bg-slate-50 transition-colors">
+                <td class="py-4 px-5 font-bold text-[#091a2b]">40'DV <span class="block text-xs font-normal text-slate-500">Dry Van Estándar</span></td>
+                <td class="py-4 px-5 font-mono text-xs sm:text-sm">12,032 × 2,352 × 2,393 mm</td>
+                <td class="py-4 px-5 font-semibold text-[#0284c7]">67.7 m³</td>
+                <td class="py-4 px-5 font-bold text-[#091a2b]">26,600 kg</td>
+                <td class="py-4 px-5 text-slate-600">Mercancía general voluminosa</td>
+              </tr>
+              <tr class="hover:bg-slate-50 transition-colors">
+                <td class="py-4 px-5 font-bold text-[#091a2b]">40'HC <span class="block text-xs font-normal text-slate-500">High Cube</span></td>
+                <td class="py-4 px-5 font-mono text-xs sm:text-sm">12,032 × 2,352 × 2,698 mm</td>
+                <td class="py-4 px-5 font-semibold text-[#0284c7]">76.3 m³</td>
+                <td class="py-4 px-5 font-bold text-[#091a2b]">26,480 kg</td>
+                <td class="py-4 px-5 text-slate-600">Estiba alta, palets remontados</td>
+              </tr>
+              <tr class="hover:bg-slate-50 transition-colors">
+                <td class="py-4 px-5 font-bold text-[#091a2b]">40'RF <span class="block text-xs font-normal text-slate-500">High Cube Reefer</span></td>
+                <td class="py-4 px-5 font-mono text-xs sm:text-sm">11,584 × 2,294 × 2,544 mm</td>
+                <td class="py-4 px-5 font-semibold text-[#0284c7]">67.5 m³</td>
+                <td class="py-4 px-5 font-bold text-[#091a2b]">29,150 kg</td>
+                <td class="py-4 px-5 text-slate-600">Perecederos, congelados y farma</td>
+              </tr>
+              <tr class="hover:bg-slate-50 transition-colors">
+                <td class="py-4 px-5 font-bold text-[#091a2b]">40'Flat Rack <span class="block text-xs font-normal text-slate-500">Plataforma / Cabezales Abatibles</span></td>
+                <td class="py-4 px-5 font-mono text-xs sm:text-sm">12,060 × 2,420 × 1,955 mm</td>
+                <td class="py-4 px-5 font-semibold text-[#f59e0b]">Abierto (OOG)</td>
+                <td class="py-4 px-5 font-bold text-[#091a2b]">40,000 kg</td>
+                <td class="py-4 px-5 text-slate-600">Maquinaria sobredimensionada</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-[#06121e] text-slate-300 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div>
+        <span class="text-white font-extrabold text-lg tracking-tight">GLOBAL MARITIME</span>
+        <p class="text-xs text-[#f59e0b] font-semibold uppercase tracking-widest mt-1">NVOCC · Freight Forwarder</p>
+        <p class="text-sm text-slate-400 mt-3">
+          Soluciones integrales de exportación marítima bajo estándares FIATA, SOLAS e IMDG.
+        </p>
+      </div>
+      <div>
+        <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-3">Navegación</h4>
+        <ul class="space-y-2 text-sm">
+          <li><a href="index.html" class="hover:text-[#f59e0b] transition-colors">Inicio &amp; Operaciones</a></li>
+          <li><a href="cargas.html" class="hover:text-[#f59e0b] transition-colors">Especialización de Cargas</a></li>
+          <li><a href="cotizacion.html" class="hover:text-[#f59e0b] transition-colors">Cotización &amp; Incoterms</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-3">Cumplimiento</h4>
+        <ul class="space-y-2 text-sm text-slate-400">
+          <li>Convenio SOLAS VGM</li>
+          <li>Código Marítimo IMDG</li>
+          <li>Incoterms® 2020 ICC</li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-3">Desk Exportaciones</h4>
+        <p class="text-sm text-slate-400">export.desk@globalmaritime.com</p>
+        <p class="text-sm text-slate-400 mt-1">Mesa AOG / Reefer 24/7</p>
+      </div>
+    </div>
+    <div class="border-t border-white/10 py-5 text-center text-xs text-slate-500">
+      &copy; 2026 Global Maritime Logistics S.A. Todos los derechos reservados.
+    </div>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('icon-open');
+    const iconClose = document.getElementById('icon-close');
+
+    menuBtn.addEventListener('click', () => {
+      const isExpanded = menuBtn.getAttribute('aria-expanded') === 'true';
+      menuBtn.setAttribute('aria-expanded', String(!isExpanded));
+      mobileMenu.classList.toggle('hidden');
+      iconOpen.classList.toggle('hidden');
+      iconClose.classList.toggle('hidden');
+    });
+
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const cargoCards = document.querySelectorAll('.cargo-card');
+    const cargoCount = document.getElementById('cargo-count');
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const selected = btn.dataset.filter;
+
+        filterBtns.forEach((b) => {
+          b.classList.remove('bg-[#091a2b]', 'text-white', 'border-[#091a2b]');
+          b.classList.add('bg-white', 'text-[#091a2b]', 'border-slate-300');
+        });
+        btn.classList.remove('bg-white', 'text-[#091a2b]', 'border-slate-300');
+        btn.classList.add('bg-[#091a2b]', 'text-white', 'border-[#091a2b]');
+
+        let visibleCount = 0;
+        cargoCards.forEach((card) => {
+          const matches = selected === 'all' || card.dataset.category === selected;
+          card.classList.toggle('hidden', !matches);
+          if (matches) visibleCount++;
+        });
+
+        cargoCount.textContent = String(visibleCount);
+      });
+    });
+  </script>
+</body>
+</html>
