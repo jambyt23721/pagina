@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<!-- Archivo: musica80s/generos.html -->
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Géneros, Íconos &amp; Discografía | NEON WAVE 80s</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@500;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Orbitron', 'sans-serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            void: '#090514',
+            plum: '#160d2b',
+            neonpink: '#ff007f',
+            neoncyan: '#00f0ff',
+            arcade: '#fcee09',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-[#090514] text-slate-100 font-sans antialiased pt-16 sm:pt-20 selection:bg-[#ff007f] selection:text-white">
+
+  <header class="fixed top-0 inset-x-0 z-50 bg-[#090514]/90 backdrop-blur-md border-b border-[#ff007f]/40 shadow-[0_0_25px_rgba(255,0,127,0.2)]">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" aria-label="Navegación principal">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <a href="index.html" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-[#ff007f] to-[#00f0ff] flex items-center justify-center shadow-[0_0_15px_rgba(0,240,255,0.45)] group-hover:scale-105 transition-transform">
+            <svg class="w-6 h-6 text-[#090514]" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z" />
+            </svg>
+          </div>
+          <div>
+            <span class="block font-display font-black text-base sm:text-lg tracking-wider text-white">NEON WAVE <span class="text-[#00f0ff]">80s</span></span>
+            <span class="block text-[10px] font-semibold uppercase tracking-[0.25em] text-[#fcee09]">Archivo Sonoro 1980–1989</span>
+          </div>
+        </a>
+
+        <div class="hidden md:flex items-center gap-2">
+          <a href="index.html" class="px-4 py-2 rounded-lg text-sm font-display font-semibold uppercase tracking-wider text-slate-200 hover:text-[#00f0ff] hover:bg-[#160d2b] transition-colors">
+            Inicio &amp; MTV
+          </a>
+          <a href="generos.html" aria-current="page" class="px-4 py-2 rounded-lg text-sm font-display font-bold uppercase tracking-wider bg-[#ff007f] text-white shadow-[0_0_15px_rgba(255,0,127,0.5)]">
+            Géneros &amp; Discos
+          </a>
+          <a href="radiorockola.html" class="ml-2 px-5 py-2.5 rounded-lg text-sm font-display font-bold uppercase tracking-wider bg-[#fcee09] text-[#090514] hover:bg-[#00f0ff] transition-colors shadow-[0_0_15px_rgba(252,238,9,0.4)]">
+            Rockola &amp; Club
+          </a>
+        </div>
+
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          class="md:hidden inline-flex items-center justify-center p-2 rounded-lg text-[#00f0ff] hover:bg-[#160d2b] focus:outline-none focus:ring-2 focus:ring-[#ff007f]"
+          aria-controls="mobile-menu"
+          aria-expanded="false"
+          aria-label="Abrir menú de navegación"
+        >
+          <svg id="icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="icon-close" class="hidden w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="mobile-menu" class="hidden md:hidden pb-4 pt-2 border-t border-[#ff007f]/30 space-y-1.5">
+        <a href="index.html" class="block px-4 py-2.5 rounded-lg text-xs font-display font-semibold uppercase tracking-wider text-slate-200 hover:bg-[#160d2b] hover:text-[#00f0ff]">
+          Inicio &amp; MTV
+        </a>
+        <a href="generos.html" aria-current="page" class="block px-4 py-2.5 rounded-lg text-xs font-display font-bold uppercase tracking-wider bg-[#ff007f] text-white">
+          Géneros &amp; Discos
+        </a>
+        <a href="radiorockola.html" class="block px-4 py-2.5 rounded-lg text-xs font-display font-bold uppercase tracking-wider bg-[#fcee09] text-[#090514] mt-2">
+          Rockola &amp; Club
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="bg-gradient-to-r from-[#160d2b] to-[#090514] border-b border-[#00f0ff]/30 py-12 sm:py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <span class="text-xs font-display font-bold uppercase tracking-widest text-[#fcee09]">Enciclopedia Sonora 1980–1989</span>
+        <h1 class="font-display text-3xl sm:text-4xl font-black text-white mt-2">Géneros, Íconos &amp; Discografía</h1>
+        <p class="text-slate-300 mt-3 max-w-3xl text-sm sm:text-base">
+          Explora los movimientos que moldearon la década: desde la elegancia electrónica de Londres y el Italo-Disco europeo hasta el auge masivo del Rock en tu Idioma.
+        </p>
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+        <div id="genre-filters" class="flex flex-wrap gap-2.5" role="group" aria-label="Filtrar por subgénero musical">
+          <button type="button" data-filter="all" class="genre-btn px-4 py-2 rounded-lg text-xs font-display font-bold uppercase tracking-wider bg-[#ff007f] text-white border border-[#ff007f] shadow-[0_0_12px_rgba(255,0,127,0.4)] transition-all">
+            Todos
+          </button>
+          <button type="button" data-filter="synthpop" class="genre-btn px-4 py-2 rounded-lg text-xs font-display font-bold uppercase tracking-wider bg-[#160d2b] text-slate-200 border border-white/15 hover:border-[#00f0ff] transition-all">
+            Synth-Pop &amp; New Wave
+          </button>
+          <button type="button" data-filter="rock" class="genre-btn px-4 py-2 rounded-lg text-xs font-display font-bold uppercase tracking-wider bg-[#160d2b] text-slate-200 border border-white/15 hover:border-[#00f0ff] transition-all">
+            Hard Rock &amp; Glam Metal
+          </button>
+          <button type="button" data-filter="pop-dance" class="genre-btn px-4 py-2 rounded-lg text-xs font-display font-bold uppercase tracking-wider bg-[#160d2b] text-slate-200 border border-white/15 hover:border-[#00f0ff] transition-all">
+            Pop &amp; Dance
+          </button>
+          <button type="button" data-filter="rock-es" class="genre-btn px-4 py-2 rounded-lg text-xs font-display font-bold uppercase tracking-wider bg-[#160d2b] text-slate-200 border border-white/15 hover:border-[#00f0ff] transition-all">
+            Rock en Español
+          </button>
+        </div>
+        <p class="text-xs font-display text-slate-400">
+          Mostrando <span id="genre-count" class="text-[#00f0ff] font-bold">6</span> movimientos musicales
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <article data-genre="synthpop" class="genre-card bg-[#160d2b] rounded-xl border border-[#00f0ff]/40 p-6 shadow-lg flex flex-col justify-between hover:border-[#00f0ff] transition-all">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-2.5 py-1 rounded bg-[#00f0ff]/15 text-[#00f0ff] text-[11px] font-display font-bold uppercase">Synth-Pop / New Wave</span>
+              <span class="text-xs font-mono text-[#fcee09]">1980–1986</span>
+            </div>
+            <h2 class="font-display text-xl font-bold text-white mb-2">Arquitectos del Sintetizador</h2>
+            <p class="text-sm text-slate-300 leading-relaxed mb-4">
+              Melodías cristalinas construidas sobre secuenciadores analógicos, cajas de ritmo electrónicas y estética vanguardista heredada del Reino Unido y Escandinavia.
+            </p>
+            <div class="border-t border-white/10 pt-3 text-xs space-y-1.5">
+              <p><strong class="text-[#00f0ff]">Íconos:</strong> Depeche Mode, Duran Duran, A-ha</p>
+              <p class="text-slate-400"><strong class="text-white">Sonido clave:</strong> Roland Juno-106, Fairlight CMI y bajos arpegiados.</p>
+            </div>
+          </div>
+        </article>
+
+        <article data-genre="pop-dance" class="genre-card bg-[#160d2b] rounded-xl border border-[#ff007f]/40 p-6 shadow-lg flex flex-col justify-between hover:border-[#ff007f] transition-all">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-2.5 py-1 rounded bg-[#ff007f]/15 text-[#ff007f] text-[11px] font-display font-bold uppercase">Pop &amp; Dance</span>
+              <span class="text-xs font-mono text-[#fcee09]">1982–1989</span>
+            </div>
+            <h2 class="font-display text-xl font-bold text-white mb-2">King &amp; Queen of Pop</h2>
+            <p class="text-sm text-slate-300 leading-relaxed mb-4">
+              La tríada suprema que rompió récords planetarios al fusionar funk, R&amp;B, rock y música dance con coreografías legendarias y giras de estadio.
+            </p>
+            <div class="border-t border-white/10 pt-3 text-xs space-y-1.5">
+              <p><strong class="text-[#ff007f]">Íconos:</strong> Michael Jackson, Madonna, Prince</p>
+              <p class="text-slate-400"><strong class="text-white">Sonido clave:</strong> Producción de Quincy Jones, LinnDrum LM-1 y bajo synth.</p>
+            </div>
+          </div>
+        </article>
+
+        <article data-genre="rock" class="genre-card bg-[#160d2b] rounded-xl border border-[#fcee09]/40 p-6 shadow-lg flex flex-col justify-between hover:border-[#fcee09] transition-all">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-2.5 py-1 rounded bg-[#fcee09]/15 text-[#fcee09] text-[11px] font-display font-bold uppercase">Hard Rock &amp; Glam</span>
+              <span class="text-xs font-mono text-[#00f0ff]">1984–1989</span>
+            </div>
+            <h2 class="font-display text-xl font-bold text-white mb-2">Arena Rock &amp; Glam Metal</h2>
+            <p class="text-sm text-slate-300 leading-relaxed mb-4">
+              Riffs incandescentes, coros monumentales para estadios repletos, solos de virtuosismo eléctrico y la explosión visual del Sunset Strip de Los Ángeles.
+            </p>
+            <div class="border-t border-white/10 pt-3 text-xs space-y-1.5">
+              <p><strong class="text-[#fcee09]">Íconos:</strong> Queen, Bon Jovi, Guns N' Roses</p>
+              <p class="text-slate-400"><strong class="text-white">Sonido clave:</strong> Amplificadores Marshall JCM800 y baterías con reverb gated.</p>
+            </div>
+          </div>
+        </article>
+
+        <article data-genre="rock" class="genre-card bg-[#160d2b] rounded-xl border border-[#00f0ff]/40 p-6 shadow-lg flex flex-col justify-between hover:border-[#00f0ff] transition-all">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-2.5 py-1 rounded bg-[#00f0ff]/15 text-[#00f0ff] text-[11px] font-display font-bold uppercase">Post-Punk &amp; Alt Rock</span>
+              <span class="text-xs font-mono text-[#fcee09]">1980–1989</span>
+            </div>
+            <h2 class="font-display text-xl font-bold text-white mb-2">Post-Punk &amp; Rock Alternativo</h2>
+            <p class="text-sm text-slate-300 leading-relaxed mb-4">
+              Atmósferas introspectivas, guitarras bañadas en chorus y delay, y letras épicas que evolucionaron desde clubes universitarios hasta llenar arenas globales.
+            </p>
+            <div class="border-t border-white/10 pt-3 text-xs space-y-1.5">
+              <p><strong class="text-[#00f0ff]">Íconos:</strong> The Cure, U2, Tears for Fears</p>
+              <p class="text-slate-400"><strong class="text-white">Sonido clave:</strong> Guitarras con efecto delay rítmico y bajos melódicos.</p>
+            </div>
+          </div>
+        </article>
+
+        <article data-genre="pop-dance" class="genre-card bg-[#160d2b] rounded-xl border border-[#ff007f]/40 p-6 shadow-lg flex flex-col justify-between hover:border-[#ff007f] transition-all">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-2.5 py-1 rounded bg-[#ff007f]/15 text-[#ff007f] text-[11px] font-display font-bold uppercase">Italo-Disco &amp; Hi-NRG</span>
+              <span class="text-xs font-mono text-[#fcee09]">1983–1987</span>
+            </div>
+            <h2 class="font-display text-xl font-bold text-white mb-2">Fiebre Nocturna Europea</h2>
+            <p class="text-sm text-slate-300 leading-relaxed mb-4">
+              Ritmos acelerados de 120 a 135 BPM, estribillos contagiosos en falsete y sintetizadores futuristas diseñados para dominar las pistas de baile discotequeras.
+            </p>
+            <div class="border-t border-white/10 pt-3 text-xs space-y-1.5">
+              <p><strong class="text-[#ff007f]">Íconos:</strong> Modern Talking, Laura Branigan</p>
+              <p class="text-slate-400"><strong class="text-white">Sonido clave:</strong> Secuencias octavadas de bajo, vocoders y maxisencillos 12".</p>
+            </div>
+          </div>
+        </article>
+
+        <article data-genre="rock-es" class="genre-card bg-[#160d2b] rounded-xl border border-[#fcee09]/40 p-6 shadow-lg flex flex-col justify-between hover:border-[#fcee09] transition-all">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-2.5 py-1 rounded bg-[#fcee09]/15 text-[#fcee09] text-[11px] font-display font-bold uppercase">Rock en Español</span>
+              <span class="text-xs font-mono text-[#00f0ff]">1984–1989</span>
+            </div>
+            <h2 class="font-display text-xl font-bold text-white mb-2">Rock en tu Idioma</h2>
+            <p class="text-sm text-slate-300 leading-relaxed mb-4">
+              El despertar continental desde Buenos Aires, Madrid y Ciudad de México que consolidó un lenguaje propio entre el new wave, el pop rock y la energía juvenil.
+            </p>
+            <div class="border-t border-white/10 pt-3 text-xs space-y-1.5">
+              <p><strong class="text-[#fcee09]">Íconos:</strong> Soda Stereo, Hombres G, Miguel Mateos</p>
+              <p class="text-slate-400"><strong class="text-white">Sonido clave:</strong> Guitarras chorus de Cerati, estribillos pop y teclados new wave.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 sm:pb-24">
+      <div class="bg-[#160d2b] rounded-2xl border border-[#ff007f]/40 overflow-hidden shadow-2xl">
+        <div class="bg-[#090514] px-6 py-5 border-b border-[#00f0ff]/30 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-display font-bold uppercase tracking-widest text-[#fcee09]">Discografía Esencial</span>
+            <h2 class="font-display text-xl sm:text-2xl font-black text-white">Álbumes Históricos de los 80</h2>
+          </div>
+          <span class="text-xs text-[#00f0ff] font-mono">Cifras estimadas de ventas globales</span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-[#090514]/80 text-[#00f0ff] font-display text-xs uppercase tracking-wider border-b border-white/10">
+                <th class="py-4 px-5">Álbum</th>
+                <th class="py-4 px-5">Artista</th>
+                <th class="py-4 px-5">Año</th>
+                <th class="py-4 px-5">Ventas Estimadas</th>
+                <th class="py-4 px-5">Sencillo Principal</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-white/10 text-sm">
+              <tr class="hover:bg-white/5 transition-colors">
+                <td class="py-4 px-5 font-bold text-white">Thriller</td>
+                <td class="py-4 px-5 text-slate-200">Michael Jackson</td>
+                <td class="py-4 px-5 font-mono text-[#00f0ff]">1982</td>
+                <td class="py-4 px-5 font-bold text-[#fcee09]">~70 millones</td>
+                <td class="py-4 px-5 text-slate-300">Billie Jean</td>
+              </tr>
+              <tr class="hover:bg-white/5 transition-colors">
+                <td class="py-4 px-5 font-bold text-white">Appetite for Destruction</td>
+                <td class="py-4 px-5 text-slate-200">Guns N' Roses</td>
+                <td class="py-4 px-5 font-mono text-[#00f0ff]">1987</td>
+                <td class="py-4 px-5 font-bold text-[#fcee09]">~30 millones</td>
+                <td class="py-4 px-5 text-slate-300">Sweet Child o' Mine</td>
+              </tr>
+              <tr class="hover:bg-white/5 transition-colors">
+                <td class="py-4 px-5 font-bold text-white">Slippery When Wet</td>
+                <td class="py-4 px-5 text-slate-200">Bon Jovi</td>
+                <td class="py-4 px-5 font-mono text-[#00f0ff]">1986</td>
+                <td class="py-4 px-5 font-bold text-[#fcee09]">~28 millones</td>
+                <td class="py-4 px-5 text-slate-300">Livin' on a Prayer</td>
+              </tr>
+              <tr class="hover:bg-white/5 transition-colors">
+                <td class="py-4 px-5 font-bold text-white">Purple Rain</td>
+                <td class="py-4 px-5 text-slate-200">Prince &amp; The Revolution</td>
+                <td class="py-4 px-5 font-mono text-[#00f0ff]">1984</td>
+                <td class="py-4 px-5 font-bold text-[#fcee09]">~25 millones</td>
+                <td class="py-4 px-5 text-slate-300">When Doves Cry</td>
+              </tr>
+              <tr class="hover:bg-white/5 transition-colors">
+                <td class="py-4 px-5 font-bold text-white">The Joshua Tree</td>
+                <td class="py-4 px-5 text-slate-200">U2</td>
+                <td class="py-4 px-5 font-mono text-[#00f0ff]">1987</td>
+                <td class="py-4 px-5 font-bold text-[#fcee09]">~25 millones</td>
+                <td class="py-4 px-5 text-slate-300">With or Without You</td>
+              </tr>
+              <tr class="hover:bg-white/5 transition-colors">
+                <td class="py-4 px-5 font-bold text-white">Like a Virgin</td>
+                <td class="py-4 px-5 text-slate-200">Madonna</td>
+                <td class="py-4 px-5 font-mono text-[#00f0ff]">1984</td>
+                <td class="py-4 px-5 font-bold text-[#fcee09]">~21 millones</td>
+                <td class="py-4 px-5 text-slate-300">Material Girl</td>
+              </tr>
+              <tr class="hover:bg-white/5 transition-colors">
+                <td class="py-4 px-5 font-bold text-white">Signos</td>
+                <td class="py-4 px-5 text-slate-200">Soda Stereo</td>
+                <td class="py-4 px-5 font-mono text-[#00f0ff]">1986</td>
+                <td class="py-4 px-5 font-bold text-[#fcee09]">Multi-Platino LATAM</td>
+                <td class="py-4 px-5 text-slate-300">Persiana Americana</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-[#06030e] border-t border-[#ff007f]/30 text-slate-400">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid sm:grid-cols-3 gap-8">
+      <div>
+        <span class="font-display font-black text-lg text-white">NEON WAVE <span class="text-[#00f0ff]">80s</span></span>
+        <p class="text-xs text-[#fcee09] font-semibold uppercase tracking-widest mt-1">Curaduría Pop &amp; Archivo Retro</p>
+        <p class="text-sm mt-3">
+          Homenaje editorial a la década que fusionó sintetizadores, guitarras eléctricas e imagen televisiva.
+        </p>
+      </div>
+      <div>
+        <h4 class="font-display text-white font-bold text-xs uppercase tracking-widest mb-3">Mapa del Archivo</h4>
+        <ul class="space-y-2 text-sm">
+          <li><a href="index.html" class="hover:text-[#00f0ff] transition-colors">Inicio &amp; La Revolución MTV</a></li>
+          <li><a href="generos.html" class="hover:text-[#00f0ff] transition-colors">Géneros, Íconos &amp; Discografía</a></li>
+          <li><a href="radiorockola.html" class="hover:text-[#00f0ff] transition-colors">Rockola, Trivia &amp; Club Retro</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-display text-white font-bold text-xs uppercase tracking-widest mb-3">Frecuencias Destacadas</h4>
+        <p class="text-sm">Synth-Pop · New Wave · Glam Metal · Italo-Disco · Rock en Español</p>
+      </div>
+    </div>
+    <div class="border-t border-white/10 py-5 text-center text-xs text-slate-500">
+      &copy; 2026 Neon Wave 80s · Archivo Histórico Musical.
+    </div>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('icon-open');
+    const iconClose = document.getElementById('icon-close');
+
+    menuBtn.addEventListener('click', () => {
+      const isExpanded = menuBtn.getAttribute('aria-expanded') === 'true';
+      menuBtn.setAttribute('aria-expanded', String(!isExpanded));
+      mobileMenu.classList.toggle('hidden');
+      iconOpen.classList.toggle('hidden');
+      iconClose.classList.toggle('hidden');
+    });
+
+    const genreBtns = document.querySelectorAll('.genre-btn');
+    const genreCards = document.querySelectorAll('.genre-card');
+    const genreCount = document.getElementById('genre-count');
+
+    genreBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const selected = btn.dataset.filter;
+
+        genreBtns.forEach((b) => {
+          b.classList.remove('bg-[#ff007f]', 'text-white', 'border-[#ff007f]', 'shadow-[0_0_12px_rgba(255,0,127,0.4)]');
+          b.classList.add('bg-[#160d2b]', 'text-slate-200', 'border-white/15');
+        });
+        btn.classList.remove('bg-[#160d2b]', 'text-slate-200', 'border-white/15');
+        btn.classList.add('bg-[#ff007f]', 'text-white', 'border-[#ff007f]', 'shadow-[0_0_12px_rgba(255,0,127,0.4)]');
+
+        let count = 0;
+        genreCards.forEach((card) => {
+          const matches = selected === 'all' || card.dataset.genre === selected;
+          card.classList.toggle('hidden', !matches);
+          if (matches) count++;
+        });
+        genreCount.textContent = String(count);
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<!-- Archivo: musica80s/radiorockola.html -->
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rockola Interactiva, Trivia &amp; Club Retro | NEON WAVE 80s</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@500;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Orbitron', 'sans-serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            void: '#090514',
+            plum: '#160d2b',
+            neonpink: '#ff007f',
+            neoncyan: '#00f0ff',
+            arcade: '#fcee09',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @keyframes eqPulse {
+      0%, 100% { height: 22%; }
+      50% { height: 95%; }
+    }
+    .eq-bar {
+      height: 18%;
+      transition: height 0.25s ease;
+    }
+    .eq-active .eq-bar:nth-child(odd) {
+      animation: eqPulse 0.65s ease-in-out infinite;
+    }
+    .eq-active .eq-bar:nth-child(even) {
+      animation: eqPulse 0.85s ease-in-out infinite 0.2s;
+    }
+    .eq-active .eq-bar:nth-child(3n) {
+      animation: eqPulse 0.55s ease-in-out infinite 0.35s;
+    }
+  </style>
+</head>
+<body class="bg-[#090514] text-slate-100 font-sans antialiased pt-16 sm:pt-20 selection:bg-[#ff007f] selection:text-white">
+
+  <header class="fixed top-0 inset-x-0 z-50 bg-[#090514]/90 backdrop-blur-md border-b border-[#ff007f]/40 shadow-[0_0_25px_rgba(255,0,127,0.2)]">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" aria-label="Navegación principal">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <a href="index.html" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-[#ff007f] to-[#00f0ff] flex items-center justify-center shadow-[0_0_15px_rgba(0,240,255,0.45)] group-hover:scale-105 transition-transform">
+            <svg class="w-6 h-6 text-[#090514]" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z" />
+            </svg>
+          </div>
+          <div>
+            <span class="block font-display font-black text-base sm:text-lg tracking-wider text-white">NEON WAVE <span class="text-[#00f0ff]">80s</span></span>
+            <span class="block text-[10px] font-semibold uppercase tracking-[0.25em] text-[#fcee09]">Archivo Sonoro 1980–1989</span>
+          </div>
+        </a>
+
+        <div class="hidden md:flex items-center gap-2">
+          <a href="index.html" class="px-4 py-2 rounded-lg text-sm font-display font-semibold uppercase tracking-wider text-slate-200 hover:text-[#00f0ff] hover:bg-[#160d2b] transition-colors">
+            Inicio &amp; MTV
+          </a>
+          <a href="generos.html" class="px-4 py-2 rounded-lg text-sm font-display font-semibold uppercase tracking-wider text-slate-200 hover:text-[#00f0ff] hover:bg-[#160d2b] transition-colors">
+            Géneros &amp; Discos
+          </a>
+          <a href="radiorockola.html" aria-current="page" class="ml-2 px-5 py-2.5 rounded-lg text-sm font-display font-bold uppercase tracking-wider bg-[#fcee09] text-[#090514] shadow-[0_0_15px_rgba(252,238,9,0.5)]">
+            Rockola &amp; Club
+          </a>
+        </div>
+
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          class="md:hidden inline-flex items-center justify-center p-2 rounded-lg text-[#00f0ff] hover:bg-[#160d2b] focus:outline-none focus:ring-2 focus:ring-[#ff007f]"
+          aria-controls="mobile-menu"
+          aria-expanded="false"
+          aria-label="Abrir menú de navegación"
+        >
+          <svg id="icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="icon-close" class="hidden w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="mobile-menu" class="hidden md:hidden pb-4 pt-2 border-t border-[#ff007f]/30 space-y-1.5">
+        <a href="index.html" class="block px-4 py-2.5 rounded-lg text-xs font-display font-semibold uppercase tracking-wider text-slate-200 hover:bg-[#160d2b] hover:text-[#00f0ff]">
+          Inicio &amp; MTV
+        </a>
+        <a href="generos.html" class="block px-4 py-2.5 rounded-lg text-xs font-display font-semibold uppercase tracking-wider text-slate-200 hover:bg-[#160d2b] hover:text-[#00f0ff]">
+          Géneros &amp; Discos
+        </a>
+        <a href="radiorockola.html" aria-current="page" class="block px-4 py-2.5 rounded-lg text-xs font-display font-bold uppercase tracking-wider bg-[#fcee09] text-[#090514] mt-2">
+          Rockola &amp; Club
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="bg-gradient-to-r from-[#160d2b] to-[#090514] border-b border-[#00f0ff]/30 py-12 sm:py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <span class="text-xs font-display font-bold uppercase tracking-widest text-[#fcee09]">Experiencia Interactiva Retro</span>
+        <h1 class="font-display text-3xl sm:text-4xl font-black text-white mt-2">Rockola 80s, Trivia &amp; Club del Vinilo</h1>
+        <p class="text-slate-300 mt-3 max-w-3xl text-sm sm:text-base">
+          Selecciona un clásico en nuestra rockola digital, pon a prueba tus conocimientos de la década y obtén tu pase VIP del Club del Vinilo 80s.
+        </p>
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="bg-[#160d2b] rounded-2xl border border-[#00f0ff]/50 shadow-[0_0_35px_rgba(0,240,255,0.15)] overflow-hidden grid lg:grid-cols-12">
+        <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-white/10">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-6">
+              <span class="px-3 py-1 rounded bg-[#ff007f]/20 border border-[#ff007f] text-[#ff007f] font-display text-xs font-bold uppercase">
+                Deck Estéreo Hi-Fi
+              </span>
+              <span id="player-status" class="font-mono text-xs text-[#fcee09] uppercase">EN PAUSA · LISTO</span>
+            </div>
+
+            <div class="bg-[#090514] rounded-xl p-5 border border-white/10 mb-6">
+              <p class="text-xs font-mono text-[#00f0ff] uppercase" id="track-meta">PISTA 01 · 1983 · SYNTH-POP / POP</p>
+              <h2 id="track-title" class="font-display text-2xl sm:text-3xl font-black text-white mt-1">Billie Jean</h2>
+              <p id="track-artist" class="text-sm font-semibold text-[#ff007f] mt-1">Michael Jackson</p>
+
+              <div id="equalizer" class="flex items-end gap-1.5 h-20 mt-6 px-2 py-2 bg-[#160d2b]/70 rounded-lg border border-white/5" aria-hidden="true">
+                <div class="eq-bar flex-1 bg-gradient-to-t from-[#ff007f] to-[#00f0ff] rounded-t"></div>
+                <div class="eq-bar flex-1 bg-gradient-to-t from-[#ff007f] to-[#fcee09] rounded-t"></div>
+                <div class="eq-bar flex-1 bg-gradient-to-t from-[#00f0ff] to-[#fcee09] rounded-t"></div>
+                <div class="eq-bar flex-1 bg-gradient-to-t from-[#ff007f] to-[#00f0ff] rounded-t"></div>
+                <div class="eq-bar flex-1 bg-gradient-to-t from-[#ff007f] to-[#fcee09] rounded-t"></div>
+                <div class="eq-bar flex-1 bg-gradient-to-t from-[#00f0ff] to-[#fcee09] rounded-t"></div>
+                <div class="eq-bar flex-1 bg-gradient-to-t from-[#ff007f] to-[#00f0ff] rounded-t"></div>
+                <div class="eq-bar flex-1 bg-gradient-to-t from-[#ff007f] to-[#fcee09] rounded-t"></div>
+                <div class="eq-bar flex-1 bg-gradient-to-t from-[#00f0ff] to-[#fcee09] rounded-t"></div>
+                <div class="eq-bar flex-1 bg-gradient-to-t from-[#ff007f] to-[#00f0ff] rounded-t"></div>
+                <div class="eq-bar flex-1 bg-gradient-to-t from-[#ff007f] to-[#fcee09] rounded-t"></div>
+                <div class="eq-bar flex-1 bg-gradient-to-t from-[#00f0ff] to-[#fcee09] rounded-t"></div>
+              </div>
+
+              <div class="mt-4">
+                <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+                  <div id="progress-fill" class="h-full w-0 bg-gradient-to-r from-[#ff007f] via-[#fcee09] to-[#00f0ff] transition-all duration-300"></div>
+                </div>
+                <div class="flex justify-between text-[11px] font-mono text-slate-400 mt-1.5">
+                  <span id="time-elapsed">00:00</span>
+                  <span id="time-total">04:54</span>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-center gap-4 mt-5">
+                <button id="prev-btn" type="button" class="px-4 py-2.5 rounded-lg bg-[#160d2b] hover:bg-white/10 border border-white/15 text-xs font-display font-bold uppercase text-white">
+                  &laquo; Ant.
+                </button>
+                <button id="play-btn" type="button" class="px-7 py-3 rounded-lg bg-[#fcee09] hover:bg-[#00f0ff] text-[#090514] font-display font-black text-xs sm:text-sm uppercase tracking-wider shadow-[0_0_15px_rgba(252,238,9,0.4)] transition-all">
+                  &#9654; Reproducir
+                </button>
+                <button id="next-btn" type="button" class="px-4 py-2.5 rounded-lg bg-[#160d2b] hover:bg-white/10 border border-white/15 text-xs font-display font-bold uppercase text-white">
+                  Sig. &raquo;
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-[#090514]/80 border-l-4 border-[#fcee09] rounded-r-xl p-4">
+            <span class="block font-display text-[11px] uppercase tracking-widest text-[#fcee09] font-bold">Dato Curioso de Estudio</span>
+            <p id="track-fact" class="text-xs sm:text-sm text-slate-300 mt-1 leading-relaxed">
+              Las pistas vocales principales de Michael Jackson fueron grabadas en una sola toma completa usando el célebre tubo de cartón para aislar la respiración, y su línea de bajo fue doblada por un sintetizador Yamaha CS-80.
+            </p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 p-6 sm:p-8 bg-[#090514]/60">
+          <h3 class="font-display text-sm uppercase tracking-widest text-[#00f0ff] font-bold mb-4">Lista de Pistas 80s</h3>
+          <ul id="playlist" class="space-y-2.5"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 grid lg:grid-cols-12 gap-8 items-start">
+      <div class="lg:col-span-6 bg-[#160d2b] rounded-2xl border border-[#ff007f]/40 p-6 sm:p-8 shadow-xl">
+        <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-6">
+          <div>
+            <span class="text-xs font-display font-bold uppercase tracking-widest text-[#ff007f]">Desafío Arcade</span>
+            <h2 class="font-display text-xl sm:text-2xl font-black text-white mt-1">Mini-Trivia Ochentera</h2>
+          </div>
+          <div class="px-3.5 py-1.5 rounded-lg bg-[#090514] border border-[#fcee09]/50 font-display text-xs font-bold text-[#fcee09]">
+            SCORE: <span id="trivia-score">0</span>/3
+          </div>
+        </div>
+
+        <div id="trivia-container" class="space-y-6"></div>
+
+        <button id="reset-trivia" type="button" class="mt-6 w-full py-3 rounded-lg border border-[#00f0ff]/50 text-[#00f0ff] hover:bg-[#00f0ff] hover:text-[#090514] font-display font-bold text-xs uppercase tracking-wider transition-all">
+          Reiniciar Trivia
+        </button>
+      </div>
+
+      <div class="lg:col-span-6 bg-[#160d2b] rounded-2xl border border-[#00f0ff]/40 p-6 sm:p-8 shadow-xl">
+        <div class="border-b border-white/10 pb-4 mb-6">
+          <span class="text-xs font-display font-bold uppercase tracking-widest text-[#00f0ff]">Comunidad Retro</span>
+          <h2 class="font-display text-xl sm:text-2xl font-black text-white mt-1">Club del Vinilo 80s &amp; Peticiones</h2>
+          <p class="text-xs sm:text-sm text-slate-300 mt-1">
+            Solicita tu tema favorito en la programación o regístrate para recibir tu pase VIP digital de coleccionista.
+          </p>
+        </div>
+
+        <form id="club-form" novalidate class="space-y-4">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="member-name" class="block text-xs font-display font-bold uppercase tracking-wider text-[#00f0ff] mb-1.5">
+                Nombre / Alias Retro *
+              </label>
+              <input
+                type="text"
+                id="member-name"
+                required
+                placeholder="Ej. Marty McFly"
+                class="w-full px-4 py-2.5 rounded-lg bg-[#090514] border border-white/20 text-sm text-white focus:outline-none focus:border-[#ff007f]"
+              >
+            </div>
+            <div>
+              <label for="member-email" class="block text-xs font-display font-bold uppercase tracking-wider text-[#00f0ff] mb-1.5">
+                Correo Electrónico *
+              </label>
+              <input
+                type="email"
+                id="member-email"
+                required
+                placeholder="retro@neonwave80s.com"
+                class="w-full px-4 py-2.5 rounded-lg bg-[#090514] border border-white/20 text-sm text-white focus:outline-none focus:border-[#ff007f]"
+              >
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="song-request" class="block text-xs font-display font-bold uppercase tracking-wider text-[#00f0ff] mb-1.5">
+                Canción &amp; Artista Solicitado *
+              </label>
+              <input
+                type="text"
+                id="song-request"
+                required
+                placeholder="Ej. Enjoy the Silence - Depeche Mode"
+                class="w-full px-4 py-2.5 rounded-lg bg-[#090514] border border-white/20 text-sm text-white focus:outline-none focus:border-[#ff007f]"
+              >
+            </div>
+            <div>
+              <label for="format-pref" class="block text-xs font-display font-bold uppercase tracking-wider text-[#00f0ff] mb-1.5">
+                Formato Favorito *
+              </label>
+              <select
+                id="format-pref"
+                required
+                class="w-full px-4 py-2.5 rounded-lg bg-[#090514] border border-white/20 text-sm text-white focus:outline-none focus:border-[#ff007f]"
+              >
+                <option value="">Selecciona formato...</option>
+                <option value='Vinilo LP 12" (33 RPM)'>Vinilo LP 12" (33 RPM)</option>
+                <option value="Maxisencillo 12'' Club Mix">Maxisencillo 12" Club Mix</option>
+                <option value="Cassette Cromado TDK SA-90">Cassette Cromado TDK SA-90</option>
+                <option value="Disco Compacto (CD 1982)">Disco Compacto (CD 1982)</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="dedication" class="block text-xs font-display font-bold uppercase tracking-wider text-[#00f0ff] mb-1.5">
+              Dedicatoria o Comentario (Opcional)
+            </label>
+            <textarea
+              id="dedication"
+              rows="2"
+              placeholder="Para toda la generación que rebobinaba cassettes con un bolígrafo..."
+              class="w-full px-4 py-2.5 rounded-lg bg-[#090514] border border-white/20 text-sm text-white focus:outline-none focus:border-[#ff007f]"
+            ></textarea>
+          </div>
+
+          <div id="club-error" class="hidden p-3 rounded-lg bg-[#ff007f]/15 border border-[#ff007f] text-[#ff007f] text-xs font-semibold" role="alert"></div>
+
+          <button type="submit" class="w-full py-3.5 rounded-lg bg-[#ff007f] hover:bg-[#fcee09] hover:text-[#090514] text-white font-display font-black text-xs sm:text-sm uppercase tracking-wider shadow-[0_0_20px_rgba(255,0,127,0.4)] transition-all">
+            Emitir Pase VIP &amp; Enviar Petición
+          </button>
+        </form>
+
+        <div id="vip-pass" class="hidden mt-6 bg-[#090514] border-2 border-[#fcee09] rounded-xl p-5 shadow-[0_0_25px_rgba(252,238,9,0.2)]">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/10 pb-3 mb-3">
+            <div>
+              <span class="text-[10px] font-display uppercase tracking-widest text-[#00f0ff]">Club del Vinilo 80s · Miembro Oficial</span>
+              <h3 class="font-display text-lg font-black text-white">Pase VIP &amp; Petición Confirmada</h3>
+            </div>
+            <span class="px-3.5 py-1.5 rounded-lg bg-[#fcee09] text-[#090514] font-display font-black text-sm tracking-wider" id="vip-code">
+              80S-000000
+            </span>
+          </div>
+          <dl class="space-y-2 text-xs sm:text-sm">
+            <div class="flex justify-between gap-2">
+              <dt class="text-slate-400">Socio:</dt>
+              <dd id="vip-name" class="font-bold text-white text-right">-</dd>
+            </div>
+            <div class="flex justify-between gap-2">
+              <dt class="text-slate-400">Petición en Cola:</dt>
+              <dd id="vip-song" class="font-bold text-[#ff007f] text-right">-</dd>
+            </div>
+            <div class="flex justify-between gap-2">
+              <dt class="text-slate-400">Formato Elegido:</dt>
+              <dd id="vip-format" class="font-bold text-[#00f0ff] text-right">-</dd>
+            </div>
+            <div class="pt-2 border-t border-white/10 text-slate-300 italic" id="vip-note"></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-[#06030e] border-t border-[#ff007f]/30 text-slate-400">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid sm:grid-cols-3 gap-8">
+      <div>
+        <span class="font-display font-black text-lg text-white">NEON WAVE <span class="text-[#00f0ff]">80s</span></span>
+        <p class="text-xs text-[#fcee09] font-semibold uppercase tracking-widest mt-1">Curaduría Pop &amp; Archivo Retro</p>
+        <p class="text-sm mt-3">
+          Homenaje editorial a la década que fusionó sintetizadores, guitarras eléctricas e imagen televisiva.
+        </p>
+      </div>
+      <div>
+        <h4 class="font-display text-white font-bold text-xs uppercase tracking-widest mb-3">Mapa del Archivo</h4>
+        <ul class="space-y-2 text-sm">
+          <li><a href="index.html" class="hover:text-[#00f0ff] transition-colors">Inicio &amp; La Revolución MTV</a></li>
+          <li><a href="generos.html" class="hover:text-[#00f0ff] transition-colors">Géneros, Íconos &amp; Discografía</a></li>
+          <li><a href="radiorockola.html" class="hover:text-[#00f0ff] transition-colors">Rockola, Trivia &amp; Club Retro</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-display text-white font-bold text-xs uppercase tracking-widest mb-3">Frecuencias Destacadas</h4>
+        <p class="text-sm">Synth-Pop · New Wave · Glam Metal · Italo-Disco · Rock en Español</p>
+      </div>
+    </div>
+    <div class="border-t border-white/10 py-5 text-center text-xs text-slate-500">
+      &copy; 2026 Neon Wave 80s · Archivo Histórico Musical.
+    </div>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('icon-open');
+    const iconClose = document.getElementById('icon-close');
+
+    menuBtn.addEventListener('click', () => {
+      const isExpanded = menuBtn.getAttribute('aria-expanded') === 'true';
+      menuBtn.setAttribute('aria-expanded', String(!isExpanded));
+      mobileMenu.classList.toggle('hidden');
+      iconOpen.classList.toggle('hidden');
+      iconClose.classList.toggle('hidden');
+    });
+
+    const tracks = [
+      {
+        title: 'Billie Jean',
+        artist: 'Michael Jackson',
+        year: '1983',
+        genre: 'Pop / Post-Disco',
+        durationSec: 294,
+        fact: 'Las pistas vocales principales de Michael Jackson fueron grabadas en una sola toma completa y su icónica línea de bajo fue reforzada con un sintetizador Yamaha CS-80.'
+      },
+      {
+        title: 'Take On Me',
+        artist: 'A-ha',
+        year: '1985',
+        genre: 'Synth-Pop',
+        durationSec: 225,
+        fact: 'Su videoclip combinó imagen real con más de 3,000 cuadros dibujados a lápiz mediante la técnica de rotoscopia, tardando 16 semanas en completarse.'
+      },
+      {
+        title: 'Enjoy the Silence (Demo Era 89)',
+        artist: 'Depeche Mode',
+        year: '1989',
+        genre: 'Synth-Pop / New Wave',
+        durationSec: 256,
+        fact: 'Martin Gore compuso el tema originalmente como una balada lenta de armonio; fue Alan Wilder quien propuso transformarla en un himno bailable con ritmo electrónico.'
+      },
+      {
+        title: 'Persiana Americana',
+        artist: 'Soda Stereo',
+        year: '1986',
+        genre: 'Rock en Español',
+        durationSec: 293,
+        fact: 'Inspirada en “Body Double” de Brian De Palma, la letra fue escrita junto al periodista Jorge Daffunchio tras un concurso de letras enviado al programa radial de la banda.'
+      },
+      {
+        title: "Sweet Child o' Mine",
+        artist: "Guns N' Roses",
+        year: '1987',
+        genre: 'Hard Rock',
+        durationSec: 356,
+        fact: 'El famoso riff inicial nació como un ejercicio de calentamiento de Slash (“circus riff”) antes de que Izzy Stradlin y Axl Rose lo convirtieran en canción.'
+      },
+      {
+        title: 'Self Control',
+        artist: 'Laura Branigan',
+        year: '1984',
+        genre: 'Italo-Disco / Hi-NRG',
+        durationSec: 248,
+        fact: 'Originalmente grabada por el cantautor italiano Raf, la versión de Branigan llevó el sonido sintético del Italo-Disco al Top 5 del Billboard estadounidense.'
+      }
+    ];
+
+    let currentIdx = 0;
+    let isPlaying = false;
+    let elapsedSec = 0;
+    let timerId = null;
+
+    const playlistEl = document.getElementById('playlist');
+    const equalizerEl = document.getElementById('equalizer');
+    const playerStatusEl = document.getElementById('player-status');
+    const trackMetaEl = document.getElementById('track-meta');
+    const trackTitleEl = document.getElementById('track-title');
+    const trackArtistEl = document.getElementById('track-artist');
+    const trackFactEl = document.getElementById('track-fact');
+    const progressFillEl = document.getElementById('progress-fill');
+    const timeElapsedEl = document.getElementById('time-elapsed');
+    const timeTotalEl = document.getElementById('time-total');
+    const playBtn = document.getElementById('play-btn');
+
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function renderPlaylist() {
+      playlistEl.innerHTML = '';
+      tracks.forEach((t, idx) => {
+        const li = document.createElement('li');
+        const active = idx === currentIdx;
+        li.innerHTML = `
+          <button type="button" data-idx="${idx}" class="w-full text-left p-3.5 rounded-xl border transition-all flex items-center justify-between gap-3 ${active ? 'bg-[#ff007f]/20 border-[#ff007f] text-white' : 'bg-[#160d2b]/70 border-white/10 text-slate-300 hover:border-[#00f0ff]'}">
+            <div>
+              <span class="block font-display text-xs font-bold ${active ? 'text-[#fcee09]' : 'text-[#00f0ff]'}">${String(idx + 1).padStart(2, '0')} · ${t.year}</span>
+              <span class="block font-bold text-sm mt-0.5">${t.title}</span>
+              <span class="block text-xs text-slate-400">${t.artist}</span>
+            </div>
+            <span class="font-mono text-xs text-slate-400">${formatTime(t.durationSec)}</span>
+          </button>
+        `;
+        li.querySelector('button').addEventListener('click', () => {
+          loadTrack(idx, true);
+        });
+        playlistEl.appendChild(li);
+      });
+    }
+
+    function updateProgressUI() {
+      const t = tracks[currentIdx];
+      const pct = Math.min(100, (elapsedSec / t.durationSec) * 100);
+      progressFillEl.style.width = `${pct}%`;
+      timeElapsedEl.textContent = formatTime(elapsedSec);
+    }
+
+    function setPlayingState(playing) {
+      isPlaying = playing;
+      if (timerId) {
+        clearInterval(timerId);
+        timerId = null;
+      }
+      if (isPlaying) {
+        equalizerEl.classList.add('eq-active');
+        playerStatusEl.textContent = 'REPRODUCIENDO · STEREO FM';
+        playBtn.innerHTML = '&#10074;&#10074; Pausar';
+        timerId = setInterval(() => {
+          elapsedSec++;
+          if (elapsedSec >= tracks[currentIdx].durationSec) {
+            loadTrack((currentIdx + 1) % tracks.length, true);
+          } else {
+            updateProgressUI();
+          }
+        }, 1000);
+      } else {
+        equalizerEl.classList.remove('eq-active');
+        playerStatusEl.textContent = 'EN PAUSA · LISTO';
+        playBtn.innerHTML = '&#9654; Reproducir';
+      }
+    }
+
+    function loadTrack(idx, autoPlay) {
+      currentIdx = idx;
+      elapsedSec = 0;
+      const t = tracks[currentIdx];
+      trackMetaEl.textContent = `PISTA ${String(idx + 1).padStart(2, '0')} · ${t.year} · ${t.genre.toUpperCase()}`;
+      trackTitleEl.textContent = t.title;
+      trackArtistEl.textContent = t.artist;
+      trackFactEl.textContent = t.fact;
+      timeTotalEl.textContent = formatTime(t.durationSec);
+      updateProgressUI();
+      renderPlaylist();
+      setPlayingState(autoPlay);
+    }
+
+    playBtn.addEventListener('click', () => setPlayingState(!isPlaying));
+    document.getElementById('prev-btn').addEventListener('click', () => {
+      loadTrack((currentIdx - 1 + tracks.length) % tracks.length, isPlaying);
+    });
+    document.getElementById('next-btn').addEventListener('click', () => {
+      loadTrack((currentIdx + 1) % tracks.length, isPlaying);
+    });
+
+    loadTrack(0, false);
+
+    const triviaQuestions = [
+      {
+        q: '1. ¿Cuál fue el primer videoclip transmitido por MTV el 1 de agosto de 1981?',
+        options: ['Thriller - Michael Jackson', 'Video Killed the Radio Star - The Buggles', 'Take On Me - A-ha'],
+        answer: 1,
+        note: 'The Buggles inauguró MTV a las 12:01 AM simbolizando el triunfo de la era audiovisual.'
+      },
+      {
+        q: '2. ¿Qué sintetizador digital de 1983 popularizó los pianos eléctricos y bajos FM en casi todo el pop ochentero?',
+        options: ['Yamaha DX7', 'Fender Stratocaster', 'Akai S950'],
+        answer: 0,
+        note: 'El Yamaha DX7 se convirtió en uno de los sintetizadores más vendidos e influyentes de la historia.'
+      },
+      {
+        q: '3. ¿Qué álbum de 1986 consolidó internacionalmente a Soda Stereo dentro del Rock en tu Idioma?',
+        options: ['Dynamo', 'Signos', 'Canción Animal'],
+        answer: 1,
+        note: 'Signos (1986) incluyó himnos como “Persiana Americana” y “Prófugos”.'
+      }
+    ];
+
+    const triviaContainer = document.getElementById('trivia-container');
+    const triviaScoreEl = document.getElementById('trivia-score');
+    let answered = {};
+
+    function renderTrivia() {
+      answered = {};
+      triviaScoreEl.textContent = '0';
+      triviaContainer.innerHTML = '';
+
+      triviaQuestions.forEach((item, qIdx) => {
+        const block = document.createElement('div');
+        block.className = 'p-4 rounded-xl bg-[#090514] border border-white/10 space-y-3';
+        block.innerHTML = `
+          <p class="text-sm font-bold text-white">${item.q}</p>
+          <div class="space-y-2 options-wrap"></div>
+          <p class="feedback hidden text-xs font-semibold pt-1"></p>
+        `;
+        const optionsWrap = block.querySelector('.options-wrap');
+        const feedback = block.querySelector('.feedback');
+
+        item.options.forEach((optText, oIdx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'w-full text-left px-3.5 py-2 rounded-lg bg-[#160d2b] hover:border-[#00f0ff] border border-white/15 text-xs sm:text-sm text-slate-200 transition-all';
+          btn.textContent = optText;
+
+          btn.addEventListener('click', () => {
+            if (answered[qIdx] !== undefined) return;
+            const isCorrect = oIdx === item.answer;
+            answered[qIdx] = isCorrect;
+
+            optionsWrap.querySelectorAll('button').forEach((b, i) => {
+              b.disabled = true;
+              if (i === item.answer) {
+                b.classList.add('border-[#00f0ff]', 'bg-[#00f0ff]/20', 'text-[#00f0ff]');
+              } else if (i === oIdx && !isCorrect) {
+                b.classList.add('border-[#ff007f]', 'bg-[#ff007f]/20', 'text-[#ff007f]');
+              }
+            });
+
+            feedback.textContent = isCorrect ? `¡Correcto! ${item.note}` : `Incorrecto. ${item.note}`;
+            feedback.classList.remove('hidden');
+            feedback.classList.add(isCorrect ? 'text-[#00f0ff]' : 'text-[#ff007f]');
+
+            const totalScore = Object.values(answered).filter(Boolean).length;
+            triviaScoreEl.textContent = String(totalScore);
+          });
+
+          optionsWrap.appendChild(btn);
+        });
+
+        triviaContainer.appendChild(block);
+      });
+    }
+
+    document.getElementById('reset-trivia').addEventListener('click', renderTrivia);
+    renderTrivia();
+
+    const clubForm = document.getElementById('club-form');
+    const clubError = document.getElementById('club-error');
+    const vipPass = document.getElementById('vip-pass');
+
+    function generateVipCode() {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let code = '';
+      for (let i = 0; i < 6; i++) {
+        code += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      return `80S-${code}`;
+    }
+
+    clubForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      clubError.classList.add('hidden');
+
+      const name = document.getElementById('member-name').value.trim();
+      const email = document.getElementById('member-email').value.trim();
+      const song = document.getElementById('song-request').value.trim();
+      const format = document.getElementById('format-pref').value;
+      const note = document.getElementById('dedication').value.trim();
+
+      if (!name || !email || !song || !format || !email.includes('@')) {
+        clubError.textContent = 'Completa tu nombre, un correo válido, la canción solicitada y el formato preferido.';
+        clubError.classList.remove('hidden');
+        return;
+      }
+
+      document.getElementById('vip-code').textContent = generateVipCode();
+      document.getElementById('vip-name').textContent = `${name} (${email})`;
+      document.getElementById('vip-song').textContent = song;
+      document.getElementById('vip-format').textContent = format;
+      document.getElementById('vip-note').textContent = note ? `“${note}”` : 'Sin dedicatoria adicional · Prioridad en cabina FM.';
+
+      vipPass.classList.remove('hidden');
+      vipPass.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<!-- Archivo: aerolinea/reservas.html -->
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reservas, Check-in &amp; Equipaje | SkyLine International Airways</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            midnight: '#0a192f',
+            aviation: '#0284c7',
+            firstclass: '#d97706',
+            canvas: '#f8fafc',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-[#f8fafc] text-[#0a192f] font-sans antialiased pt-16 sm:pt-20">
+
+  <header class="fixed top-0 inset-x-0 z-50 bg-[#0a192f]/95 backdrop-blur-md border-b border-white/10 shadow-lg">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" aria-label="Navegación principal">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <a href="index.html" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-lg bg-[#0284c7] flex items-center justify-center shadow-md group-hover:bg-[#d97706] transition-colors">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+            </svg>
+          </div>
+          <div>
+            <span class="block text-white font-extrabold tracking-tight text-base sm:text-lg leading-none">SKYLINE AIRWAYS</span>
+            <span class="block text-[#d97706] text-[10px] sm:text-xs font-semibold tracking-widest uppercase mt-0.5">International · IATA: SK</span>
+          </div>
+        </a>
+
+        <div class="hidden md:flex items-center gap-2">
+          <a href="index.html" class="px-4 py-2 rounded-lg text-sm font-medium text-slate-200 hover:text-white hover:bg-white/10 transition-colors">
+            Inicio &amp; Destinos
+          </a>
+          <a href="flota.html" class="px-4 py-2 rounded-lg text-sm font-medium text-slate-200 hover:text-white hover:bg-white/10 transition-colors">
+            Flota &amp; Cabinas
+          </a>
+          <a href="reservas.html" aria-current="page" class="ml-2 px-5 py-2.5 rounded-lg text-sm font-bold text-white bg-[#d97706] shadow-md">
+            Reservas &amp; Check-in
+          </a>
+        </div>
+
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          class="md:hidden inline-flex items-center justify-center p-2 rounded-lg text-slate-200 hover:text-white hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-[#0284c7]"
+          aria-controls="mobile-menu"
+          aria-expanded="false"
+          aria-label="Abrir menú de navegación"
+        >
+          <svg id="icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="icon-close" class="hidden w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="mobile-menu" class="hidden md:hidden pb-4 pt-2 border-t border-white/10 space-y-1">
+        <a href="index.html" class="block px-4 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:text-white hover:bg-white/10">
+          Inicio &amp; Destinos
+        </a>
+        <a href="flota.html" class="block px-4 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:text-white hover:bg-white/10">
+          Flota &amp; Cabinas
+        </a>
+        <a href="reservas.html" aria-current="page" class="block px-4 py-2.5 rounded-lg text-sm font-bold text-white bg-[#d97706] mt-2">
+          Reservas &amp; Check-in
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="bg-[#0a192f] text-white py-12 sm:py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <span class="text-xs font-bold uppercase tracking-widest text-[#d97706]">Emisión de Boletos &amp; Despacho de Pasajeros</span>
+        <h1 class="text-3xl sm:text-4xl font-extrabold mt-2">Reservas, Web Check-in &amp; Equipaje</h1>
+        <p class="text-slate-300 mt-3 max-w-3xl text-sm sm:text-base">
+          Emite tu itinerario con código localizador PNR instantáneo, verifica el estado de vuelo o completa tu Web Check-in y consulta las franquicias IATA/OACI.
+        </p>
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid lg:grid-cols-12 gap-8 items-start">
+      <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-md p-6 sm:p-8">
+        <div class="border-b border-slate-100 pb-4 mb-6">
+          <h2 class="text-xl sm:text-2xl font-extrabold text-[#0a192f]">Reserva de Boletos Aéreos</h2>
+          <p class="text-xs sm:text-sm text-slate-500 mt-1">
+            Calcula tu tarifa estimada en tiempo real y genera tu Localizador PNR oficial.
+          </p>
+        </div>
+
+        <form id="booking-form" novalidate class="space-y-5">
+          <div>
+            <label for="passenger-name" class="block text-xs font-bold uppercase tracking-wider text-[#0a192f] mb-1.5">
+              Nombre del Pasajero Titular *
+            </label>
+            <input
+              type="text"
+              id="passenger-name"
+              required
+              placeholder="Ej. Sofía Mendoza"
+              class="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#0284c7]"
+            >
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-5">
+            <div>
+              <label for="bk-origin" class="block text-xs font-bold uppercase tracking-wider text-[#0a192f] mb-1.5">
+                Origen (IATA) *
+              </label>
+              <select id="bk-origin" required class="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#0284c7]">
+                <option value="BOG">Bogotá (BOG)</option>
+                <option value="MIA">Miami (MIA)</option>
+                <option value="MEX">Ciudad de México (MEX)</option>
+                <option value="GRU">São Paulo (GRU)</option>
+                <option value="LIM">Lima (LIM)</option>
+                <option value="MAD">Madrid (MAD)</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="bk-dest" class="block text-xs font-bold uppercase tracking-wider text-[#0a192f] mb-1.5">
+                Destino (IATA) *
+              </label>
+              <select id="bk-dest" required class="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#0284c7]">
+                <option value="MAD">Madrid (MAD)</option>
+                <option value="LHR">Londres Heathrow (LHR)</option>
+                <option value="CDG">París Charles de Gaulle (CDG)</option>
+                <option value="DXB">Dubái (DXB)</option>
+                <option value="DOH">Doha (DOH)</option>
+                <option value="JFK">Nueva York (JFK)</option>
+                <option value="MIA">Miami (MIA)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-3 gap-5">
+            <div>
+              <label for="bk-date" class="block text-xs font-bold uppercase tracking-wider text-[#0a192f] mb-1.5">
+                Fecha de Vuelo *
+              </label>
+              <input
+                type="date"
+                id="bk-date"
+                required
+                class="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#0284c7]"
+              >
+            </div>
+
+            <div>
+              <label for="bk-cabin" class="block text-xs font-bold uppercase tracking-wider text-[#0a192f] mb-1.5">
+                Clase de Cabina *
+              </label>
+              <select id="bk-cabin" required class="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#0284c7]">
+                <option value="Económica">Económica</option>
+                <option value="Ejecutiva">Ejecutiva</option>
+                <option value="Primera Clase">Primera Clase</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="bk-pax" class="block text-xs font-bold uppercase tracking-wider text-[#0a192f] mb-1.5">
+                Pasajeros *
+              </label>
+              <input
+                type="number"
+                id="bk-pax"
+                min="1"
+                max="9"
+                value="1"
+                required
+                class="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#0284c7]"
+              >
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
+            <div>
+              <span class="block text-xs font-bold uppercase tracking-wider text-slate-500">Tarifa Total Estimada (Tasas incluidas)</span>
+              <span class="text-xs text-slate-500" id="live-fare-note">Económica · 1 pasajero</span>
+            </div>
+            <span id="live-fare" class="text-2xl font-extrabold text-[#0284c7]">$0 USD</span>
+          </div>
+
+          <div id="bk-error" class="hidden p-3.5 rounded-lg bg-red-50 border border-red-200 text-red-700 text-xs sm:text-sm font-medium" role="alert"></div>
+
+          <button type="submit" class="w-full py-3.5 rounded-lg bg-[#d97706] hover:bg-amber-500 text-white font-extrabold text-sm uppercase tracking-wider shadow-md transition-all">
+            Confirmar Reserva &amp; Generar PNR
+          </button>
+        </form>
+
+        <div id="pnr-card" class="hidden mt-8 rounded-xl bg-[#0a192f] text-white p-6 border-l-4 border-[#d97706] shadow-xl">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/15 pb-4 mb-4">
+            <div>
+              <span class="text-[11px] uppercase tracking-widest text-[#d97706] font-bold">E-Ticket Confirmado</span>
+              <h3 class="text-lg font-extrabold">Resumen del Itinerario</h3>
+            </div>
+            <div class="px-4 py-2 rounded-lg bg-[#0284c7] text-white font-mono font-extrabold text-base tracking-wider">
+              PNR: <span id="pnr-code">SKY-000000</span>
+            </div>
+          </div>
+
+          <dl class="grid sm:grid-cols-2 gap-4 text-sm">
+            <div class="bg-white/5 p-3 rounded-lg">
+              <dt class="text-xs text-slate-400">Pasajero Titular</dt>
+              <dd id="sum-pax-name" class="font-bold text-white mt-0.5">-</dd>
+            </div>
+            <div class="bg-white/5 p-3 rounded-lg">
+              <dt class="text-xs text-slate-400">Ruta IATA</dt>
+              <dd id="sum-route" class="font-bold text-sky-300 mt-0.5">-</dd>
+            </div>
+            <div class="bg-white/5 p-3 rounded-lg">
+              <dt class="text-xs text-slate-400">Fecha de Salida</dt>
+              <dd id="sum-date" class="font-bold text-white mt-0.5">-</dd>
+            </div>
+            <div class="bg-white/5 p-3 rounded-lg">
+              <dt class="text-xs text-slate-400">Cabina &amp; Pasajeros</dt>
+              <dd id="sum-cabin" class="font-bold text-[#d97706] mt-0.5">-</dd>
+            </div>
+          </dl>
+
+          <div class="mt-4 pt-3 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm">
+            <span class="text-slate-300">Importe Total Confirmado:</span>
+            <span id="sum-total" class="text-xl font-extrabold text-[#d97706]">$0 USD</span>
+          </div>
+        </div>
+      </div>
+
+      <aside class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-md p-6 sm:p-8">
+        <div class="border-b border-slate-100 pb-4 mb-5">
+          <span class="text-xs font-bold uppercase tracking-widest text-[#0284c7]">Autoservicio Aeroportuario</span>
+          <h2 class="text-xl font-extrabold text-[#0a192f] mt-0.5">Web Check-in &amp; Estado de Vuelo</h2>
+          <p class="text-xs text-slate-500 mt-1">
+            Ingresa un código PNR (ej. <button type="button" class="sample-code font-mono font-bold text-[#0284c7] underline" data-code="SKY-742910">SKY-742910</button>) o número de vuelo (ej. <button type="button" class="sample-code font-mono font-bold text-[#0284c7] underline" data-code="SK-104">SK-104</button>, <button type="button" class="sample-code font-mono font-bold text-[#0284c7] underline" data-code="SK-208">SK-208</button>).
+          </p>
+        </div>
+
+        <form id="checkin-form" class="space-y-4">
+          <div>
+            <label for="checkin-query" class="block text-xs font-bold uppercase tracking-wider text-[#0a192f] mb-1.5">
+              Código PNR o Número de Vuelo
+            </label>
+            <div class="flex gap-2">
+              <input
+                type="text"
+                id="checkin-query"
+                required
+                placeholder="Ej. SKY-742910 o SK-208"
+                class="flex-1 px-4 py-2.5 rounded-lg border border-slate-300 text-sm font-mono uppercase focus:outline-none focus:ring-2 focus:ring-[#0284c7]"
+              >
+              <button type="submit" class="px-5 py-2.5 rounded-lg bg-[#0a192f] hover:bg-[#0284c7] text-white font-bold text-xs uppercase tracking-wider transition-colors">
+                Consultar
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <div id="checkin-error" class="hidden mt-4 p-3 rounded-lg bg-red-50 border border-red-200 text-red-700 text-xs font-medium"></div>
+
+        <div id="checkin-result" class="hidden mt-5 rounded-xl bg-slate-50 border border-slate-200 p-5 space-y-3">
+          <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+            <div>
+              <span id="ci-ref" class="font-mono font-extrabold text-sm text-[#0a192f]">-</span>
+              <p id="ci-route" class="text-xs font-semibold text-slate-500 mt-0.5">-</p>
+            </div>
+            <span id="ci-status" class="px-2.5 py-1 rounded text-xs font-bold bg-emerald-100 text-emerald-800">-</span>
+          </div>
+          <div class="grid grid-cols-2 gap-3 text-xs">
+            <div>
+              <span class="block text-slate-500">Aeronave</span>
+              <span id="ci-aircraft" class="font-bold text-[#0a192f]">-</span>
+            </div>
+            <div>
+              <span class="block text-slate-500">Terminal / Puerta</span>
+              <span id="ci-gate" class="font-bold text-[#0a192f]">-</span>
+            </div>
+            <div>
+              <span class="block text-slate-500">Salida Programada</span>
+              <span id="ci-dep" class="font-bold text-[#0284c7]">-</span>
+            </div>
+            <div>
+              <span class="block text-slate-500">Asiento Asignado</span>
+              <span id="ci-seat" class="font-bold text-[#d97706]">-</span>
+            </div>
+          </div>
+          <button id="complete-checkin-btn" type="button" class="w-full py-2.5 rounded-lg bg-[#0284c7] hover:bg-[#0a192f] text-white font-bold text-xs uppercase tracking-wider transition-colors">
+            Confirmar Web Check-in
+          </button>
+          <p id="ci-confirmed-msg" class="hidden text-xs font-bold text-emerald-700 text-center bg-emerald-50 py-2 rounded-lg border border-emerald-200">
+            Pase de abordar digital emitido. Preséntese 60 min antes en puerta de embarque.
+          </p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 sm:pb-24">
+      <div class="mb-8">
+        <span class="text-xs font-bold uppercase tracking-widest text-[#0284c7]">Normativa IATA / OACI</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0a192f] mt-1">Guía Normativa de Franquicias de Equipaje</h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <article class="bg-white rounded-xl border border-slate-200 shadow-sm p-6 border-t-4 border-[#0284c7]">
+          <span class="text-xs font-bold uppercase tracking-wider text-[#0284c7]">Cabina</span>
+          <h3 class="text-lg font-extrabold text-[#0a192f] mt-1 mb-3">Equipaje de Mano (Carry-on)</h3>
+          <ul class="text-xs sm:text-sm text-slate-600 space-y-2.5">
+            <li><strong class="text-[#0a192f]">Dimensiones máximas:</strong> 55 × 35 × 25 cm (incluye ruedas y asas).</li>
+            <li><strong class="text-[#0a192f]">Económica:</strong> 1 pieza de hasta 10 kg + 1 artículo personal bajo el asiento.</li>
+            <li><strong class="text-[#0a192f]">Ejecutiva / Primera:</strong> 2 piezas de hasta 10 kg c/u + artículo personal.</li>
+            <li><strong class="text-[#0a192f]">Líquidos:</strong> Envases individuales hasta 100 ml en bolsa hermética de 1 L.</li>
+          </ul>
+        </article>
+
+        <article class="bg-white rounded-xl border border-slate-200 shadow-sm p-6 border-t-4 border-[#d97706]">
+          <span class="text-xs font-bold uppercase tracking-wider text-[#d97706]">Bodega</span>
+          <h3 class="text-lg font-extrabold text-[#0a192f] mt-1 mb-3">Equipaje Facturado por Tarifa</h3>
+          <ul class="text-xs sm:text-sm text-slate-600 space-y-2.5">
+            <li><strong class="text-[#0a192f]">Económica Standard:</strong> 1 maleta facturada de hasta 23 kg (158 cm lineales).</li>
+            <li><strong class="text-[#0a192f]">Ejecutiva Business:</strong> 2 maletas facturadas de hasta 32 kg cada una.</li>
+            <li><strong class="text-[#0a192f]">Primera Clase Suite:</strong> 3 maletas facturadas de hasta 32 kg + prioridad Priority Tag.</li>
+            <li><strong class="text-[#0a192f]">Equipaje Especial:</strong> Tablas, bicicletas o instrumentos declarados con 48h previas.</li>
+          </ul>
+        </article>
+
+        <article class="bg-white rounded-xl border border-slate-200 shadow-sm p-6 border-t-4 border-red-600">
+          <span class="text-xs font-bold uppercase tracking-wider text-red-600">Seguridad OACI</span>
+          <h3 class="text-lg font-extrabold text-[#0a192f] mt-1 mb-3">Artículos Restringidos IATA/OACI</h3>
+          <ul class="text-xs sm:text-sm text-slate-600 space-y-2.5">
+            <li><strong class="text-[#0a192f]">Baterías de Litio:</strong> Power banks y repuestos (&le; 100 Wh) permitidos únicamente en equipaje de mano, prohibidos en bodega.</li>
+            <li><strong class="text-[#0a192f]">Prohibidos en Cabina y Bodega:</strong> Explosivos, gases comprimidos, líquidos inflamables, corrosivos y oxidantes.</li>
+            <li><strong class="text-[#0a192f]">Objetos Punzocortantes:</strong> Solo permitidos debidamente embalados en equipaje facturado.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-[#06101f] text-slate-300 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div>
+        <span class="text-white font-extrabold text-lg tracking-tight">SKYLINE AIRWAYS</span>
+        <p class="text-xs text-[#d97706] font-semibold uppercase tracking-widest mt-1">International · IATA: SK</p>
+        <p class="text-sm text-slate-400 mt-3">
+          Aerolínea internacional certificada IOSA operando rutas de largo alcance y carga aérea global.
+        </p>
+      </div>
+      <div>
+        <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-3">Navegación</h4>
+        <ul class="space-y-2 text-sm">
+          <li><a href="index.html" class="hover:text-[#d97706] transition-colors">Inicio &amp; Destinos</a></li>
+          <li><a href="flota.html" class="hover:text-[#d97706] transition-colors">Flota &amp; Cabinas</a></li>
+          <li><a href="reservas.html" class="hover:text-[#d97706] transition-colors">Reservas, Check-in &amp; Equipaje</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-3">Estándares</h4>
+        <ul class="space-y-2 text-sm text-slate-400">
+          <li>Auditoría Seguridad IOSA</li>
+          <li>Regulación Equipaje IATA/OACI</li>
+          <li>Operaciones ETOPS-330</li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-3">Centro de Operaciones</h4>
+        <p class="text-sm text-slate-400">concierge@skylineairways.com</p>
+        <p class="text-sm text-slate-400 mt-1">Atención 24/7 Pasajeros &amp; Cargo</p>
+      </div>
+    </div>
+    <div class="border-t border-white/10 py-5 text-center text-xs text-slate-500">
+      &copy; 2026 SkyLine International Airways. Todos los derechos reservados.
+    </div>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('icon-open');
+    const iconClose = document.getElementById('icon-close');
+
+    menuBtn.addEventListener('click', () => {
+      const isExpanded = menuBtn.getAttribute('aria-expanded') === 'true';
+      menuBtn.setAttribute('aria-expanded', String(!isExpanded));
+      mobileMenu.classList.toggle('hidden');
+      iconOpen.classList.toggle('hidden');
+      iconClose.classList.toggle('hidden');
+    });
+
+    const bkOrigin = document.getElementById('bk-origin');
+    const bkDest = document.getElementById('bk-dest');
+    const bkDate = document.getElementById('bk-date');
+    const bkCabin = document.getElementById('bk-cabin');
+    const bkPax = document.getElementById('bk-pax');
+    const liveFare = document.getElementById('live-fare');
+    const liveFareNote = document.getElementById('live-fare-note');
+
+    const today = new Date().toISOString().split('T')[0];
+    bkDate.min = today;
+    bkDate.value = today;
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('origin')) bkOrigin.value = params.get('origin');
+    if (params.get('dest')) bkDest.value = params.get('dest');
+    if (params.get('date')) bkDate.value = params.get('date');
+    if (params.get('cabin')) bkCabin.value = params.get('cabin');
+
+    function calculateFare() {
+      const origin = bkOrigin.value;
+      const dest = bkDest.value;
+      const cabin = bkCabin.value;
+      const pax = Math.max(1, parseInt(bkPax.value, 10) || 1);
+
+      let base = 680;
+      if (dest === 'DXB' || dest === 'DOH') base = 1120;
+      else if (dest === 'LHR' || dest === 'CDG' || dest === 'MAD') base = 890;
+      else if (dest === 'MIA' || dest === 'JFK') base = 460;
+      if (origin === 'GRU' && (dest === 'DXB' || dest === 'CDG')) base += 180;
+
+      const mult = cabin === 'Primera Clase' ? 4.2 : cabin === 'Ejecutiva' ? 2.4 : 1.0;
+      const total = Math.round(base * mult * pax);
+      liveFare.textContent = `$${total.toLocaleString('en-US')} USD`;
+      liveFareNote.textContent = `${cabin} · ${pax} ${pax === 1 ? 'pasajero' : 'pasajeros'}`;
+      return total;
+    }
+
+    [bkOrigin, bkDest, bkCabin, bkPax].forEach((el) => {
+      el.addEventListener('change', calculateFare);
+      el.addEventListener('input', calculateFare);
+    });
+    calculateFare();
+
+    const flightRegistry = {
+      'SKY-742910': {
+        ref: 'SKY-742910 · Vuelo SK-208',
+        route: 'BOG → MAD',
+        status: 'CHECK-IN ABIERTO',
+        aircraft: 'Boeing 787-9 Dreamliner',
+        gate: 'T1 · Puerta A14',
+        dep: '21:45 Hora Local',
+        seat: '14A (Ventana)'
+      },
+      'SK-104': {
+        ref: 'Vuelo SK-104',
+        route: 'BOG → MIA',
+        status: 'A TIEMPO · EN EMBARQUE',
+        aircraft: 'Airbus A321neo',
+        gate: 'T1 · Puerta B08',
+        dep: '10:20 Hora Local',
+        seat: 'Asignación en Check-in'
+      },
+      'SK-208': {
+        ref: 'Vuelo SK-208',
+        route: 'BOG → MAD',
+        status: 'A TIEMPO · PROGRAMADO',
+        aircraft: 'Boeing 787-9 Dreamliner',
+        gate: 'T1 · Puerta A14',
+        dep: '21:45 Hora Local',
+        seat: 'Asignación en Check-in'
+      },
+      'SK-412': {
+        ref: 'Vuelo SK-412',
+        route: 'MAD → DXB',
+        status: 'A TIEMPO · PROGRAMADO',
+        aircraft: 'Airbus A350-900',
+        gate: 'T4S · Puerta S22',
+        dep: '14:30 Hora Local',
+        seat: 'Asignación en Check-in'
+      }
+    };
+
+    function generatePNR() {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let suffix = '';
+      for (let i = 0; i < 6; i++) {
+        suffix += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      return `SKY-${suffix}`;
+    }
+
+    const bookingForm = document.getElementById('booking-form');
+    const bkError = document.getElementById('bk-error');
+    const pnrCard = document.getElementById('pnr-card');
+
+    bookingForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      bkError.classList.add('hidden');
+
+      const paxName = document.getElementById('passenger-name').value.trim();
+      const origin = bkOrigin.value;
+      const dest = bkDest.value;
+      const dateVal = bkDate.value;
+      const cabin = bkCabin.value;
+      const paxCount = parseInt(bkPax.value, 10);
+
+      if (!paxName || !dateVal || Number.isNaN(paxCount) || paxCount < 1 || paxCount > 9) {
+        bkError.textContent = 'Complete el nombre del titular, fecha válida y cantidad de pasajeros (1 a 9).';
+        bkError.classList.remove('hidden');
+        return;
+      }
+
+      if (origin === dest) {
+        bkError.textContent = 'El aeropuerto de origen y destino deben ser distintos.';
+        bkError.classList.remove('hidden');
+        return;
+      }
+
+      const pnr = generatePNR();
+      const total = calculateFare();
+
+      document.getElementById('pnr-code').textContent = pnr;
+      document.getElementById('sum-pax-name').textContent = paxName;
+      document.getElementById('sum-route').textContent = `${origin} → ${dest}`;
+      document.getElementById('sum-date').textContent = dateVal;
+      document.getElementById('sum-cabin').textContent = `${cabin} · ${paxCount} ${paxCount === 1 ? 'pasajero' : 'pasajeros'}`;
+      document.getElementById('sum-total').textContent = `$${total.toLocaleString('en-US')} USD`;
+
+      flightRegistry[pnr] = {
+        ref: `${pnr} · ${paxName}`,
+        route: `${origin} → ${dest}`,
+        status: 'CONFIRMADO · CHECK-IN LISTO',
+        aircraft: dest === 'DXB' || dest === 'LHR' ? 'Airbus A350-900' : 'Boeing 787-9 Dreamliner',
+        gate: 'T1 · Por Asignar',
+        dep: `${dateVal} · 19:15`,
+        seat: cabin === 'Primera Clase' ? '2A (Suite)' : cabin === 'Ejecutiva' ? '6K (Lie-Flat)' : '22F (Ventana)'
+      };
+
+      pnrCard.classList.remove('hidden');
+      pnrCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+
+    const checkinForm = document.getElementById('checkin-form');
+    const checkinQuery = document.getElementById('checkin-query');
+    const checkinError = document.getElementById('checkin-error');
+    const checkinResult = document.getElementById('checkin-result');
+    const completeCheckinBtn = document.getElementById('complete-checkin-btn');
+    const ciConfirmedMsg = document.getElementById('ci-confirmed-msg');
+
+    function lookupFlight(rawCode) {
+      const code = rawCode.trim().toUpperCase();
+      checkinError.classList.add('hidden');
+      ciConfirmedMsg.classList.add('hidden');
+      completeCheckinBtn.classList.remove('hidden');
+
+      const record = flightRegistry[code];
+      if (!record) {
+        checkinResult.classList.add('hidden');
+        checkinError.textContent = 'No se encontró el PNR o número de vuelo. Pruebe con SKY-742910, SK-104, SK-208 o genere una reserva primero.';
+        checkinError.classList.remove('hidden');
+        return;
+      }
+
+      document.getElementById('ci-ref').textContent = record.ref;
+      document.getElementById('ci-route').textContent = record.route;
+      document.getElementById('ci-status').textContent = record.status;
+      document.getElementById('ci-aircraft').textContent = record.aircraft;
+      document.getElementById('ci-gate').textContent = record.gate;
+      document.getElementById('ci-dep').textContent = record.dep;
+      document.getElementById('ci-seat').textContent = record.seat;
+      checkinResult.classList.remove('hidden');
+    }
+
+    checkinForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      lookupFlight(checkinQuery.value);
+    });
+
+    document.querySelectorAll('.sample-code').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        checkinQuery.value = btn.dataset.code;
+        lookupFlight(btn.dataset.code);
+      });
+    });
+
+    completeCheckinBtn.addEventListener('click', () => {
+      document.getElementById('ci-status').textContent = 'BOARDING PASS EMITIDO';
+      completeCheckinBtn.classList.add('hidden');
+      ciConfirmedMsg.classList.remove('hidden');
+    });
+  </script>
+</body>
+</html>

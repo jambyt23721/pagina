@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<!-- Archivo: aerolinea/index.html -->
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkyLine International Airways | Inicio, Destinos &amp; Estado de Vuelos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            midnight: '#0a192f',
+            aviation: '#0284c7',
+            firstclass: '#d97706',
+            canvas: '#f8fafc',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-[#f8fafc] text-[#0a192f] font-sans antialiased pt-16 sm:pt-20">
+
+  <header class="fixed top-0 inset-x-0 z-50 bg-[#0a192f]/95 backdrop-blur-md border-b border-white/10 shadow-lg">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" aria-label="Navegación principal">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <a href="index.html" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-lg bg-[#0284c7] flex items-center justify-center shadow-md group-hover:bg-[#d97706] transition-colors">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+            </svg>
+          </div>
+          <div>
+            <span class="block text-white font-extrabold tracking-tight text-base sm:text-lg leading-none">SKYLINE AIRWAYS</span>
+            <span class="block text-[#d97706] text-[10px] sm:text-xs font-semibold tracking-widest uppercase mt-0.5">International · IATA: SK</span>
+          </div>
+        </a>
+
+        <div class="hidden md:flex items-center gap-2">
+          <a href="index.html" aria-current="page" class="px-4 py-2 rounded-lg text-sm font-semibold text-white bg-[#0284c7] shadow-sm">
+            Inicio &amp; Destinos
+          </a>
+          <a href="flota.html" class="px-4 py-2 rounded-lg text-sm font-medium text-slate-200 hover:text-white hover:bg-white/10 transition-colors">
+            Flota &amp; Cabinas
+          </a>
+          <a href="reservas.html" class="ml-2 px-5 py-2.5 rounded-lg text-sm font-bold text-white bg-[#d97706] hover:bg-amber-500 transition-colors shadow-md">
+            Reservas &amp; Check-in
+          </a>
+        </div>
+
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          class="md:hidden inline-flex items-center justify-center p-2 rounded-lg text-slate-200 hover:text-white hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-[#0284c7]"
+          aria-controls="mobile-menu"
+          aria-expanded="false"
+          aria-label="Abrir menú de navegación"
+        >
+          <svg id="icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="icon-close" class="hidden w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="mobile-menu" class="hidden md:hidden pb-4 pt-2 border-t border-white/10 space-y-1">
+        <a href="index.html" aria-current="page" class="block px-4 py-2.5 rounded-lg text-sm font-semibold text-white bg-[#0284c7]">
+          Inicio &amp; Destinos
+        </a>
+        <a href="flota.html" class="block px-4 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:text-white hover:bg-white/10">
+          Flota &amp; Cabinas
+        </a>
+        <a href="reservas.html" class="block px-4 py-2.5 rounded-lg text-sm font-bold text-white bg-[#d97706] mt-2">
+          Reservas &amp; Check-in
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="relative bg-[#0a192f] text-white overflow-hidden">
+      <div class="absolute inset-0 opacity-20 bg-[radial-gradient(#0284c7_1px,transparent_1px)] [background-size:28px_28px]"></div>
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+        <div class="max-w-3xl space-y-5 mb-10">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0284c7]/20 border border-[#0284c7]/40 text-sky-300 text-xs font-bold uppercase tracking-wider">
+            <span class="w-2 h-2 rounded-full bg-[#d97706] animate-pulse"></span>
+            Operaciones Globales · Certificación IOSA &amp; OACI
+          </span>
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+            Conectando Continentes con <span class="text-[#d97706]">Excelencia Aeronáutica</span>
+          </h1>
+          <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+            Vuela a bordo de nuestra flota widebody de última generación hacia los principales centros financieros de América, Europa y Medio Oriente con puntualidad líder en la industria.
+          </p>
+        </div>
+
+        <form id="quick-search-form" action="reservas.html" method="get" class="bg-white text-[#0a192f] rounded-2xl p-5 sm:p-7 shadow-2xl border-t-4 border-[#d97706]">
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="text-sm sm:text-base font-extrabold uppercase tracking-wider text-[#0a192f]">Buscador Rápido de Vuelos</h2>
+            <span class="text-xs font-semibold text-[#0284c7]">Tarifas en tiempo real</span>
+          </div>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4 items-end">
+            <div>
+              <label for="qs-origin" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Origen (IATA)</label>
+              <select id="qs-origin" name="origin" required class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#0284c7]">
+                <option value="BOG">Bogotá (BOG)</option>
+                <option value="MIA">Miami (MIA)</option>
+                <option value="MEX">Ciudad de México (MEX)</option>
+                <option value="GRU">São Paulo (GRU)</option>
+                <option value="LIM">Lima (LIM)</option>
+                <option value="MAD">Madrid (MAD)</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="qs-dest" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Destino (IATA)</label>
+              <select id="qs-dest" name="dest" required class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#0284c7]">
+                <option value="MAD">Madrid (MAD)</option>
+                <option value="LHR">Londres Heathrow (LHR)</option>
+                <option value="CDG">París Charles de Gaulle (CDG)</option>
+                <option value="DXB">Dubái (DXB)</option>
+                <option value="DOH">Doha (DOH)</option>
+                <option value="JFK">Nueva York (JFK)</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="qs-date" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Fecha de Salida</label>
+              <input type="date" id="qs-date" name="date" required class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#0284c7]">
+            </div>
+
+            <div>
+              <label for="qs-cabin" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Clase de Cabina</label>
+              <select id="qs-cabin" name="cabin" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#0284c7]">
+                <option value="Económica">Económica</option>
+                <option value="Ejecutiva">Ejecutiva</option>
+                <option value="Primera Clase">Primera Clase</option>
+              </select>
+            </div>
+
+            <div>
+              <button type="submit" class="w-full py-2.5 px-5 rounded-lg bg-[#d97706] hover:bg-amber-500 text-white font-bold text-sm uppercase tracking-wider shadow-md transition-all">
+                Buscar Vuelos
+              </button>
+            </div>
+          </div>
+          <p id="qs-error" class="hidden text-xs font-semibold text-red-600 mt-3" role="alert"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 relative z-10">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+        <div class="bg-white rounded-xl p-5 sm:p-6 shadow-md border-t-4 border-[#0284c7]">
+          <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Destinos Internacionales</p>
+          <p class="text-2xl sm:text-3xl font-extrabold text-[#0a192f] mt-1">88+</p>
+          <p class="text-xs text-slate-600 mt-1">Rutas directas y código compartido</p>
+        </div>
+        <div class="bg-white rounded-xl p-5 sm:p-6 shadow-md border-t-4 border-[#d97706]">
+          <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Índice de Puntualidad</p>
+          <p class="text-2xl sm:text-3xl font-extrabold text-[#0a192f] mt-1">96.8% <span class="text-sm font-semibold text-[#0284c7]">OTP</span></p>
+          <p class="text-xs text-slate-600 mt-1">Salidas en ventana de 15 min</p>
+        </div>
+        <div class="bg-white rounded-xl p-5 sm:p-6 shadow-md border-t-4 border-[#0a192f]">
+          <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Seguridad Operacional</p>
+          <p class="text-2xl sm:text-3xl font-extrabold text-[#0a192f] mt-1">IOSA</p>
+          <p class="text-xs text-slate-600 mt-1">Auditoría IATA vigente sin hallazgos</p>
+        </div>
+        <div class="bg-white rounded-xl p-5 sm:p-6 shadow-md border-t-4 border-[#0284c7]">
+          <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Viajero Frecuente</p>
+          <p class="text-2xl sm:text-3xl font-extrabold text-[#0a192f] mt-1">SkyClub</p>
+          <p class="text-xs text-slate-600 mt-1">Millas acumulables y upgrades VIP</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-[#0284c7]">Red de Operaciones</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0a192f] mt-1">Rutas Intercontinentales &amp; Regionales Activas</h2>
+          <p class="text-slate-600 mt-2 max-w-2xl text-sm sm:text-base">
+            Hubs estratégicos operando con bancos de conexión coordinados, tiempos mínimos de escala y seguimiento de despacho en tiempo real.
+          </p>
+        </div>
+        <a href="reservas.html" class="text-sm font-bold text-[#0284c7] hover:text-[#d97706]">
+          Consultar estado de vuelo &rarr;
+        </a>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <article class="bg-white rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow p-6">
+          <div class="flex items-center justify-between mb-4">
+            <span class="px-2.5 py-1 rounded bg-sky-50 text-[#0284c7] text-xs font-bold uppercase">Hub Américas</span>
+            <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded">En Operación</span>
+          </div>
+          <h3 class="text-lg font-bold text-[#0a192f] mb-4">Corredor Norte – Sur</h3>
+          <ul class="space-y-3 text-sm">
+            <li class="flex justify-between items-center border-b border-slate-100 pb-2">
+              <div>
+                <span class="font-bold text-[#0a192f]">BOG &harr; MIA</span>
+                <span class="block text-xs text-slate-500">Vuelo SK-104 · A321neo</span>
+              </div>
+              <span class="text-xs font-bold text-[#0284c7] bg-sky-50 px-2.5 py-1 rounded">21 freq/sem</span>
+            </li>
+            <li class="flex justify-between items-center border-b border-slate-100 pb-2">
+              <div>
+                <span class="font-bold text-[#0a192f]">MEX &harr; JFK</span>
+                <span class="block text-xs text-slate-500">Vuelo SK-118 · B737 MAX 8</span>
+              </div>
+              <span class="text-xs font-bold text-[#0284c7] bg-sky-50 px-2.5 py-1 rounded">14 freq/sem</span>
+            </li>
+            <li class="flex justify-between items-center">
+              <div>
+                <span class="font-bold text-[#0a192f]">GRU &harr; MIA</span>
+                <span class="block text-xs text-slate-500">Vuelo SK-202 · B787-9</span>
+              </div>
+              <span class="text-xs font-bold text-[#0284c7] bg-sky-50 px-2.5 py-1 rounded">10 freq/sem</span>
+            </li>
+          </ul>
+        </article>
+
+        <article class="bg-white rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow p-6">
+          <div class="flex items-center justify-between mb-4">
+            <span class="px-2.5 py-1 rounded bg-sky-50 text-[#0284c7] text-xs font-bold uppercase">Hub Europa</span>
+            <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded">Transatlántico</span>
+          </div>
+          <h3 class="text-lg font-bold text-[#0a192f] mb-4">Puente Atlántico</h3>
+          <ul class="space-y-3 text-sm">
+            <li class="flex justify-between items-center border-b border-slate-100 pb-2">
+              <div>
+                <span class="font-bold text-[#0a192f]">BOG &harr; MAD</span>
+                <span class="block text-xs text-slate-500">Vuelo SK-208 · B787-9</span>
+              </div>
+              <span class="text-xs font-bold text-[#0284c7] bg-sky-50 px-2.5 py-1 rounded">14 freq/sem</span>
+            </li>
+            <li class="flex justify-between items-center border-b border-slate-100 pb-2">
+              <div>
+                <span class="font-bold text-[#0a192f]">MIA &harr; LHR</span>
+                <span class="block text-xs text-slate-500">Vuelo SK-305 · A350-900</span>
+              </div>
+              <span class="text-xs font-bold text-[#0284c7] bg-sky-50 px-2.5 py-1 rounded">14 freq/sem</span>
+            </li>
+            <li class="flex justify-between items-center">
+              <div>
+                <span class="font-bold text-[#0a192f]">GRU &harr; CDG</span>
+                <span class="block text-xs text-slate-500">Vuelo SK-312 · B777-300ER</span>
+              </div>
+              <span class="text-xs font-bold text-[#0284c7] bg-sky-50 px-2.5 py-1 rounded">7 freq/sem</span>
+            </li>
+          </ul>
+        </article>
+
+        <article class="bg-white rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow p-6">
+          <div class="flex items-center justify-between mb-4">
+            <span class="px-2.5 py-1 rounded bg-amber-50 text-[#d97706] text-xs font-bold uppercase">Hub Medio Oriente</span>
+            <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded">Ultra Largo Alcance</span>
+          </div>
+          <h3 class="text-lg font-bold text-[#0a192f] mb-4">Rutas Golfo &amp; Asia</h3>
+          <ul class="space-y-3 text-sm">
+            <li class="flex justify-between items-center border-b border-slate-100 pb-2">
+              <div>
+                <span class="font-bold text-[#0a192f]">MAD &harr; DXB</span>
+                <span class="block text-xs text-slate-500">Vuelo SK-412 · A350-900</span>
+              </div>
+              <span class="text-xs font-bold text-[#d97706] bg-amber-50 px-2.5 py-1 rounded">7 freq/sem</span>
+            </li>
+            <li class="flex justify-between items-center border-b border-slate-100 pb-2">
+              <div>
+                <span class="font-bold text-[#0a192f]">LHR &harr; DOH</span>
+                <span class="block text-xs text-slate-500">Vuelo SK-420 · B777-300ER</span>
+              </div>
+              <span class="text-xs font-bold text-[#d97706] bg-amber-50 px-2.5 py-1 rounded">14 freq/sem</span>
+            </li>
+            <li class="flex justify-between items-center">
+              <div>
+                <span class="font-bold text-[#0a192f]">GRU &harr; DXB</span>
+                <span class="block text-xs text-slate-500">Vuelo SK-450 · B777-300ER</span>
+              </div>
+              <span class="text-xs font-bold text-[#d97706] bg-amber-50 px-2.5 py-1 rounded">5 freq/sem</span>
+            </li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="bg-[#0a192f] text-white py-14 sm:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-12">
+          <span class="text-xs font-bold uppercase tracking-widest text-[#d97706]">Estándar SkyLine</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold mt-2">Experiencia de Viaje Paso a Paso</h2>
+          <p class="text-slate-300 mt-3 text-sm sm:text-base">
+            Procesos aeroportuarios optimizados y hospitalidad de clase mundial en cada etapa de tu vuelo.
+          </p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="bg-white/5 border border-white/10 rounded-xl p-6">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-[#0284c7] text-white font-extrabold text-sm mb-4">01</span>
+            <h3 class="text-lg font-bold mb-2">Check-in Digital 24h Antes</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Selección anticipada de asiento, verificación documental automatizada y pase de abordar Wallet/QR listo desde 24 horas antes del despegue.
+            </p>
+          </div>
+
+          <div class="bg-white/5 border border-white/10 rounded-xl p-6">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-[#0284c7] text-white font-extrabold text-sm mb-4">02</span>
+            <h3 class="text-lg font-bold mb-2">Salas VIP Lounge</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Acceso exclusivo para Primera Clase, Ejecutiva y miembros SkyClub Platinum con duchas privadas, buffet gourmet y estaciones de trabajo silenciosas.
+            </p>
+          </div>
+
+          <div class="bg-white/5 border border-white/10 rounded-xl p-6">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-[#0284c7] text-white font-extrabold text-sm mb-4">03</span>
+            <h3 class="text-lg font-bold mb-2">Embarque Biométrico Prioritario</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Puertas e-Gates con reconocimiento facial sin contacto que reducen el tiempo de abordaje en un 45% manteniendo el más alto control de seguridad.
+            </p>
+          </div>
+
+          <div class="bg-white/5 border border-white/10 rounded-xl p-6">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-[#d97706] text-white font-extrabold text-sm mb-4">04</span>
+            <h3 class="text-lg font-bold mb-2">Alta Gastronomía a Bordo</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Menús de temporada diseñados por chefs internacionales, carta de vinos premiados, suites cama 180° y Wi-Fi satelital de alta velocidad.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-[#06101f] text-slate-300 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div>
+        <span class="text-white font-extrabold text-lg tracking-tight">SKYLINE AIRWAYS</span>
+        <p class="text-xs text-[#d97706] font-semibold uppercase tracking-widest mt-1">International · IATA: SK</p>
+        <p class="text-sm text-slate-400 mt-3">
+          Aerolínea internacional certificada IOSA operando rutas de largo alcance y carga aérea global.
+        </p>
+      </div>
+      <div>
+        <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-3">Navegación</h4>
+        <ul class="space-y-2 text-sm">
+          <li><a href="index.html" class="hover:text-[#d97706] transition-colors">Inicio &amp; Destinos</a></li>
+          <li><a href="flota.html" class="hover:text-[#d97706] transition-colors">Flota &amp; Cabinas</a></li>
+          <li><a href="reservas.html" class="hover:text-[#d97706] transition-colors">Reservas, Check-in &amp; Equipaje</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-3">Estándares</h4>
+        <ul class="space-y-2 text-sm text-slate-400">
+          <li>Auditoría Seguridad IOSA</li>
+          <li>Regulación Equipaje IATA/OACI</li>
+          <li>Operaciones ETOPS-330</li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-3">Centro de Operaciones</h4>
+        <p class="text-sm text-slate-400">concierge@skylineairways.com</p>
+        <p class="text-sm text-slate-400 mt-1">Atención 24/7 Pasajeros &amp; Cargo</p>
+      </div>
+    </div>
+    <div class="border-t border-white/10 py-5 text-center text-xs text-slate-500">
+      &copy; 2026 SkyLine International Airways. Todos los derechos reservados.
+    </div>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('icon-open');
+    const iconClose = document.getElementById('icon-close');
+
+    menuBtn.addEventListener('click', () => {
+      const isExpanded = menuBtn.getAttribute('aria-expanded') === 'true';
+      menuBtn.setAttribute('aria-expanded', String(!isExpanded));
+      mobileMenu.classList.toggle('hidden');
+      iconOpen.classList.toggle('hidden');
+      iconClose.classList.toggle('hidden');
+    });
+
+    const dateInput = document.getElementById('qs-date');
+    const today = new Date().toISOString().split('T')[0];
+    dateInput.min = today;
+    dateInput.value = today;
+
+    const quickSearchForm = document.getElementById('quick-search-form');
+    const qsError = document.getElementById('qs-error');
+
+    quickSearchForm.addEventListener('submit', (e) => {
+      const origin = document.getElementById('qs-origin').value;
+      const dest = document.getElementById('qs-dest').value;
+      if (origin === dest) {
+        e.preventDefault();
+        qsError.textContent = 'El aeropuerto de origen y el de destino no pueden ser iguales.';
+        qsError.classList.remove('hidden');
+      } else {
+        qsError.classList.add('hidden');
+      }
+    });
+  </script>
+</body>
+</html>
