@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<!-- Archivo: manhwav2/biblioteca.html -->
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi Biblioteca &amp; Recomendador Interactivo | ManhwaVerse</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            night: '#0f172a',
+            slatecard: '#1e293b',
+            webtoon: '#6366f1',
+            amberhi: '#f59e0b',
+            lighttext: '#f8fafc',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-[#0f172a] text-[#f8fafc] font-sans antialiased pt-16 sm:pt-20">
+
+  <header class="fixed top-0 inset-x-0 z-50 bg-[#0f172a]/95 backdrop-blur-md border-b border-slate-800 shadow-xl">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" aria-label="Navegación principal">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <a href="index.html" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-xl bg-[#6366f1] flex items-center justify-center shadow-lg group-hover:bg-[#f59e0b] transition-colors">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+          </div>
+          <div>
+            <span class="block text-[#f8fafc] font-extrabold tracking-tight text-base sm:text-lg leading-none">MANHWAVERSE</span>
+            <span class="block text-[#f59e0b] text-[10px] sm:text-xs font-semibold tracking-widest uppercase mt-0.5">Biblioteca Digital Webtoon</span>
+          </div>
+        </a>
+
+        <div class="hidden md:flex items-center gap-2">
+          <a href="index.html" class="px-4 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-[#1e293b] transition-colors">
+            Inicio &amp; Estrenos
+          </a>
+          <a href="catalogo.html" class="px-4 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-[#1e293b] transition-colors">
+            Catálogo Visual
+          </a>
+          <a href="biblioteca.html" aria-current="page" class="px-4 py-2 rounded-lg text-sm font-semibold text-white bg-[#6366f1] shadow-sm">
+            Mi Biblioteca
+          </a>
+          <a href="terminos.html" class="px-4 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-[#1e293b] transition-colors">
+            Términos
+          </a>
+        </div>
+
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          class="md:hidden inline-flex items-center justify-center p-2 rounded-lg text-slate-300 hover:text-white hover:bg-[#1e293b] focus:outline-none focus:ring-2 focus:ring-[#6366f1]"
+          aria-controls="mobile-menu"
+          aria-expanded="false"
+          aria-label="Abrir menú de navegación"
+        >
+          <svg id="icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="icon-close" class="hidden w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="mobile-menu" class="hidden md:hidden pb-4 pt-2 border-t border-slate-800 space-y-1">
+        <a href="index.html" class="block px-4 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-[#1e293b]">
+          Inicio &amp; Estrenos
+        </a>
+        <a href="catalogo.html" class="block px-4 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-[#1e293b]">
+          Catálogo Visual
+        </a>
+        <a href="biblioteca.html" aria-current="page" class="block px-4 py-2.5 rounded-lg text-sm font-semibold text-white bg-[#6366f1]">
+          Mi Biblioteca
+        </a>
+        <a href="terminos.html" class="block px-4 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-[#1e293b]">
+          Términos y Condiciones
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="bg-[#1e293b]/60 border-b border-slate-800 py-12 sm:py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <span class="text-xs font-bold uppercase tracking-widest text-[#f59e0b]">Entretenimiento Personalizado</span>
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-[#f8fafc] mt-2">Mi Biblioteca &amp; Recomendador Interactivo</h1>
+        <p class="text-slate-300 mt-3 max-w-3xl text-sm sm:text-base">
+          Gira la ruleta "¿Qué leo hoy?", organiza tu lista personal de favoritos con código de perfil compartible y prueba el simulador de lectura vertical.
+        </p>
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid lg:grid-cols-12 gap-8 items-start">
+      <div class="lg:col-span-6 bg-[#1e293b] rounded-2xl border border-slate-700 shadow-xl p-6 sm:p-8">
+        <div class="border-b border-slate-700 pb-4 mb-6">
+          <span class="text-xs font-bold uppercase tracking-widest text-[#f59e0b]">Ruleta de Manhwa</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-[#f8fafc] mt-1">¿Qué Leo Hoy?</h2>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1">
+            Elige tu estado de ánimo o género preferido y recibe una recomendación sorpresa con su portada oficial.
+          </p>
+        </div>
+
+        <div class="space-y-4">
+          <div>
+            <label for="mood-select" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">
+              Estado de Ánimo / Género
+            </label>
+            <select id="mood-select" class="w-full px-4 py-2.5 rounded-lg bg-[#0f172a] border border-slate-700 text-sm text-[#f8fafc] focus:outline-none focus:ring-2 focus:ring-[#6366f1]">
+              <option value="all">Sorpréndeme (Cualquier estilo)</option>
+              <option value="accion">Adrenalina y Batallas Épicas</option>
+              <option value="sistema">Estrategia, Mazmorras y Sistemas</option>
+              <option value="romance">Romance Imperial y Emociones</option>
+              <option value="thriller">Tensión Psicológica y Misterio</option>
+            </select>
+          </div>
+
+          <button id="spin-btn" type="button" class="w-full py-3.5 rounded-xl bg-[#f59e0b] hover:bg-amber-400 text-[#0f172a] font-extrabold text-sm uppercase tracking-wider shadow-lg transition-all">
+            Girar Ruleta de Recomendación
+          </button>
+        </div>
+
+        <div id="roulette-result" class="mt-6 bg-[#0f172a] border border-slate-700 rounded-xl p-5 flex flex-col sm:flex-row gap-5 items-center sm:items-start">
+          <img
+            id="rec-cover"
+            alt="Portada oficial de la recomendación de manhwa"
+            class="w-32 aspect-[2/3] object-cover rounded-xl border border-slate-700 shrink-0"
+          >
+          <div class="space-y-2.5 text-center sm:text-left">
+            <span id="rec-tag" class="inline-block px-2.5 py-0.5 rounded bg-[#6366f1]/25 text-indigo-300 text-[11px] font-bold uppercase">Acción · Sistema</span>
+            <h3 id="rec-title" class="text-xl font-extrabold text-[#f8fafc]">Solo Leveling</h3>
+            <p id="rec-synopsis" class="text-xs text-slate-300 leading-relaxed">
+              El cazador más débil desbloquea una interfaz secreta que lo transforma en el monarca de las sombras.
+            </p>
+            <p class="text-xs text-[#f59e0b] font-semibold" id="rec-reason">
+              Motivo para leerlo hoy: Ritmo vertiginoso, combates visualmente deslumbrantes y progresión adictiva desde el episodio 1.
+            </p>
+            <button id="rec-add-btn" type="button" class="mt-2 px-4 py-2 rounded-lg bg-[#6366f1] hover:bg-indigo-500 text-white text-xs font-bold uppercase tracking-wider">
+              + Guardar en Mis Favoritos
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6 bg-[#1e293b] rounded-2xl border border-slate-700 shadow-xl p-6 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700 pb-4 mb-6">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-[#6366f1]">Gestor de Lectura</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-[#f8fafc] mt-1">Mis Favoritos</h2>
+          </div>
+          <button id="gen-profile-btn" type="button" class="px-4 py-2 rounded-lg bg-[#6366f1] hover:bg-indigo-500 text-white text-xs font-bold uppercase tracking-wider">
+            Generar Código MHW
+          </button>
+        </div>
+
+        <form id="add-favorite-form" class="grid sm:grid-cols-12 gap-3 mb-5">
+          <div class="sm:col-span-6">
+            <label for="fav-title" class="sr-only">Título del manhwa</label>
+            <input type="text" id="fav-title" required placeholder="Añadir manhwa (ej. Solo Leveling)" class="w-full px-3.5 py-2.5 rounded-lg bg-[#0f172a] border border-slate-700 text-sm text-[#f8fafc] placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#6366f1]">
+          </div>
+          <div class="sm:col-span-4">
+            <label for="fav-status" class="sr-only">Estado de lectura</label>
+            <select id="fav-status" class="w-full px-3.5 py-2.5 rounded-lg bg-[#0f172a] border border-slate-700 text-sm text-[#f8fafc] focus:outline-none focus:ring-2 focus:ring-[#6366f1]">
+              <option value="Por leer">Por leer</option>
+              <option value="En lectura">En lectura</option>
+              <option value="Terminado">Terminado</option>
+            </select>
+          </div>
+          <div class="sm:col-span-2">
+            <button type="submit" class="w-full py-2.5 rounded-lg bg-[#f59e0b] hover:bg-amber-400 text-[#0f172a] font-extrabold text-sm">
+              Añadir
+            </button>
+          </div>
+        </form>
+
+        <ul id="favorites-list" class="space-y-2.5 max-h-72 overflow-y-auto pr-1"></ul>
+
+        <div id="profile-code-box" class="hidden mt-5 rounded-xl bg-[#0f172a] border border-[#f59e0b] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span class="text-[11px] uppercase tracking-widest text-[#f59e0b] font-bold">Perfil Lector Listo para Compartir</span>
+            <p id="profile-summary" class="text-xs text-slate-300 mt-0.5">-</p>
+          </div>
+          <span id="mhw-profile-code" class="px-4 py-2 rounded-lg bg-[#6366f1] text-white font-mono font-extrabold text-sm tracking-wider">
+            MHW-000000
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 sm:pb-24">
+      <div class="bg-[#1e293b] rounded-2xl border border-slate-700 shadow-xl overflow-hidden">
+        <div class="px-6 py-5 border-b border-slate-700 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-[#f59e0b]">Vista Previa Interactiva</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-[#f8fafc]">Simulador de Lector Vertical</h2>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <select id="reader-chapter" aria-label="Seleccionar capítulo" class="px-3 py-1.5 rounded-lg bg-[#0f172a] border border-slate-600 text-xs font-bold text-[#f8fafc]">
+              <option value="1">Solo Leveling · Cap. 01</option>
+              <option value="2">Tower of God · Cap. 01</option>
+              <option value="3">Omniscient Reader · Cap. 01</option>
+            </select>
+
+            <button id="toggle-theme-btn" type="button" class="px-3 py-1.5 rounded-lg bg-[#6366f1] text-white text-xs font-bold">
+              Modo: Nocturno
+            </button>
+
+            <select id="reader-zoom" aria-label="Ajustar tamaño de panel" class="px-3 py-1.5 rounded-lg bg-[#0f172a] border border-slate-600 text-xs font-bold text-[#f8fafc]">
+              <option value="max-w-md">Tamaño: Compacto</option>
+              <option value="max-w-xl" selected>Tamaño: Estándar</option>
+              <option value="max-w-3xl">Tamaño: Amplio</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="reader-viewport" class="bg-[#0f172a] p-6 sm:p-10 transition-colors duration-300">
+          <div id="reader-canvas" class="max-w-xl mx-auto space-y-6 transition-all duration-300">
+            <div class="text-center pb-4 border-b border-slate-700/60">
+              <span id="panel-chapter-label" class="text-xs font-bold uppercase tracking-widest text-[#f59e0b]">Solo Leveling · Capítulo 01</span>
+              <h3 id="panel-chapter-title" class="text-xl font-extrabold mt-1">El Despertar del Jugador</h3>
+            </div>
+
+            <div class="rounded-xl overflow-hidden border border-slate-700 shadow-lg bg-[#0f172a]">
+              <img
+                id="panel-cover"
+                alt="Portada oficial del capítulo en el simulador de lectura"
+                class="w-full aspect-[3/4] object-cover"
+              >
+            </div>
+
+            <div class="rounded-xl p-5 bg-[#1e293b] border-l-4 border-[#6366f1] text-[#f8fafc] shadow">
+              <p id="panel-dialogue-1" class="text-sm sm:text-base font-semibold leading-relaxed">
+                “[Notificación del Sistema]: Has cumplido los requisitos ocultos de la misión secreta. ¿Aceptarás convertirte en Jugador?”
+              </p>
+            </div>
+
+            <div class="rounded-xl overflow-hidden border border-slate-700 shadow-lg">
+              <img
+                id="panel-art-2"
+                alt="Viñeta vertical ilustrada de webtoon"
+                class="w-full aspect-[3/4] object-cover"
+              >
+            </div>
+
+            <div class="rounded-xl p-5 bg-[#1e293b] border-l-4 border-[#f59e0b] text-[#f8fafc] shadow">
+              <p id="panel-dialogue-2" class="text-sm sm:text-base font-semibold leading-relaxed">
+                “El tiempo restante es de 0.02 segundos. Si mi única oportunidad es seguir adelante... entonces acepto.”
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-[#090e1a] text-slate-300 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div>
+        <span class="text-[#f8fafc] font-extrabold text-lg tracking-tight">MANHWAVERSE</span>
+        <p class="text-xs text-[#f59e0b] font-semibold uppercase tracking-widest mt-1">Biblioteca Digital Webtoon</p>
+        <p class="text-sm text-slate-400 mt-3">
+          Espacio digital dedicado a la lectura inmersiva y descubrimiento de narrativa secuencial coreana.
+        </p>
+      </div>
+      <div>
+        <h4 class="text-[#f8fafc] font-bold text-sm uppercase tracking-wider mb-3">Explorar</h4>
+        <ul class="space-y-2 text-sm">
+          <li><a href="index.html" class="hover:text-[#f59e0b] transition-colors">Inicio &amp; Estrenos</a></li>
+          <li><a href="catalogo.html" class="hover:text-[#f59e0b] transition-colors">Catálogo Visual</a></li>
+          <li><a href="biblioteca.html" class="hover:text-[#f59e0b] transition-colors">Mi Biblioteca &amp; Ruleta</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-[#f8fafc] font-bold text-sm uppercase tracking-wider mb-3">Comunidad</h4>
+        <ul class="space-y-2 text-sm">
+          <li><a href="terminos.html" class="hover:text-[#f59e0b] transition-colors">Términos y Condiciones</a></li>
+          <li><a href="terminos.html#comunidad" class="hover:text-[#f59e0b] transition-colors">Política Anti-Spoilers</a></li>
+          <li><a href="terminos.html#clasificacion" class="hover:text-[#f59e0b] transition-colors">Clasificación por Edades</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-[#f8fafc] font-bold text-sm uppercase tracking-wider mb-3">Curaduría</h4>
+        <p class="text-sm text-slate-400">lectura@manhwaverse.com</p>
+        <p class="text-sm text-slate-400 mt-1">Seúl · Madrid · Buenos Aires</p>
+      </div>
+    </div>
+    <div class="border-t border-slate-800 py-5 text-center text-xs text-slate-500">
+      &copy; 2026 ManhwaVerse. Plataforma de lectura y entretenimiento digital.
+    </div>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('icon-open');
+    const iconClose = document.getElementById('icon-close');
+
+    menuBtn.addEventListener('click', () => {
+      const isExpanded = menuBtn.getAttribute('aria-expanded') === 'true';
+      menuBtn.setAttribute('aria-expanded', String(!isExpanded));
+      mobileMenu.classList.toggle('hidden');
+      iconOpen.classList.toggle('hidden');
+      iconClose.classList.toggle('hidden');
+    });
+
+    function createTypographicCoverSvg(title, studio, accent = '#6366f1') {
+      const safeTitle = String(title).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      const safeStudio = String(studio || 'Webtoon Edition').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      const words = safeTitle.split(' ');
+      const mid = Math.ceil(words.length / 2);
+      const line1 = words.slice(0, mid).join(' ');
+      const line2 = words.slice(mid).join(' ');
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400">
+          <defs>
+            <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#0f172a"/>
+              <stop offset="55%" stop-color="#1e293b"/>
+              <stop offset="100%" stop-color="${accent}"/>
+            </linearGradient>
+          </defs>
+          <rect width="300" height="400" fill="url(#bg)"/>
+          <rect x="18" y="18" width="264" height="364" rx="12" fill="none" stroke="${accent}" stroke-opacity="0.65" stroke-width="2"/>
+          <text x="150" y="90" fill="#f59e0b" font-family="sans-serif" font-size="11" font-weight="bold" letter-spacing="3" text-anchor="middle">MANHWAVERSE</text>
+          <text x="150" y="195" fill="#f8fafc" font-family="sans-serif" font-size="22" font-weight="800" text-anchor="middle">${line1}</text>
+          ${line2 ? `<text x="150" y="226" fill="#f8fafc" font-family="sans-serif" font-size="22" font-weight="800" text-anchor="middle">${line2}</text>` : ''}
+          <line x1="95" y1="260" x2="205" y2="260" stroke="#f59e0b" stroke-width="2"/>
+          <text x="150" y="295" fill="#cbd5e1" font-family="sans-serif" font-size="13" font-weight="600" text-anchor="middle">${safeStudio}</text>
+        </svg>`;
+      return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+    }
+
+    function createComicPanelSvg(heading, subtitle, accent = '#6366f1') {
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">
+          <defs>
+            <radialGradient id="rg" cx="50%" cy="35%" r="65%">
+              <stop offset="0%" stop-color="${accent}" stop-opacity="0.7"/>
+              <stop offset="60%" stop-color="#1e293b"/>
+              <stop offset="100%" stop-color="#0f172a"/>
+            </radialGradient>
+          </defs>
+          <rect width="600" height="800" fill="url(#rg)"/>
+          <g stroke="${accent}" stroke-opacity="0.25" stroke-width="2">
+            <line x1="300" y1="0" x2="40" y2="800"/>
+            <line x1="300" y1="0" x2="180" y2="800"/>
+            <line x1="300" y1="0" x2="420" y2="800"/>
+            <line x1="300" y1="0" x2="560" y2="800"/>
+          </g>
+          <rect x="48" y="280" width="504" height="210" rx="18" fill="#0f172a" fill-opacity="0.88" stroke="#f59e0b" stroke-width="3"/>
+          <text x="300" y="355" fill="#f59e0b" font-family="sans-serif" font-size="20" font-weight="800" letter-spacing="3" text-anchor="middle">${heading}</text>
+          <text x="300" y="410" fill="#f8fafc" font-family="sans-serif" font-size="28" font-weight="800" text-anchor="middle">${subtitle}</text>
+          <text x="300" y="455" fill="#94a3b8" font-family="sans-serif" font-size="14" text-anchor="middle">SCROLL VERTICAL · MODO LECTURA</text>
+        </svg>`;
+      return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+    }
+
+    async function fetchOfficialCover(title) {
+      const cacheKey = `mhw_cover_v2_${title}`;
+      try {
+        const cached = sessionStorage.getItem(cacheKey);
+        if (cached) return cached;
+      } catch {}
+
+      try {
+        const res = await fetch('https://graphql.anilist.co', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            query: `query ($search: String) {
+              Page(perPage: 1) {
+                media(search: $search, type: MANGA, sort: POPULARITY_DESC) {
+                  coverImage { extraLarge large medium }
+                }
+              }
+            }`,
+            variables: { search: title }
+          })
+        });
+        if (res.ok) {
+          const json = await res.json();
+          const media = json?.data?.Page?.media?.[0];
+          const url = media?.coverImage?.extraLarge || media?.coverImage?.large || media?.coverImage?.medium;
+          if (url) {
+            try { sessionStorage.setItem(cacheKey, url); } catch {}
+            return url;
+          }
+        }
+      } catch {}
+
+      try {
+        const jRes = await fetch(`https://api.jikan.moe/v4/manga?q=${encodeURIComponent(title)}&limit=1`);
+        if (jRes.ok) {
+          const jJson = await jRes.json();
+          const url = jJson?.data?.[0]?.images?.jpg?.large_image_url || jJson?.data?.[0]?.images?.jpg?.image_url;
+          if (url) {
+            try { sessionStorage.setItem(cacheKey, url); } catch {}
+            return url;
+          }
+        }
+      } catch {}
+
+      try {
+        const kRes = await fetch(`https://kitsu.io/api/edge/manga?filter[text]=${encodeURIComponent(title)}&page[limit]=1`);
+        if (kRes.ok) {
+          const kJson = await kRes.json();
+          const url = kJson?.data?.[0]?.attributes?.posterImage?.large || kJson?.data?.[0]?.attributes?.posterImage?.original;
+          if (url) {
+            try { sessionStorage.setItem(cacheKey, url); } catch {}
+            return url;
+          }
+        }
+      } catch {}
+
+      return null;
+    }
+
+    async function applyCoverToImg(imgEl, title, studio, accent) {
+      const fallbackSvg = createTypographicCoverSvg(title, studio, accent);
+      imgEl.src = fallbackSvg;
+      imgEl.onerror = () => {
+        imgEl.onerror = null;
+        imgEl.src = fallbackSvg;
+      };
+      const url = await fetchOfficialCover(title);
+      if (url && imgEl.dataset.targetTitle === title) {
+        imgEl.src = url;
+      }
+    }
+
+    const manhwaPool = [
+      {
+        title: 'Solo Leveling',
+        studio: 'REDICE Studio',
+        accent: '#6366f1',
+        category: 'accion',
+        tag: 'Acción · Sistema',
+        synopsis: 'El cazador más débil desbloquea una interfaz secreta que lo transforma en el monarca de las sombras.',
+        reason: 'Ritmo vertiginoso, combates visualmente deslumbrantes y progresión adictiva desde el episodio 1.'
+      },
+      {
+        title: 'Tower of God',
+        studio: 'SIU / Naver Webtoon',
+        accent: '#f59e0b',
+        category: 'accion',
+        tag: 'Acción · Fantasía',
+        synopsis: 'Baam entra en la legendaria Torre donde cada piso exige superar desafíos estratégicos junto a aliados inesperados.',
+        reason: 'Construcción de mundo monumental llena de misterios, pruebas tácticas y evolución artística notable.'
+      },
+      {
+        title: "Omniscient Reader's Viewpoint",
+        studio: 'REDICE / Sing Shong',
+        accent: '#4f46e5',
+        category: 'sistema',
+        tag: 'Ciencia Ficción · Sistema',
+        synopsis: 'Kim Dokja utiliza su conocimiento absoluto de una novela web apocalíptica para sobrevivir junto a constelaciones míticas.',
+        reason: 'Brillante metanarrativa, giros impredecibles y un protagonista calculador con humor inteligente.'
+      },
+      {
+        title: 'The Beginning After The End',
+        studio: 'TurtleMe / Kisai',
+        accent: '#0284c7',
+        category: 'accion',
+        tag: 'Fantasía · Reencarnación',
+        synopsis: 'El antiguo rey Grey renace en un continente de magia elemental buscando proteger a su nueva familia.',
+        reason: 'Equilibrio emocionante entre desarrollo emocional, magia elemental y duelos épicos.'
+      },
+      {
+        title: 'Who Made Me a Princess',
+        studio: 'Spoon / Plutus',
+        accent: '#ec4899',
+        category: 'romance',
+        tag: 'Romance · Otome Isekai',
+        synopsis: 'Athanasia reencarna dentro de su novela favorita y deberá ganarse el corazón del frío emperador Claude.',
+        reason: 'Ilustraciones deslumbrantes de gala imperial y una historia conmovedora de segundas oportunidades.'
+      },
+      {
+        title: 'Bastard',
+        studio: 'Carnby Kim / Y. Hwang',
+        accent: '#dc2626',
+        category: 'thriller',
+        tag: 'Thriller · Suspenso Psicológico',
+        synopsis: 'Jin Seon guarda el secreto más aterrador sobre su padre y deberá arriesgarlo todo para proteger a quien ama.',
+        reason: 'Suspenso constante que se devora en una noche gracias a su tensión psicológica impecable.'
+      }
+    ];
+
+    let currentRecommended = manhwaPool[0];
+    const recCover = document.getElementById('rec-cover');
+    const moodSelect = document.getElementById('mood-select');
+    const spinBtn = document.getElementById('spin-btn');
+
+    function showRecommendation(chosen) {
+      currentRecommended = chosen;
+      recCover.dataset.targetTitle = chosen.title;
+      recCover.alt = `Portada oficial de ${chosen.title}`;
+      document.getElementById('rec-tag').textContent = chosen.tag;
+      document.getElementById('rec-title').textContent = chosen.title;
+      document.getElementById('rec-synopsis').textContent = chosen.synopsis;
+      document.getElementById('rec-reason').textContent = `Motivo para leerlo hoy: ${chosen.reason}`;
+      applyCoverToImg(recCover, chosen.title, chosen.studio, chosen.accent);
+    }
+
+    showRecommendation(manhwaPool[0]);
+
+    spinBtn.addEventListener('click', () => {
+      const mood = moodSelect.value;
+      const candidates = mood === 'all' ? manhwaPool : manhwaPool.filter((m) => m.category === mood);
+      const chosen = candidates[Math.floor(Math.random() * candidates.length)];
+      showRecommendation(chosen);
+    });
+
+    function getList() {
+      try {
+        const stored = JSON.parse(localStorage.getItem('manhwaverse_list') || 'null');
+        if (Array.isArray(stored) && stored.length > 0) return stored;
+      } catch {}
+      return [
+        { title: 'Solo Leveling', status: 'Terminado', chapter: 200 },
+        { title: "Omniscient Reader's Viewpoint", status: 'En lectura', chapter: 142 }
+      ];
+    }
+
+    function saveList(list) {
+      try {
+        localStorage.setItem('manhwaverse_list', JSON.stringify(list));
+      } catch {}
+    }
+
+    const favoritesListEl = document.getElementById('favorites-list');
+    let myList = getList();
+
+    function renderFavorites() {
+      favoritesListEl.innerHTML = '';
+      if (myList.length === 0) {
+        favoritesListEl.innerHTML = '<li class="p-4 rounded-xl bg-[#0f172a] border border-slate-700 text-xs text-slate-400 text-center">Tu lista está vacía. Agrega un título desde el catálogo o usando el formulario superior.</li>';
+        return;
+      }
+
+      myList.forEach((item, idx) => {
+        const li = document.createElement('li');
+        li.className = 'p-3.5 rounded-xl bg-[#0f172a] border border-slate-700 flex flex-wrap items-center justify-between gap-2 text-xs';
+        li.innerHTML = `
+          <div>
+            <strong class="block text-sm text-[#f8fafc]">${item.title}</strong>
+            <span class="text-slate-400">Marcador: Cap. ${item.chapter || 1}</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <select data-idx="${idx}" class="status-switch px-2.5 py-1 rounded bg-[#1e293b] border border-slate-600 text-xs text-[#f59e0b] font-bold">
+              <option value="Por leer" ${item.status === 'Por leer' ? 'selected' : ''}>Por leer</option>
+              <option value="En lectura" ${item.status === 'En lectura' ? 'selected' : ''}>En lectura</option>
+              <option value="Terminado" ${item.status === 'Terminado' ? 'selected' : ''}>Terminado</option>
+            </select>
+            <button type="button" data-idx="${idx}" class="remove-fav px-2.5 py-1 rounded bg-red-500/20 text-red-300 hover:bg-red-500/30 font-bold" aria-label="Quitar de favoritos">
+              &times;
+            </button>
+          </div>
+        `;
+        favoritesListEl.appendChild(li);
+      });
+
+      document.querySelectorAll('.status-switch').forEach((sel) => {
+        sel.addEventListener('change', (e) => {
+          const i = Number(e.target.dataset.idx);
+          myList[i].status = e.target.value;
+          saveList(myList);
+        });
+      });
+
+      document.querySelectorAll('.remove-fav').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          const i = Number(e.target.dataset.idx);
+          myList.splice(i, 1);
+          saveList(myList);
+          renderFavorites();
+        });
+      });
+    }
+
+    renderFavorites();
+
+    document.getElementById('add-favorite-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const titleInput = document.getElementById('fav-title');
+      const statusInput = document.getElementById('fav-status');
+      const title = titleInput.value.trim();
+      if (!title) return;
+
+      myList.unshift({ title, status: statusInput.value, chapter: 1 });
+      saveList(myList);
+      renderFavorites();
+      titleInput.value = '';
+    });
+
+    document.getElementById('rec-add-btn').addEventListener('click', () => {
+      if (!myList.some((m) => m.title === currentRecommended.title)) {
+        myList.unshift({ title: currentRecommended.title, status: 'Por leer', chapter: 1 });
+        saveList(myList);
+        renderFavorites();
+      }
+    });
+
+    function generateMhwProfile() {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let code = '';
+      for (let i = 0; i < 6; i++) {
+        code += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      return `MHW-${code}`;
+    }
+
+    document.getElementById('gen-profile-btn').addEventListener('click', () => {
+      const box = document.getElementById('profile-code-box');
+      document.getElementById('mhw-profile-code').textContent = generateMhwProfile();
+      document.getElementById('profile-summary').textContent = `${myList.length} series guardadas en tu biblioteca personal.`;
+      box.classList.remove('hidden');
+    });
+
+    const chapterPanels = {
+      '1': {
+        series: 'Solo Leveling',
+        studio: 'REDICE Studio',
+        accent: '#6366f1',
+        label: 'Solo Leveling · Capítulo 01',
+        title: 'El Despertar del Jugador',
+        d1: '“[Notificación del Sistema]: Has cumplido los requisitos ocultos de la misión secreta. ¿Aceptarás convertirte en Jugador?”',
+        sceneTitle: 'ESCENA 02 · MAZMORRA DOBLE',
+        sceneSub: 'SUBIR DE NIVEL',
+        d2: '“El tiempo restante es de 0.02 segundos. Si mi única oportunidad es seguir adelante... entonces acepto.”'
+      },
+      '2': {
+        series: 'Tower of God',
+        studio: 'SIU / Naver Webtoon',
+        accent: '#f59e0b',
+        label: 'Tower of God · Capítulo 01',
+        title: 'La Prueba de Headon',
+        d1: '“Lo que deseas está aquí arriba: riqueza, gloria, poder o venganza... Todo aguarda en la cima de la Torre.”',
+        sceneTitle: 'PISO 01 · TEST DEL GUARDIÁN',
+        sceneSub: 'AGUJA NEGRA DE MARCHA',
+        d2: '“¿De verdad crees que puedes enfrentar a la anguila de acero blanco con tus propias manos?”'
+      },
+      '3': {
+        series: "Omniscient Reader's Viewpoint",
+        studio: 'REDICE / Sing Shong',
+        accent: '#4f46e5',
+        label: 'Omniscient Reader · Capítulo 01',
+        title: 'Tres Formas de Sobrevivir',
+        d1: '“[El servicio gratuito del sistema planetario ha finalizado. El primer escenario principal dará comienzo.]”',
+        sceneTitle: 'VAGÓN 3807 · LÍNEA 3',
+        sceneSub: 'CONSTELACIÓN OBSERVANDO',
+        d2: '“Solo yo leí los 3,149 capítulos hasta el final. Ahora ese mundo está frente a mis ojos.”'
+      }
+    };
+
+    const panelCoverEl = document.getElementById('panel-cover');
+    const panelArt2El = document.getElementById('panel-art-2');
+
+    function loadReaderChapter(key) {
+      const ch = chapterPanels[key];
+      document.getElementById('panel-chapter-label').textContent = ch.label;
+      document.getElementById('panel-chapter-title').textContent = ch.title;
+      document.getElementById('panel-dialogue-1').textContent = ch.d1;
+      document.getElementById('panel-dialogue-2').textContent = ch.d2;
+
+      panelCoverEl.dataset.targetTitle = ch.series;
+      applyCoverToImg(panelCoverEl, ch.series, ch.studio, ch.accent);
+      panelArt2El.src = createComicPanelSvg(ch.sceneTitle, ch.sceneSub, ch.accent);
+    }
+
+    loadReaderChapter('1');
+    document.getElementById('reader-chapter').addEventListener('change', (e) => loadReaderChapter(e.target.value));
+
+    const toggleThemeBtn = document.getElementById('toggle-theme-btn');
+    const readerViewport = document.getElementById('reader-viewport');
+    let sepiaMode = false;
+
+    toggleThemeBtn.addEventListener('click', () => {
+      sepiaMode = !sepiaMode;
+      if (sepiaMode) {
+        readerViewport.classList.remove('bg-[#0f172a]');
+        readerViewport.classList.add('bg-[#2c251c]');
+        toggleThemeBtn.textContent = 'Modo: Sepia Cálido';
+      } else {
+        readerViewport.classList.remove('bg-[#2c251c]');
+        readerViewport.classList.add('bg-[#0f172a]');
+        toggleThemeBtn.textContent = 'Modo: Nocturno';
+      }
+    });
+
+    const readerCanvas = document.getElementById('reader-canvas');
+    document.getElementById('reader-zoom').addEventListener('change', (e) => {
+      readerCanvas.classList.remove('max-w-md', 'max-w-xl', 'max-w-3xl');
+      readerCanvas.classList.add(e.target.value);
+    });
+  </script>
+</body>
+</html>

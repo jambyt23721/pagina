@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<!-- Archivo: manhwav2/catalogo.html -->
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catálogo Visual &amp; Buscador de Favoritos | ManhwaVerse</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            night: '#0f172a',
+            slatecard: '#1e293b',
+            webtoon: '#6366f1',
+            amberhi: '#f59e0b',
+            lighttext: '#f8fafc',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-[#0f172a] text-[#f8fafc] font-sans antialiased pt-16 sm:pt-20">
+
+  <header class="fixed top-0 inset-x-0 z-50 bg-[#0f172a]/95 backdrop-blur-md border-b border-slate-800 shadow-xl">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" aria-label="Navegación principal">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <a href="index.html" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-xl bg-[#6366f1] flex items-center justify-center shadow-lg group-hover:bg-[#f59e0b] transition-colors">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+          </div>
+          <div>
+            <span class="block text-[#f8fafc] font-extrabold tracking-tight text-base sm:text-lg leading-none">MANHWAVERSE</span>
+            <span class="block text-[#f59e0b] text-[10px] sm:text-xs font-semibold tracking-widest uppercase mt-0.5">Biblioteca Digital Webtoon</span>
+          </div>
+        </a>
+
+        <div class="hidden md:flex items-center gap-2">
+          <a href="index.html" class="px-4 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-[#1e293b] transition-colors">
+            Inicio &amp; Estrenos
+          </a>
+          <a href="catalogo.html" aria-current="page" class="px-4 py-2 rounded-lg text-sm font-semibold text-white bg-[#6366f1] shadow-sm">
+            Catálogo Visual
+          </a>
+          <a href="biblioteca.html" class="px-4 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-[#1e293b] transition-colors">
+            Mi Biblioteca
+          </a>
+          <a href="terminos.html" class="px-4 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-[#1e293b] transition-colors">
+            Términos
+          </a>
+        </div>
+
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          class="md:hidden inline-flex items-center justify-center p-2 rounded-lg text-slate-300 hover:text-white hover:bg-[#1e293b] focus:outline-none focus:ring-2 focus:ring-[#6366f1]"
+          aria-controls="mobile-menu"
+          aria-expanded="false"
+          aria-label="Abrir menú de navegación"
+        >
+          <svg id="icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="icon-close" class="hidden w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="mobile-menu" class="hidden md:hidden pb-4 pt-2 border-t border-slate-800 space-y-1">
+        <a href="index.html" class="block px-4 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-[#1e293b]">
+          Inicio &amp; Estrenos
+        </a>
+        <a href="catalogo.html" aria-current="page" class="block px-4 py-2.5 rounded-lg text-sm font-semibold text-white bg-[#6366f1]">
+          Catálogo Visual
+        </a>
+        <a href="biblioteca.html" class="block px-4 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-[#1e293b]">
+          Mi Biblioteca
+        </a>
+        <a href="terminos.html" class="block px-4 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-[#1e293b]">
+          Términos y Condiciones
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="bg-[#1e293b]/60 border-b border-slate-800 py-12 sm:py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <span class="text-xs font-bold uppercase tracking-widest text-[#f59e0b]">Exploración Interactiva · Portadas Reales</span>
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-[#f8fafc] mt-2">Catálogo Visual &amp; Buscador de Favoritos</h1>
+        <p class="text-slate-300 mt-3 max-w-3xl text-sm sm:text-base">
+          Filtra en tiempo real por género, estado de publicación o título, guarda tus obras favoritas en tu biblioteca personal y consulta sus portadas oficiales.
+        </p>
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="bg-[#1e293b] rounded-2xl border border-slate-700 shadow-xl p-5 mb-8 space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div id="genre-filters" class="flex flex-wrap gap-2" role="group" aria-label="Filtrar por género">
+            <button type="button" data-filter="all" class="genre-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-[#6366f1] text-white border border-[#6366f1] transition-all">
+              Todos
+            </button>
+            <button type="button" data-filter="accion" class="genre-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-[#0f172a] text-slate-300 border border-slate-700 hover:border-[#6366f1] transition-all">
+              Acción / Fantasía / Murim
+            </button>
+            <button type="button" data-filter="romance" class="genre-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-[#0f172a] text-slate-300 border border-slate-700 hover:border-[#6366f1] transition-all">
+              Romance / Otome Isekai
+            </button>
+            <button type="button" data-filter="thriller" class="genre-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-[#0f172a] text-slate-300 border border-slate-700 hover:border-[#6366f1] transition-all">
+              Thriller / Suspenso Psicológico
+            </button>
+            <button type="button" data-filter="sistema" class="genre-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-[#0f172a] text-slate-300 border border-slate-700 hover:border-[#6366f1] transition-all">
+              Ciencia Ficción / Sistema
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <input type="text" id="catalog-search" placeholder="Buscar por título..." class="px-3.5 py-2 rounded-lg bg-[#0f172a] border border-slate-700 text-sm text-[#f8fafc] placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#6366f1]">
+            <select id="status-filter" aria-label="Filtrar por estado" class="px-3.5 py-2 rounded-lg bg-[#0f172a] border border-slate-700 text-sm text-[#f8fafc] focus:outline-none focus:ring-2 focus:ring-[#6366f1]">
+              <option value="all">Cualquier estado</option>
+              <option value="En emisión">En emisión</option>
+              <option value="Finalizado">Finalizado</option>
+            </select>
+            <button type="button" id="clear-filters" class="px-3.5 py-2 rounded-lg border border-slate-600 text-xs font-bold text-slate-300 hover:bg-slate-700">
+              Limpiar
+            </button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-700/70 text-xs text-slate-400">
+          <span>Mostrando <strong id="catalog-count" class="text-[#f59e0b]">6</strong> obras en catálogo</span>
+          <a href="biblioteca.html" class="font-bold text-[#6366f1] hover:text-[#f59e0b]">Ir a Mi Lista de Lectura &rarr;</a>
+        </div>
+      </div>
+
+      <div id="catalog-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <article data-genres="accion sistema" data-title="solo leveling" data-status="Finalizado" class="manhwa-card bg-[#1e293b] rounded-2xl border border-slate-700 overflow-hidden shadow-lg flex flex-col justify-between">
+          <div>
+            <div class="relative aspect-[3/4] overflow-hidden bg-[#0f172a]">
+              <img
+                data-manhwa-cover="Solo Leveling"
+                data-accent="#6366f1"
+                data-studio="REDICE Studio"
+                alt="Portada oficial vertical de Solo Leveling"
+                class="w-full h-full object-cover"
+              >
+              <div class="absolute inset-0 bg-gradient-to-t from-[#1e293b]/90 via-transparent to-transparent pointer-events-none"></div>
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-[#6366f1] text-white text-[11px] font-bold uppercase">Acción · Sistema</span>
+              <span class="absolute top-3 right-3 px-2.5 py-1 rounded bg-emerald-500/90 text-white text-[11px] font-bold">Finalizado</span>
+            </div>
+            <div class="p-6">
+              <div class="flex items-center justify-between mb-2">
+                <h2 class="text-xl font-extrabold text-[#f8fafc]">Solo Leveling</h2>
+                <span class="text-sm font-extrabold text-[#f59e0b]">&#9733; 4.9</span>
+              </div>
+              <p class="text-sm text-slate-300 leading-relaxed mb-4">
+                Sung Jinwoo sobrevive a una mazmorra doble y adquiere un Sistema único para subir de nivel y comandar un ejército de sombras.
+              </p>
+              <p class="text-xs text-slate-400">REDICE Studio · Chugong · 200 capítulos</p>
+            </div>
+          </div>
+          <div class="px-6 pb-6 pt-3 border-t border-slate-700/70 flex gap-2">
+            <button type="button" data-manhwa="Solo Leveling" class="add-list-btn flex-1 py-2.5 rounded-lg bg-[#6366f1] hover:bg-indigo-500 text-white font-bold text-xs uppercase tracking-wider transition-all">
+              + Agregar a Mi Lista
+            </button>
+            <a href="biblioteca.html" class="px-3.5 py-2.5 rounded-lg bg-[#0f172a] hover:bg-slate-800 border border-slate-700 text-xs font-bold text-slate-200">
+              Leer
+            </a>
+          </div>
+        </article>
+
+        <article data-genres="accion" data-title="tower of god" data-status="En emisión" class="manhwa-card bg-[#1e293b] rounded-2xl border border-slate-700 overflow-hidden shadow-lg flex flex-col justify-between">
+          <div>
+            <div class="relative aspect-[3/4] overflow-hidden bg-[#0f172a]">
+              <img
+                data-manhwa-cover="Tower of God"
+                data-accent="#f59e0b"
+                data-studio="SIU / Naver Webtoon"
+                alt="Portada oficial vertical de Tower of God"
+                class="w-full h-full object-cover"
+              >
+              <div class="absolute inset-0 bg-gradient-to-t from-[#1e293b]/90 via-transparent to-transparent pointer-events-none"></div>
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-[#6366f1] text-white text-[11px] font-bold uppercase">Acción · Fantasía</span>
+              <span class="absolute top-3 right-3 px-2.5 py-1 rounded bg-[#f59e0b] text-[#0f172a] text-[11px] font-bold">En emisión</span>
+            </div>
+            <div class="p-6">
+              <div class="flex items-center justify-between mb-2">
+                <h2 class="text-xl font-extrabold text-[#f8fafc]">Tower of God</h2>
+                <span class="text-sm font-extrabold text-[#f59e0b]">&#9733; 4.8</span>
+              </div>
+              <p class="text-sm text-slate-300 leading-relaxed mb-4">
+                Baam entra en la legendaria Torre donde cada piso exige superar desafíos estratégicos junto a aliados inesperados.
+              </p>
+              <p class="text-xs text-slate-400">SIU / Naver Webtoon · 634+ capítulos</p>
+            </div>
+          </div>
+          <div class="px-6 pb-6 pt-3 border-t border-slate-700/70 flex gap-2">
+            <button type="button" data-manhwa="Tower of God" class="add-list-btn flex-1 py-2.5 rounded-lg bg-[#6366f1] hover:bg-indigo-500 text-white font-bold text-xs uppercase tracking-wider transition-all">
+              + Agregar a Mi Lista
+            </button>
+            <a href="biblioteca.html" class="px-3.5 py-2.5 rounded-lg bg-[#0f172a] hover:bg-slate-800 border border-slate-700 text-xs font-bold text-slate-200">
+              Leer
+            </a>
+          </div>
+        </article>
+
+        <article data-genres="sistema accion" data-title="omniscient reader's viewpoint" data-status="En emisión" class="manhwa-card bg-[#1e293b] rounded-2xl border border-slate-700 overflow-hidden shadow-lg flex flex-col justify-between">
+          <div>
+            <div class="relative aspect-[3/4] overflow-hidden bg-[#0f172a]">
+              <img
+                data-manhwa-cover="Omniscient Reader's Viewpoint"
+                data-accent="#4f46e5"
+                data-studio="REDICE / Sing Shong"
+                alt="Portada oficial vertical de Omniscient Reader's Viewpoint"
+                class="w-full h-full object-cover"
+              >
+              <div class="absolute inset-0 bg-gradient-to-t from-[#1e293b]/90 via-transparent to-transparent pointer-events-none"></div>
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-[#6366f1] text-white text-[11px] font-bold uppercase">Ciencia Ficción · Sistema</span>
+              <span class="absolute top-3 right-3 px-2.5 py-1 rounded bg-[#f59e0b] text-[#0f172a] text-[11px] font-bold">En emisión</span>
+            </div>
+            <div class="p-6">
+              <div class="flex items-center justify-between mb-2">
+                <h2 class="text-xl font-extrabold text-[#f8fafc]">Omniscient Reader's Viewpoint</h2>
+                <span class="text-sm font-extrabold text-[#f59e0b]">&#9733; 4.9</span>
+              </div>
+              <p class="text-sm text-slate-300 leading-relaxed mb-4">
+                Kim Dokja debe reescribir el desenlace de una novela apocalíptica observada por constelaciones míticas que patrocinan a los sobrevivientes.
+              </p>
+              <p class="text-xs text-slate-400">REDICE Studio · Sing Shong · 235+ capítulos</p>
+            </div>
+          </div>
+          <div class="px-6 pb-6 pt-3 border-t border-slate-700/70 flex gap-2">
+            <button type="button" data-manhwa="Omniscient Reader's Viewpoint" class="add-list-btn flex-1 py-2.5 rounded-lg bg-[#6366f1] hover:bg-indigo-500 text-white font-bold text-xs uppercase tracking-wider transition-all">
+              + Agregar a Mi Lista
+            </button>
+            <a href="biblioteca.html" class="px-3.5 py-2.5 rounded-lg bg-[#0f172a] hover:bg-slate-800 border border-slate-700 text-xs font-bold text-slate-200">
+              Leer
+            </a>
+          </div>
+        </article>
+
+        <article data-genres="accion" data-title="the beginning after the end" data-status="En emisión" class="manhwa-card bg-[#1e293b] rounded-2xl border border-slate-700 overflow-hidden shadow-lg flex flex-col justify-between">
+          <div>
+            <div class="relative aspect-[3/4] overflow-hidden bg-[#0f172a]">
+              <img
+                data-manhwa-cover="The Beginning After The End"
+                data-accent="#0284c7"
+                data-studio="TurtleMe / Kisai"
+                alt="Portada oficial vertical de The Beginning After The End"
+                class="w-full h-full object-cover"
+              >
+              <div class="absolute inset-0 bg-gradient-to-t from-[#1e293b]/90 via-transparent to-transparent pointer-events-none"></div>
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-[#6366f1] text-white text-[11px] font-bold uppercase">Fantasía · Acción</span>
+              <span class="absolute top-3 right-3 px-2.5 py-1 rounded bg-[#f59e0b] text-[#0f172a] text-[11px] font-bold">En emisión</span>
+            </div>
+            <div class="p-6">
+              <div class="flex items-center justify-between mb-2">
+                <h2 class="text-xl font-extrabold text-[#f8fafc]">The Beginning After The End</h2>
+                <span class="text-sm font-extrabold text-[#f59e0b]">&#9733; 4.8</span>
+              </div>
+              <p class="text-sm text-slate-300 leading-relaxed mb-4">
+                El antiguo rey Grey renace en un continente de magia elemental como Arthur Leywin buscando proteger a quienes ama.
+              </p>
+              <p class="text-xs text-slate-400">TurtleMe / Kisai Ent. · 198+ capítulos</p>
+            </div>
+          </div>
+          <div class="px-6 pb-6 pt-3 border-t border-slate-700/70 flex gap-2">
+            <button type="button" data-manhwa="The Beginning After The End" class="add-list-btn flex-1 py-2.5 rounded-lg bg-[#6366f1] hover:bg-indigo-500 text-white font-bold text-xs uppercase tracking-wider transition-all">
+              + Agregar a Mi Lista
+            </button>
+            <a href="biblioteca.html" class="px-3.5 py-2.5 rounded-lg bg-[#0f172a] hover:bg-slate-800 border border-slate-700 text-xs font-bold text-slate-200">
+              Leer
+            </a>
+          </div>
+        </article>
+
+        <article data-genres="romance" data-title="who made me a princess" data-status="Finalizado" class="manhwa-card bg-[#1e293b] rounded-2xl border border-slate-700 overflow-hidden shadow-lg flex flex-col justify-between">
+          <div>
+            <div class="relative aspect-[3/4] overflow-hidden bg-[#0f172a]">
+              <img
+                data-manhwa-cover="Who Made Me a Princess"
+                data-accent="#ec4899"
+                data-studio="Spoon / Plutus"
+                alt="Portada oficial vertical de Who Made Me a Princess"
+                class="w-full h-full object-cover"
+              >
+              <div class="absolute inset-0 bg-gradient-to-t from-[#1e293b]/90 via-transparent to-transparent pointer-events-none"></div>
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-pink-600 text-white text-[11px] font-bold uppercase">Romance · Otome Isekai</span>
+              <span class="absolute top-3 right-3 px-2.5 py-1 rounded bg-emerald-500/90 text-white text-[11px] font-bold">Finalizado</span>
+            </div>
+            <div class="p-6">
+              <div class="flex items-center justify-between mb-2">
+                <h2 class="text-xl font-extrabold text-[#f8fafc]">Who Made Me a Princess</h2>
+                <span class="text-sm font-extrabold text-[#f59e0b]">&#9733; 4.9</span>
+              </div>
+              <p class="text-sm text-slate-300 leading-relaxed mb-4">
+                Athanasia reencarna dentro de su novela favorita y deberá ganarse el corazón del implacable emperador Claude para sobrevivir.
+              </p>
+              <p class="text-xs text-slate-400">Spoon / Plutus · 125 capítulos</p>
+            </div>
+          </div>
+          <div class="px-6 pb-6 pt-3 border-t border-slate-700/70 flex gap-2">
+            <button type="button" data-manhwa="Who Made Me a Princess" class="add-list-btn flex-1 py-2.5 rounded-lg bg-[#6366f1] hover:bg-indigo-500 text-white font-bold text-xs uppercase tracking-wider transition-all">
+              + Agregar a Mi Lista
+            </button>
+            <a href="biblioteca.html" class="px-3.5 py-2.5 rounded-lg bg-[#0f172a] hover:bg-slate-800 border border-slate-700 text-xs font-bold text-slate-200">
+              Leer
+            </a>
+          </div>
+        </article>
+
+        <article data-genres="thriller" data-title="bastard" data-status="Finalizado" class="manhwa-card bg-[#1e293b] rounded-2xl border border-slate-700 overflow-hidden shadow-lg flex flex-col justify-between">
+          <div>
+            <div class="relative aspect-[3/4] overflow-hidden bg-[#0f172a]">
+              <img
+                data-manhwa-cover="Bastard"
+                data-accent="#dc2626"
+                data-studio="Carnby Kim / Y. Hwang"
+                alt="Portada oficial vertical de Bastard"
+                class="w-full h-full object-cover"
+              >
+              <div class="absolute inset-0 bg-gradient-to-t from-[#1e293b]/90 via-transparent to-transparent pointer-events-none"></div>
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-red-600 text-white text-[11px] font-bold uppercase">Thriller Psicológico</span>
+              <span class="absolute top-3 right-3 px-2.5 py-1 rounded bg-emerald-500/90 text-white text-[11px] font-bold">Finalizado</span>
+            </div>
+            <div class="p-6">
+              <div class="flex items-center justify-between mb-2">
+                <h2 class="text-xl font-extrabold text-[#f8fafc]">Bastard</h2>
+                <span class="text-sm font-extrabold text-[#f59e0b]">&#9733; 4.9</span>
+              </div>
+              <p class="text-sm text-slate-300 leading-relaxed mb-4">
+                Jin Seon guarda el secreto más aterrador sobre su padre y deberá arriesgarlo todo cuando la próxima víctima es su amiga.
+              </p>
+              <p class="text-xs text-slate-400">Carnby Kim / Y. Hwang · 94 capítulos</p>
+            </div>
+          </div>
+          <div class="px-6 pb-6 pt-3 border-t border-slate-700/70 flex gap-2">
+            <button type="button" data-manhwa="Bastard" class="add-list-btn flex-1 py-2.5 rounded-lg bg-[#6366f1] hover:bg-indigo-500 text-white font-bold text-xs uppercase tracking-wider transition-all">
+              + Agregar a Mi Lista
+            </button>
+            <a href="biblioteca.html" class="px-3.5 py-2.5 rounded-lg bg-[#0f172a] hover:bg-slate-800 border border-slate-700 text-xs font-bold text-slate-200">
+              Leer
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 sm:pb-24">
+      <div class="bg-[#1e293b] rounded-2xl border border-slate-700 shadow-xl overflow-hidden">
+        <div class="px-6 py-5 border-b border-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-[#f59e0b]">Índice de Obras</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-[#f8fafc]">Tabla Comparativa de Obras Destacadas</h2>
+          </div>
+          <span class="text-xs text-slate-400">Datos actualizados de la comunidad</span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-[#0f172a] text-slate-300 text-xs uppercase tracking-wider border-b border-slate-700">
+                <th class="py-4 px-5 font-bold">Título</th>
+                <th class="py-4 px-5 font-bold">Género Principal</th>
+                <th class="py-4 px-5 font-bold">Capítulos</th>
+                <th class="py-4 px-5 font-bold">Estudio / Autor</th>
+                <th class="py-4 px-5 font-bold">Estado</th>
+                <th class="py-4 px-5 font-bold">Calificación</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-700/70 text-sm">
+              <tr class="hover:bg-slate-800/60 transition-colors">
+                <td class="py-4 px-5 font-bold text-[#f8fafc]">Solo Leveling</td>
+                <td class="py-4 px-5 text-slate-300">Acción / Fantasía / Sistema</td>
+                <td class="py-4 px-5 font-semibold text-indigo-300">200</td>
+                <td class="py-4 px-5 text-slate-300">REDICE Studio · Chugong</td>
+                <td class="py-4 px-5"><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-xs font-bold">Finalizado</span></td>
+                <td class="py-4 px-5 font-bold text-[#f59e0b]">4.9 ★</td>
+              </tr>
+              <tr class="hover:bg-slate-800/60 transition-colors">
+                <td class="py-4 px-5 font-bold text-[#f8fafc]">Tower of God</td>
+                <td class="py-4 px-5 text-slate-300">Acción / Fantasía</td>
+                <td class="py-4 px-5 font-semibold text-indigo-300">634+</td>
+                <td class="py-4 px-5 text-slate-300">SIU / Naver Webtoon</td>
+                <td class="py-4 px-5"><span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 text-xs font-bold">En emisión</span></td>
+                <td class="py-4 px-5 font-bold text-[#f59e0b]">4.8 ★</td>
+              </tr>
+              <tr class="hover:bg-slate-800/60 transition-colors">
+                <td class="py-4 px-5 font-bold text-[#f8fafc]">Omniscient Reader's Viewpoint</td>
+                <td class="py-4 px-5 text-slate-300">Ciencia Ficción / Sistema</td>
+                <td class="py-4 px-5 font-semibold text-indigo-300">235+</td>
+                <td class="py-4 px-5 text-slate-300">REDICE Studio · Sing Shong</td>
+                <td class="py-4 px-5"><span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 text-xs font-bold">En emisión</span></td>
+                <td class="py-4 px-5 font-bold text-[#f59e0b]">4.9 ★</td>
+              </tr>
+              <tr class="hover:bg-slate-800/60 transition-colors">
+                <td class="py-4 px-5 font-bold text-[#f8fafc]">The Beginning After The End</td>
+                <td class="py-4 px-5 text-slate-300">Fantasía / Acción</td>
+                <td class="py-4 px-5 font-semibold text-indigo-300">198+</td>
+                <td class="py-4 px-5 text-slate-300">TurtleMe · Kisai Ent.</td>
+                <td class="py-4 px-5"><span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 text-xs font-bold">En emisión</span></td>
+                <td class="py-4 px-5 font-bold text-[#f59e0b]">4.8 ★</td>
+              </tr>
+              <tr class="hover:bg-slate-800/60 transition-colors">
+                <td class="py-4 px-5 font-bold text-[#f8fafc]">Who Made Me a Princess</td>
+                <td class="py-4 px-5 text-slate-300">Romance / Otome Isekai</td>
+                <td class="py-4 px-5 font-semibold text-indigo-300">125</td>
+                <td class="py-4 px-5 text-slate-300">Spoon · Plutus</td>
+                <td class="py-4 px-5"><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-xs font-bold">Finalizado</span></td>
+                <td class="py-4 px-5 font-bold text-[#f59e0b]">4.9 ★</td>
+              </tr>
+              <tr class="hover:bg-slate-800/60 transition-colors">
+                <td class="py-4 px-5 font-bold text-[#f8fafc]">Bastard</td>
+                <td class="py-4 px-5 text-slate-300">Thriller / Suspenso Psicológico</td>
+                <td class="py-4 px-5 font-semibold text-indigo-300">94</td>
+                <td class="py-4 px-5 text-slate-300">Carnby Kim · Youngchan Hwang</td>
+                <td class="py-4 px-5"><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-xs font-bold">Finalizado</span></td>
+                <td class="py-4 px-5 font-bold text-[#f59e0b]">4.9 ★</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-[#090e1a] text-slate-300 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div>
+        <span class="text-[#f8fafc] font-extrabold text-lg tracking-tight">MANHWAVERSE</span>
+        <p class="text-xs text-[#f59e0b] font-semibold uppercase tracking-widest mt-1">Biblioteca Digital Webtoon</p>
+        <p class="text-sm text-slate-400 mt-3">
+          Espacio digital dedicado a la lectura inmersiva y descubrimiento de narrativa secuencial coreana.
+        </p>
+      </div>
+      <div>
+        <h4 class="text-[#f8fafc] font-bold text-sm uppercase tracking-wider mb-3">Explorar</h4>
+        <ul class="space-y-2 text-sm">
+          <li><a href="index.html" class="hover:text-[#f59e0b] transition-colors">Inicio &amp; Estrenos</a></li>
+          <li><a href="catalogo.html" class="hover:text-[#f59e0b] transition-colors">Catálogo Visual</a></li>
+          <li><a href="biblioteca.html" class="hover:text-[#f59e0b] transition-colors">Mi Biblioteca &amp; Ruleta</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-[#f8fafc] font-bold text-sm uppercase tracking-wider mb-3">Comunidad</h4>
+        <ul class="space-y-2 text-sm">
+          <li><a href="terminos.html" class="hover:text-[#f59e0b] transition-colors">Términos y Condiciones</a></li>
+          <li><a href="terminos.html#comunidad" class="hover:text-[#f59e0b] transition-colors">Política Anti-Spoilers</a></li>
+          <li><a href="terminos.html#clasificacion" class="hover:text-[#f59e0b] transition-colors">Clasificación por Edades</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-[#f8fafc] font-bold text-sm uppercase tracking-wider mb-3">Curaduría</h4>
+        <p class="text-sm text-slate-400">lectura@manhwaverse.com</p>
+        <p class="text-sm text-slate-400 mt-1">Seúl · Madrid · Buenos Aires</p>
+      </div>
+    </div>
+    <div class="border-t border-slate-800 py-5 text-center text-xs text-slate-500">
+      &copy; 2026 ManhwaVerse. Plataforma de lectura y entretenimiento digital.
+    </div>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('icon-open');
+    const iconClose = document.getElementById('icon-close');
+
+    menuBtn.addEventListener('click', () => {
+      const isExpanded = menuBtn.getAttribute('aria-expanded') === 'true';
+      menuBtn.setAttribute('aria-expanded', String(!isExpanded));
+      mobileMenu.classList.toggle('hidden');
+      iconOpen.classList.toggle('hidden');
+      iconClose.classList.toggle('hidden');
+    });
+
+    function createTypographicCoverSvg(title, studio, accent = '#6366f1') {
+      const safeTitle = String(title).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      const safeStudio = String(studio || 'Webtoon Edition').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      const words = safeTitle.split(' ');
+      const mid = Math.ceil(words.length / 2);
+      const line1 = words.slice(0, mid).join(' ');
+      const line2 = words.slice(mid).join(' ');
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400">
+          <defs>
+            <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#0f172a"/>
+              <stop offset="55%" stop-color="#1e293b"/>
+              <stop offset="100%" stop-color="${accent}"/>
+            </linearGradient>
+          </defs>
+          <rect width="300" height="400" fill="url(#bg)"/>
+          <rect x="18" y="18" width="264" height="364" rx="12" fill="none" stroke="${accent}" stroke-opacity="0.65" stroke-width="2"/>
+          <text x="150" y="90" fill="#f59e0b" font-family="sans-serif" font-size="11" font-weight="bold" letter-spacing="3" text-anchor="middle">MANHWAVERSE</text>
+          <text x="150" y="195" fill="#f8fafc" font-family="sans-serif" font-size="22" font-weight="800" text-anchor="middle">${line1}</text>
+          ${line2 ? `<text x="150" y="226" fill="#f8fafc" font-family="sans-serif" font-size="22" font-weight="800" text-anchor="middle">${line2}</text>` : ''}
+          <line x1="95" y1="260" x2="205" y2="260" stroke="#f59e0b" stroke-width="2"/>
+          <text x="150" y="295" fill="#cbd5e1" font-family="sans-serif" font-size="13" font-weight="600" text-anchor="middle">${safeStudio}</text>
+        </svg>`;
+      return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+    }
+
+    async function fetchOfficialCover(title) {
+      const cacheKey = `mhw_cover_v2_${title}`;
+      try {
+        const cached = sessionStorage.getItem(cacheKey);
+        if (cached) return cached;
+      } catch {}
+
+      try {
+        const res = await fetch('https://graphql.anilist.co', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            query: `query ($search: String) {
+              Page(perPage: 1) {
+                media(search: $search, type: MANGA, sort: POPULARITY_DESC) {
+                  coverImage { extraLarge large medium }
+                }
+              }
+            }`,
+            variables: { search: title }
+          })
+        });
+        if (res.ok) {
+          const json = await res.json();
+          const media = json?.data?.Page?.media?.[0];
+          const url = media?.coverImage?.extraLarge || media?.coverImage?.large || media?.coverImage?.medium;
+          if (url) {
+            try { sessionStorage.setItem(cacheKey, url); } catch {}
+            return url;
+          }
+        }
+      } catch {}
+
+      try {
+        const jRes = await fetch(`https://api.jikan.moe/v4/manga?q=${encodeURIComponent(title)}&limit=1`);
+        if (jRes.ok) {
+          const jJson = await jRes.json();
+          const url = jJson?.data?.[0]?.images?.jpg?.large_image_url || jJson?.data?.[0]?.images?.jpg?.image_url;
+          if (url) {
+            try { sessionStorage.setItem(cacheKey, url); } catch {}
+            return url;
+          }
+        }
+      } catch {}
+
+      try {
+        const kRes = await fetch(`https://kitsu.io/api/edge/manga?filter[text]=${encodeURIComponent(title)}&page[limit]=1`);
+        if (kRes.ok) {
+          const kJson = await kRes.json();
+          const url = kJson?.data?.[0]?.attributes?.posterImage?.large || kJson?.data?.[0]?.attributes?.posterImage?.original;
+          if (url) {
+            try { sessionStorage.setItem(cacheKey, url); } catch {}
+            return url;
+          }
+        }
+      } catch {}
+
+      return null;
+    }
+
+    document.querySelectorAll('img[data-manhwa-cover]').forEach(async (img) => {
+      const title = img.dataset.manhwaCover;
+      const studio = img.dataset.studio;
+      const accent = img.dataset.accent || '#6366f1';
+      const fallbackSvg = createTypographicCoverSvg(title, studio, accent);
+
+      img.src = fallbackSvg;
+      img.onerror = () => {
+        img.onerror = null;
+        img.src = fallbackSvg;
+      };
+
+      const officialUrl = await fetchOfficialCover(title);
+      if (officialUrl) {
+        img.src = officialUrl;
+      }
+    });
+
+    const genreBtns = document.querySelectorAll('.genre-btn');
+    const cards = document.querySelectorAll('.manhwa-card');
+    const catalogSearch = document.getElementById('catalog-search');
+    const statusFilter = document.getElementById('status-filter');
+    const catalogCount = document.getElementById('catalog-count');
+    const clearBtn = document.getElementById('clear-filters');
+
+    let selectedGenre = 'all';
+
+    function setActiveGenreBtn(genre) {
+      selectedGenre = genre;
+      genreBtns.forEach((b) => {
+        const active = b.dataset.filter === genre;
+        b.classList.toggle('bg-[#6366f1]', active);
+        b.classList.toggle('text-white', active);
+        b.classList.toggle('border-[#6366f1]', active);
+        b.classList.toggle('bg-[#0f172a]', !active);
+        b.classList.toggle('text-slate-300', !active);
+        b.classList.toggle('border-slate-700', !active);
+      });
+    }
+
+    function applyFilters() {
+      const term = catalogSearch.value.trim().toLowerCase();
+      const status = statusFilter.value;
+      let visible = 0;
+
+      cards.forEach((card) => {
+        const genres = card.dataset.genres.split(' ');
+        const title = card.dataset.title;
+        const cardStatus = card.dataset.status;
+
+        const okGenre = selectedGenre === 'all' || genres.includes(selectedGenre);
+        const okTitle = !term || title.includes(term);
+        const okStatus = status === 'all' || cardStatus === status;
+
+        const show = okGenre && okTitle && okStatus;
+        card.classList.toggle('hidden', !show);
+        if (show) visible++;
+      });
+
+      catalogCount.textContent = String(visible);
+    }
+
+    genreBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        setActiveGenreBtn(btn.dataset.filter);
+        applyFilters();
+      });
+    });
+
+    catalogSearch.addEventListener('input', applyFilters);
+    statusFilter.addEventListener('change', applyFilters);
+
+    clearBtn.addEventListener('click', () => {
+      catalogSearch.value = '';
+      statusFilter.value = 'all';
+      setActiveGenreBtn('all');
+      applyFilters();
+    });
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('title')) catalogSearch.value = params.get('title');
+    if (params.get('genre')) setActiveGenreBtn(params.get('genre'));
+    if (params.get('status')) statusFilter.value = params.get('status');
+    applyFilters();
+
+    function getSavedList() {
+      try {
+        return JSON.parse(localStorage.getItem('manhwaverse_list') || '[]');
+      } catch {
+        return [];
+      }
+    }
+
+    function saveList(list) {
+      try {
+        localStorage.setItem('manhwaverse_list', JSON.stringify(list));
+      } catch {}
+    }
+
+    function syncAddButtons() {
+      const list = getSavedList();
+      document.querySelectorAll('.add-list-btn').forEach((btn) => {
+        const name = btn.dataset.manhwa;
+        const exists = list.some((item) => item.title === name);
+        if (exists) {
+          btn.textContent = '✓ En Mi Lista';
+          btn.classList.remove('bg-[#6366f1]', 'hover:bg-indigo-500');
+          btn.classList.add('bg-emerald-600', 'hover:bg-emerald-500');
+        } else {
+          btn.textContent = '+ Agregar a Mi Lista';
+          btn.classList.remove('bg-emerald-600', 'hover:bg-emerald-500');
+          btn.classList.add('bg-[#6366f1]', 'hover:bg-indigo-500');
+        }
+      });
+    }
+
+    document.querySelectorAll('.add-list-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const name = btn.dataset.manhwa;
+        const list = getSavedList();
+        const idx = list.findIndex((item) => item.title === name);
+        if (idx === -1) {
+          list.push({ title: name, status: 'Por leer', chapter: 1 });
+        } else {
+          list.splice(idx, 1);
+        }
+        saveList(list);
+        syncAddButtons();
+      });
+    });
+
+    syncAddButtons();
+  </script>
+</body>
+</html>
