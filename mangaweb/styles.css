@@ -1,0 +1,115 @@
+/* mangaweb/styles.css - Identidad visual MANGA PULSE (Inspirado en MANGA Plus) */
+
+:root {
+  --bg-main: #121212;
+  --bg-card: #1E1E1E;
+  --bg-elevated: #262626;
+  --accent-red: #E60012;
+  --accent-gold: #FFC107;
+  --text-main: #FFFFFF;
+  --text-muted: #B3B3B3;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+.font-display {
+  font-family: 'Oswald', 'Montserrat', sans-serif;
+}
+
+.font-heading {
+  font-family: 'Montserrat', 'Inter', sans-serif;
+}
+
+/* Custom Dark Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #121212;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #333333;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #E60012;
+}
+
+/* Trama sutil estilo papel manga / halftone */
+.bg-halftone {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+.bg-halftone-red {
+  background-image: radial-gradient(rgba(230, 0, 18, 0.16) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+/* Tarjeta Manga Hover & Cover Zoom */
+.manga-card {
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.manga-card:hover {
+  transform: translateY(-4px);
+  border-color: #E60012;
+  box-shadow: 0 12px 28px -8px rgba(230, 0, 18, 0.28);
+}
+
+.manga-card .manga-cover-img {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.manga-card:hover .manga-cover-img {
+  transform: scale(1.05);
+}
+
+/* Animación de entrada para vistas */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.view-enter {
+  animation: fadeSlideUp 0.25s ease-out;
+}
+
+/* Línea de acento diagonal estilo Shonen */
+.shonen-slash {
+  clip-path: polygon(0 0, 100% 0, 94% 100%, 0% 100%);
+}
+
+/* Reader click zones */
+.reader-page-stage {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* No scrollbar helper for pill bars */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

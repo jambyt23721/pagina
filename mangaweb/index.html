@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MANGA PULSE | Lectura de Manga Digital &amp; Estrenos Simultáneos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            mpbg: '#121212',
+            mpcard: '#1E1E1E',
+            mpred: '#E60012',
+            mpgold: '#FFC107',
+            mpmuted: '#B3B3B3'
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-[#121212] text-white antialiased pt-16 min-h-screen flex flex-col">
+
+  <!-- Header fijo oscuro estilo MANGA Plus -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-[#121212]/95 backdrop-blur-md border-b-2 border-[#E60012] shadow-2xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Izquierda: Logo + Navegación Principal -->
+      <div class="flex items-center gap-6 lg:gap-8">
+        <a href="#updates" data-nav="updates" class="flex items-center gap-2.5 group shrink-0">
+          <div class="bg-[#E60012] px-2.5 py-1 rounded-sm transform -skew-x-12 shadow-lg group-hover:bg-[#FFC107] transition-colors">
+            <span class="block transform skew-x-12 font-display text-lg sm:text-xl font-bold tracking-wider text-white group-hover:text-[#121212]">
+              MANGA
+            </span>
+          </div>
+          <div class="flex flex-col leading-none">
+            <span class="font-display text-lg sm:text-xl font-bold tracking-widest text-[#FFC107]">PULSE</span>
+            <span class="text-[9px] font-bold uppercase tracking-[0.22em] text-[#B3B3B3]">SHONEN DIGITAL</span>
+          </div>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-1" aria-label="Navegación principal">
+          <a
+            href="#updates"
+            data-nav="updates"
+            data-i18n="navUpdates"
+            class="px-3 py-5 text-xs lg:text-sm font-heading font-extrabold uppercase tracking-wider border-b-2 border-[#E60012] text-white transition-colors"
+          >
+            Actualizaciones
+          </a>
+          <a
+            href="#featured"
+            data-nav="featured"
+            data-i18n="navFeatured"
+            class="px-3 py-5 text-xs lg:text-sm font-heading font-extrabold uppercase tracking-wider border-b-2 border-transparent text-[#B3B3B3] hover:text-white transition-colors"
+          >
+            Destacados
+          </a>
+          <a
+            href="#list"
+            data-nav="list"
+            data-i18n="navList"
+            class="px-3 py-5 text-xs lg:text-sm font-heading font-extrabold uppercase tracking-wider border-b-2 border-transparent text-[#B3B3B3] hover:text-white transition-colors"
+          >
+            Lista de Mangas
+          </a>
+          <a
+            href="#favorites"
+            data-nav="favorites"
+            class="px-3 py-5 text-xs lg:text-sm font-heading font-extrabold uppercase tracking-wider border-b-2 border-transparent text-[#B3B3B3] hover:text-white transition-colors inline-flex items-center gap-1.5"
+          >
+            <span data-i18n="navFavorites">Favoritos</span>
+            <span id="nav-fav-count" class="px-1.5 py-0.5 rounded bg-[#E60012] text-white text-[10px] font-black leading-none">3</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Derecha: Buscador + Selector ES / EN + Botón Móvil -->
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <div class="hidden sm:block relative">
+          <svg class="w-4 h-4 text-[#B3B3B3] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+          </svg>
+          <input
+            id="search-input-desktop"
+            type="search"
+            placeholder="Buscar manga o autor..."
+            aria-label="Buscar manga o autor"
+            class="w-44 lg:w-60 pl-9 pr-3 py-1.5 rounded-full bg-[#1E1E1E] border border-[#333333] text-xs text-white placeholder-[#B3B3B3] focus:outline-none focus:border-[#E60012] focus:w-64 transition-all"
+          >
+        </div>
+
+        <div class="inline-flex rounded-md bg-[#1E1E1E] border border-[#333333] p-0.5 text-[11px] font-black" role="group" aria-label="Selector de idioma">
+          <button id="lang-btn-es" type="button" class="px-2 py-1 rounded bg-[#E60012] text-white transition-colors">ES</button>
+          <button id="lang-btn-en" type="button" class="px-2 py-1 rounded text-[#B3B3B3] hover:text-white transition-colors">EN</button>
+        </div>
+
+        <button
+          id="mobile-menu-toggle"
+          type="button"
+          class="md:hidden p-2 rounded-lg bg-[#1E1E1E] border border-[#333333] text-white hover:border-[#E60012]"
+          aria-label="Menú"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Drawer Móvil -->
+    <div id="mobile-nav-drawer" class="hidden md:hidden bg-[#1E1E1E] border-t border-[#2C2C2C] px-4 py-3 space-y-3">
+      <div class="relative">
+        <svg class="w-4 h-4 text-[#B3B3B3] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+        </svg>
+        <input
+          id="search-input-mobile"
+          type="search"
+          placeholder="Buscar manga o autor..."
+          class="w-full pl-9 pr-3 py-2 rounded-lg bg-[#121212] border border-[#333333] text-xs text-white placeholder-[#B3B3B3] focus:outline-none focus:border-[#E60012]"
+        >
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <a href="#updates" data-nav="updates" data-i18n="navUpdates" class="px-3 py-2 rounded bg-[#121212] text-xs font-bold uppercase text-center text-white border border-[#2C2C2C]">
+          Actualizaciones
+        </a>
+        <a href="#featured" data-nav="featured" data-i18n="navFeatured" class="px-3 py-2 rounded bg-[#121212] text-xs font-bold uppercase text-center text-[#B3B3B3] border border-[#2C2C2C]">
+          Destacados
+        </a>
+        <a href="#list" data-nav="list" data-i18n="navList" class="px-3 py-2 rounded bg-[#121212] text-xs font-bold uppercase text-center text-[#B3B3B3] border border-[#2C2C2C]">
+          Lista de Mangas
+        </a>
+        <a href="#favorites" data-nav="favorites" data-i18n="navFavorites" class="px-3 py-2 rounded bg-[#121212] text-xs font-bold uppercase text-center text-[#B3B3B3] border border-[#2C2C2C]">
+          Favoritos
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Contenido dinámico renderizado por app.js -->
+  <main id="app-root" class="flex-1"></main>
+
+  <!-- Footer oscuro estilo plataforma oficial -->
+  <footer class="bg-[#0B0B0B] border-t border-[#262626] mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="px-2 py-0.5 bg-[#E60012] text-white font-display font-bold text-sm">MANGA</span>
+          <span class="font-display font-bold text-sm text-[#FFC107] tracking-widest">PULSE</span>
+        </div>
+        <p data-i18n="footerTagline" class="text-xs text-[#B3B3B3] mt-3 leading-relaxed">
+          Lectura digital simultánea, gratuita y optimizada para fans del manga en español e inglés.
+        </p>
+      </div>
+
+      <div>
+        <h4 data-i18n="footerNav" class="text-xs font-black uppercase tracking-widest text-white mb-3">Explorar</h4>
+        <ul class="space-y-2 text-xs text-[#B3B3B3]">
+          <li><a href="#updates" data-nav="updates" data-i18n="navUpdates" class="hover:text-[#FFC107] transition-colors">Actualizaciones</a></li>
+          <li><a href="#featured" data-nav="featured" data-i18n="navFeatured" class="hover:text-[#FFC107] transition-colors">Destacados</a></li>
+          <li><a href="#list" data-nav="list" data-i18n="navList" class="hover:text-[#FFC107] transition-colors">Lista de Mangas</a></li>
+          <li><a href="#favorites" data-nav="favorites" data-i18n="navFavorites" class="hover:text-[#FFC107] transition-colors">Favoritos</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="text-xs font-black uppercase tracking-widest text-white mb-3">Simulpub Top</h4>
+        <ul class="space-y-2 text-xs text-[#B3B3B3]">
+          <li><a href="#title/one-piece" data-open-series="one-piece" class="hover:text-[#FFC107] transition-colors">ONE PIECE</a></li>
+          <li><a href="#title/kagurabachi" data-open-series="kagurabachi" class="hover:text-[#FFC107] transition-colors">Kagurabachi</a></li>
+          <li><a href="#title/sakamoto-days" data-open-series="sakamoto-days" class="hover:text-[#FFC107] transition-colors">SAKAMOTO DAYS</a></li>
+          <li><a href="#title/dandadan" data-open-series="dandadan" class="hover:text-[#FFC107] transition-colors">Dandadan</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 data-i18n="footerLegal" class="text-xs font-black uppercase tracking-widest text-white mb-3">Aviso Legal</h4>
+        <p data-i18n="footerLegalText" class="text-xs text-[#737373] leading-relaxed">
+          Prototipo interactivo de lectura digital con fines demostrativos. Todas las obras pertenecen a sus respectivos autores y editoriales.
+        </p>
+      </div>
+    </div>
+
+    <div class="border-t border-[#1E1E1E] py-4 text-center text-[11px] text-[#737373]">
+      &copy; 2026 MANGA PULSE &bull; Digital Manga Platform (ES / EN)
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="reader.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
