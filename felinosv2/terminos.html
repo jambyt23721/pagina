@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<!-- Archivo: felinosv2/terminos.html -->
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marco Editorial &amp; Créditos Científicos | FELIDAE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            jungle: '#0b110e',
+            slateforest: '#141e18',
+            amberwild: '#f59e0b',
+            emeraldwild: '#10b981',
+            terracotta: '#ea580c',
+            ivory: '#f8f7f4',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-[#0b110e] text-[#f8f7f4] font-sans antialiased pt-16 sm:pt-20 selection:bg-[#f59e0b] selection:text-[#0b110e]">
+
+  <header class="fixed top-0 inset-x-0 z-50 bg-[#0b110e]/80 backdrop-blur-md border-b border-white/10">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" aria-label="Navegación principal">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <a href="index.html" class="flex items-center gap-3 group">
+          <span class="w-3.5 h-8 border-2 border-[#f59e0b] inline-block shrink-0 group-hover:bg-[#f59e0b]/20 transition-colors"></span>
+          <div>
+            <span class="block font-serif text-xl sm:text-2xl font-extrabold tracking-tight text-[#f8f7f4] leading-none">FELIDAE</span>
+            <span class="block text-[#f59e0b] text-[10px] font-bold tracking-[0.25em] uppercase mt-0.5">Crónicas Silvestres</span>
+          </div>
+        </a>
+
+        <div class="hidden md:flex items-center gap-1">
+          <a href="index.html" class="px-4 py-2 rounded-full text-sm font-medium text-stone-300 hover:text-[#f8f7f4] hover:bg-white/5 transition-all">
+            Portada &amp; Crónicas
+          </a>
+          <a href="catalogo.html" class="px-4 py-2 rounded-full text-sm font-medium text-stone-300 hover:text-[#f8f7f4] hover:bg-white/5 transition-all">
+            Catálogo de Especies
+          </a>
+          <a href="biblioteca.html" class="px-4 py-2 rounded-full text-sm font-medium text-stone-300 hover:text-[#f8f7f4] hover:bg-white/5 transition-all">
+            Cuaderno &amp; Anatomía
+          </a>
+          <a href="terminos.html" aria-current="page" class="px-4 py-2 rounded-full text-sm font-semibold text-[#0b110e] bg-[#f59e0b] shadow-md">
+            Marco Editorial
+          </a>
+        </div>
+
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          class="md:hidden inline-flex items-center justify-center p-2.5 rounded-xl bg-[#141e18] border border-white/10 text-[#f8f7f4] hover:border-[#f59e0b]/60 focus:outline-none"
+          aria-controls="mobile-menu"
+          aria-expanded="false"
+          aria-label="Abrir menú"
+        >
+          <svg id="icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h10" />
+          </svg>
+          <svg id="icon-close" class="hidden w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="mobile-menu" class="hidden md:hidden pb-5 pt-3 border-t border-white/10 space-y-1.5">
+        <a href="index.html" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-stone-300 hover:text-[#f8f7f4] hover:bg-[#141e18]">
+          Portada &amp; Crónicas
+        </a>
+        <a href="catalogo.html" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-stone-300 hover:text-[#f8f7f4] hover:bg-[#141e18]">
+          Catálogo de Especies
+        </a>
+        <a href="biblioteca.html" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-stone-300 hover:text-[#f8f7f4] hover:bg-[#141e18]">
+          Cuaderno &amp; Anatomía
+        </a>
+        <a href="terminos.html" aria-current="page" class="block px-4 py-2.5 rounded-xl text-sm font-bold text-[#0b110e] bg-[#f59e0b]">
+          Marco Editorial
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="bg-gradient-to-b from-[#141e18] to-[#0b110e] border-b border-white/10 py-14 sm:py-20">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <span class="text-xs font-bold uppercase tracking-[0.22em] text-[#f59e0b]"> Transparencia Científica, Ética &amp; Créditos</span>
+        <h1 class="font-serif text-4xl sm:text-5xl font-extrabold text-[#f8f7f4] mt-2">Marco Editorial y Términos de Uso</h1>
+        <p class="text-stone-300 mt-3 text-sm sm:text-base">
+          Última actualización: <strong class="text-[#f8f7f4]">8 de diciembre de 2026</strong> · Principios de divulgación zoológica, fuentes abiertas y conservación de <em>FELIDAE Crónicas Silvestres</em>.
+        </p>
+      </div>
+    </section>
+
+    <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid lg:grid-cols-12 gap-8 items-start">
+      <aside class="lg:col-span-4 bg-[#141e18]/90 backdrop-blur-md border border-white/10 rounded-3xl p-6 lg:sticky lg:top-24">
+        <h2 class="text-xs font-extrabold uppercase tracking-[0.2em] text-[#f59e0b] mb-4">Sumario del Documento</h2>
+        <ul class="space-y-2 text-sm">
+          <li><a href="#aceptacion" class="block px-3.5 py-2 rounded-xl text-stone-300 hover:bg-white/5 hover:text-[#f8f7f4] transition-colors">1. Propósito Divulgativo</a></li>
+          <li><a href="#fuentes" class="block px-3.5 py-2 rounded-xl text-stone-300 hover:bg-white/5 hover:text-[#f8f7f4] transition-colors">2. Créditos Fotográficos y APIs</a></li>
+          <li><a href="#etica" class="block px-3.5 py-2 rounded-xl text-stone-300 hover:bg-white/5 hover:text-[#f8f7f4] transition-colors">3. Ética de Conservación</a></li>
+          <li><a href="#contenido" class="block px-3.5 py-2 rounded-xl text-stone-300 hover:bg-white/5 hover:text-[#f8f7f4] transition-colors">4. Rigor Biológico y Edades</a></li>
+          <li><a href="#privacidad" class="block px-3.5 py-2 rounded-xl text-stone-300 hover:bg-white/5 hover:text-[#f8f7f4] transition-colors">5. Privacidad y Datos Locales</a></li>
+        </ul>
+      </aside>
+
+      <article class="lg:col-span-8 bg-[#141e18]/90 backdrop-blur-md border border-white/10 rounded-3xl p-6 sm:p-10 space-y-9 shadow-2xl">
+        <section id="aceptacion" class="scroll-mt-24 space-y-3">
+          <h2 class="font-serif text-2xl font-bold text-[#f8f7f4] border-b border-white/10 pb-2.5">
+            1. Aceptación de los Términos y Propósito Divulgativo
+          </h2>
+          <p class="text-sm sm:text-base text-stone-300 leading-relaxed">
+            Al recorrer las crónicas, consultar el catálogo biométrico, utilizar la brújula evolutiva o registrar observaciones en <em>FELIDAE Crónicas Silvestres</em>, la persona lectora acepta las presentes normas editoriales. Esta publicación digital tiene un carácter estrictamente educativo, científico y de apreciación naturalista dedicado a las especies de la familia <em>Felidae</em>.
+          </p>
+          <p class="text-sm sm:text-base text-stone-300 leading-relaxed">
+            La plataforma es ajena a cualquier actividad comercial, venta de ejemplares, productos derivados o turismo cinegético. Todo el material se estructura como una revista abierta de consulta gratuita.
+          </p>
+        </section>
+
+        <section id="fuentes" class="scroll-mt-24 space-y-3">
+          <h2 class="font-serif text-2xl font-bold text-[#f8f7f4] border-b border-white/10 pb-2.5">
+            2. Propiedad Intelectual, Fotografía Naturalista y Fuentes Científicas
+          </h2>
+          <p class="text-sm sm:text-base text-stone-300 leading-relaxed">
+            Las fotografías de fauna silvestre integradas dinámicamente en alta resolución se obtienen en tiempo real mediante las interfaces públicas abiertas de <strong class="text-[#f8f7f4]">Wikipedia REST API / Wikimedia Commons</strong> y <strong class="text-[#f8f7f4]">iNaturalist Taxa API</strong>. Los derechos autorales de cada captura pertenecen a sus fotógrafos naturalistas y observadores de ciencia ciudadana bajo las licencias Creative Commons declaradas en sus repositorios de origen.
+          </p>
+          <p class="text-sm sm:text-base text-stone-300 leading-relaxed">
+            Los indicadores de conservación (<span class="text-[#10b981] font-semibold">Preocupación menor</span>, <span class="text-[#f59e0b] font-semibold">Vulnerable</span> y <span class="text-[#ea580c] font-semibold">En peligro</span>) y los parámetros morfométricos toman como referencia literatura mastozoológica y la <strong class="text-[#f59e0b]">Lista Roja de Especies Amenazadas de la UICN</strong>.
+          </p>
+        </section>
+
+        <section id="etica" class="scroll-mt-24 space-y-3">
+          <h2 class="font-serif text-2xl font-bold text-[#f8f7f4] border-b border-white/10 pb-2.5">
+            3. Ética de Observación y Conservación de la Fauna Silvestre
+          </h2>
+          <p class="text-sm sm:text-base text-stone-300 leading-relaxed">
+            Nuestra línea editorial defiende la integridad de los ecosistemas donde habitan grandes y pequeños felinos:
+          </p>
+          <ul class="list-disc pl-5 text-sm sm:text-base text-stone-300 space-y-2">
+            <li><strong class="text-[#f8f7f4]">Cero Tenencia Privada de Félidos Silvestres:</strong> Rechazamos el tráfico y mascotismo de cualquier especie silvestre; su preservación depende de corredores biológicos conectados y presas naturales saludables.</li>
+            <li><strong class="text-[#f8f7f4]">Fotografía No Invasiva:</strong> Promovemos el fototrampeo científico y la observación a distancia sin cebos ni perturbación de áreas de cría.</li>
+          </ul>
+        </section>
+
+        <section id="contenido" class="scroll-mt-24 space-y-3">
+          <h2 class="font-serif text-2xl font-bold text-[#f8f7f4] border-b border-white/10 pb-2.5">
+            4. Clasificación por Edades y Rigor en Descripciones Biológicas
+          </h2>
+          <p class="text-sm sm:text-base text-stone-300 leading-relaxed">
+            Los artículos están redactados para lectores de todas las edades, estudiantes de biología y entusiastas de la vida silvestre:
+          </p>
+          <ul class="list-disc pl-5 text-sm sm:text-base text-stone-300 space-y-2">
+            <li><strong class="text-[#10b981]">Lectura Familiar y Académica:</strong> Contenido apto para consulta escolar, universitaria y divulgación general.</li>
+            <li><strong class="text-[#f59e0b]">Contexto Ecológico Objetivo:</strong> Las referencias a hipercarnivoría, fuerza mandibular (PSI), dentición carnasial y estrategias de caza responden exclusivamente a criterios anatómicos objetivos libres de sensacionalismo.</li>
+          </ul>
+        </section>
+
+        <section id="privacidad" class="scroll-mt-24 space-y-3">
+          <h2 class="font-serif text-2xl font-bold text-[#f8f7f4] border-b border-white/10 pb-2.5">
+            5. Privacidad, Almacenamiento Local y Respaldo Vectorial
+          </h2>
+          <p class="text-sm sm:text-base text-stone-300 leading-relaxed">
+            Esta plataforma opera íntegramente en el navegador del usuario sin cookies publicitarias ni servidores de rastreo. Tanto el cuaderno personal de especies (<code class="text-[#10b981]">atlasfelidae_list</code>) como el registro de crónicas anatómicas leídas (<code class="text-[#10b981]">atlasfelidae_read_chapters</code>) permanecen almacenados de forma privada en el <code class="text-[#f59e0b]">localStorage</code> de tu propio dispositivo.
+          </p>
+          <p class="text-sm sm:text-base text-stone-300 leading-relaxed">
+            En entornos sin conectividad a internet donde las APIs externas no puedan responder, el sistema despliega portadas editoriales en SVG generadas localmente con patrones geométricos orgánicos y nomenclatura binomial.
+          </p>
+        </section>
+
+        <div class="pt-6 border-t border-white/10 flex flex-col sm:flex-row gap-4">
+          <a href="index.html" class="inline-flex items-center justify-center px-6 py-3 rounded-xl bg-[#f59e0b] hover:bg-amber-400 text-[#0b110e] font-extrabold text-xs uppercase tracking-wider transition-all">
+            Volver a la Portada Editorial
+          </a>
+          <a href="catalogo.html" class="inline-flex items-center justify-center px-6 py-3 rounded-xl bg-[#0b110e] hover:bg-white/5 border border-white/15 text-[#10b981] font-bold text-xs uppercase tracking-wider transition-all">
+            Explorar Catálogo de Especies
+          </a>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="bg-[#070b09] text-stone-400 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div>
+        <div class="flex items-center gap-2.5">
+          <span class="w-2.5 h-6 border-2 border-[#f59e0b] inline-block"></span>
+          <span class="font-serif text-xl font-bold text-[#f8f7f4]">FELIDAE</span>
+        </div>
+        <p class="text-xs text-[#f59e0b] font-bold uppercase tracking-widest mt-1.5">Revista Digital de Naturaleza</p>
+        <p class="text-sm text-stone-400 mt-3 leading-relaxed">
+          Divulgación científica interactiva sobre biogeografía, anatomía y conservación de los felinos silvestres.
+        </p>
+      </div>
+      <div>
+        <h4 class="text-[#f8f7f4] font-bold text-xs uppercase tracking-widest mb-3">Edición Digital</h4>
+        <ul class="space-y-2 text-sm">
+          <li><a href="index.html" class="hover:text-[#f59e0b] transition-colors">Portada &amp; Crónicas</a></li>
+          <li><a href="catalogo.html" class="hover:text-[#f59e0b] transition-colors">Catálogo de Especies</a></li>
+          <li><a href="biblioteca.html" class="hover:text-[#f59e0b] transition-colors">Cuaderno &amp; Anatomía</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-[#f8f7f4] font-bold text-xs uppercase tracking-widest mb-3">Rigor Científico</h4>
+        <ul class="space-y-2 text-sm">
+          <li><a href="terminos.html" class="hover:text-[#f59e0b] transition-colors">Marco Editorial y Términos</a></li>
+          <li><a href="terminos.html#fuentes" class="hover:text-[#f59e0b] transition-colors">Créditos Wikipedia &amp; iNaturalist</a></li>
+          <li><a href="terminos.html#etica" class="hover:text-[#f59e0b] transition-colors">Ética de Conservación</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-[#f8f7f4] font-bold text-xs uppercase tracking-widest mb-3">Fuentes Abiertas</h4>
+        <p class="text-sm">Wikimedia REST API · iNaturalist API v1</p>
+        <p class="text-xs text-stone-500 mt-1">Estados de conservación basados en la Lista Roja de la UICN.</p>
+      </div>
+    </div>
+    <div class="border-t border-white/5 py-5 text-center text-xs text-stone-500">
+      &copy; 2026 FELIDAE Crónicas Silvestres. Publicación interactiva de divulgación zoológica.
+    </div>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('icon-open');
+    const iconClose = document.getElementById('icon-close');
+
+    menuBtn.addEventListener('click', () => {
+      const expanded = menuBtn.getAttribute('aria-expanded') === 'true';
+      menuBtn.setAttribute('aria-expanded', String(!expanded));
+      mobileMenu.classList.toggle('hidden');
+      iconOpen.classList.toggle('hidden');
+      iconClose.classList.toggle('hidden');
+    });
+  </script>
+</body>
+</html>

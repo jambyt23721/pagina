@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<!-- Archivo: felinosv2/biblioteca.html -->
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cuaderno de Campo &amp; Anatomía | FELIDAE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            jungle: '#0b110e',
+            slateforest: '#141e18',
+            amberwild: '#f59e0b',
+            emeraldwild: '#10b981',
+            terracotta: '#ea580c',
+            ivory: '#f8f7f4',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @keyframes shimmerSweep {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    .photo-skeleton {
+      background: linear-gradient(110deg, #141e18 25%, #1f2f26 45%, #141e18 65%);
+      background-size: 200% 100%;
+      animation: shimmerSweep 1.7s ease-in-out infinite;
+    }
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    }
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="bg-[#0b110e] text-[#f8f7f4] font-sans antialiased pt-16 sm:pt-20 selection:bg-[#f59e0b] selection:text-[#0b110e]">
+
+  <header class="fixed top-0 inset-x-0 z-50 bg-[#0b110e]/80 backdrop-blur-md border-b border-white/10">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" aria-label="Navegación principal">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <a href="index.html" class="flex items-center gap-3 group">
+          <span class="w-3.5 h-8 border-2 border-[#f59e0b] inline-block shrink-0 group-hover:bg-[#f59e0b]/20 transition-colors"></span>
+          <div>
+            <span class="block font-serif text-xl sm:text-2xl font-extrabold tracking-tight text-[#f8f7f4] leading-none">FELIDAE</span>
+            <span class="block text-[#f59e0b] text-[10px] font-bold tracking-[0.25em] uppercase mt-0.5">Crónicas Silvestres</span>
+          </div>
+        </a>
+
+        <div class="hidden md:flex items-center gap-1">
+          <a href="index.html" class="px-4 py-2 rounded-full text-sm font-medium text-stone-300 hover:text-[#f8f7f4] hover:bg-white/5 transition-all">
+            Portada &amp; Crónicas
+          </a>
+          <a href="catalogo.html" class="px-4 py-2 rounded-full text-sm font-medium text-stone-300 hover:text-[#f8f7f4] hover:bg-white/5 transition-all">
+            Catálogo de Especies
+          </a>
+          <a href="biblioteca.html" aria-current="page" class="px-4 py-2 rounded-full text-sm font-semibold text-[#0b110e] bg-[#f59e0b] shadow-md">
+            Cuaderno &amp; Anatomía
+          </a>
+          <a href="terminos.html" class="px-4 py-2 rounded-full text-sm font-medium text-stone-300 hover:text-[#f8f7f4] hover:bg-white/5 transition-all">
+            Marco Editorial
+          </a>
+        </div>
+
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          class="md:hidden inline-flex items-center justify-center p-2.5 rounded-xl bg-[#141e18] border border-white/10 text-[#f8f7f4] hover:border-[#f59e0b]/60 focus:outline-none"
+          aria-controls="mobile-menu"
+          aria-expanded="false"
+          aria-label="Abrir menú"
+        >
+          <svg id="icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h10" />
+          </svg>
+          <svg id="icon-close" class="hidden w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="mobile-menu" class="hidden md:hidden pb-5 pt-3 border-t border-white/10 space-y-1.5">
+        <a href="index.html" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-stone-300 hover:text-[#f8f7f4] hover:bg-[#141e18]">
+          Portada &amp; Crónicas
+        </a>
+        <a href="catalogo.html" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-stone-300 hover:text-[#f8f7f4] hover:bg-[#141e18]">
+          Catálogo de Especies
+        </a>
+        <a href="biblioteca.html" aria-current="page" class="block px-4 py-2.5 rounded-xl text-sm font-bold text-[#0b110e] bg-[#f59e0b]">
+          Cuaderno &amp; Anatomía
+        </a>
+        <a href="terminos.html" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-stone-300 hover:text-[#f8f7f4] hover:bg-[#141e18]">
+          Marco Editorial
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="bg-gradient-to-b from-[#141e18] to-[#0b110e] border-b border-white/10 py-14 sm:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <span class="text-xs font-bold uppercase tracking-[0.22em] text-[#10b981]">Bitácora Naturalista &amp; Lectura Científica</span>
+        <h1 class="font-serif text-4xl sm:text-5xl font-extrabold text-[#f8f7f4] mt-2">Cuaderno de Campo &amp; Anatomía</h1>
+        <p class="text-stone-300 mt-3 max-w-3xl text-sm sm:text-base leading-relaxed">
+          Descubre especies mediante la ruleta de adaptaciones evolutivas, organiza tu registro personal de observación y sumérgete en nuestras crónicas verticales de anatomía comparada.
+        </p>
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid lg:grid-cols-12 gap-8 items-start">
+      <div class="lg:col-span-6 bg-[#141e18]/90 backdrop-blur-md rounded-3xl border border-white/10 hover:border-[#f59e0b]/40 transition-colors shadow-2xl p-6 sm:p-8">
+        <div class="border-b border-white/10 pb-4 mb-6">
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#f59e0b]">Brújula Evolutiva</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#f8f7f4] mt-1">¿Qué Felino Exploro Hoy?</h2>
+          <p class="text-xs sm:text-sm text-stone-400 mt-1">
+            Elige una especialización biológica o bioma para revelar un retrato fotográfico real y sus indicadores clave.
+          </p>
+        </div>
+
+        <div class="grid sm:grid-cols-12 gap-3 items-end mb-6">
+          <div class="sm:col-span-7">
+            <label for="trait-select" class="block text-xs font-semibold text-stone-300 mb-1.5">
+              Especialización o Bioma
+            </label>
+            <select id="trait-select" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0b110e] border border-white/10 text-sm text-[#f8f7f4] focus:outline-none focus:border-[#f59e0b]">
+              <option value="all">Sorpréndeme (Cualquier adaptación)</option>
+              <option value="velocidad">Velocidad extrema y aerodinámica</option>
+              <option value="potencia">Potencia muscular y mordida</option>
+              <option value="frio">Clima frío y alta montaña</option>
+              <option value="acuatico">Cazadores acuáticos y humedales</option>
+              <option value="pequenos">Pequeños felinos sigilosos</option>
+            </select>
+          </div>
+          <div class="sm:col-span-5">
+            <button id="spin-btn" type="button" class="w-full py-2.5 px-4 rounded-xl bg-[#f59e0b] hover:bg-amber-400 text-[#0b110e] font-extrabold text-xs uppercase tracking-wider shadow-lg transition-all">
+              Descubrir Especie &#8635;
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-[#0b110e]/85 border border-white/10 rounded-2xl overflow-hidden grid sm:grid-cols-12">
+          <div class="sm:col-span-5 photo-skeleton aspect-[4/5] relative overflow-hidden">
+            <img id="rec-photo" alt="" class="w-full h-full object-cover opacity-0 transition-opacity duration-700">
+            <span id="rec-iucn" class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase"></span>
+          </div>
+          <div class="sm:col-span-7 p-5 flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <span id="rec-biome" class="inline-block px-2.5 py-0.5 rounded-full bg-[#10b981]/15 border border-[#10b981]/40 text-[#10b981] text-[11px] font-bold"></span>
+              <h3 id="rec-common" class="font-serif text-2xl font-bold text-[#f8f7f4]"></h3>
+              <p id="rec-scientific" class="text-xs italic text-[#f59e0b]"></p>
+              <p id="rec-summary" class="text-xs text-stone-300 leading-relaxed"></p>
+              <p id="rec-reason" class="text-xs text-[#10b981] font-medium leading-relaxed"></p>
+            </div>
+
+            <div class="space-y-2.5 pt-2 border-t border-white/10">
+              <div>
+                <div class="flex justify-between text-[11px] mb-1">
+                  <span id="rec-bar-label" class="text-stone-400"></span>
+                  <strong id="rec-bar-val" class="text-[#f59e0b]"></strong>
+                </div>
+                <div class="h-1.5 rounded-full bg-white/10"><div id="rec-bar-fill" class="h-full rounded-full bg-[#f59e0b] transition-all duration-700"></div></div>
+              </div>
+
+              <button id="rec-add-btn" type="button" class="w-full py-2.5 rounded-xl bg-white/5 hover:bg-[#10b981] hover:text-[#0b110e] border border-white/15 text-[#f8f7f4] text-xs font-extrabold uppercase tracking-wider transition-all">
+                + Guardar en Mi Cuaderno
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6 bg-[#141e18]/90 backdrop-blur-md rounded-3xl border border-white/10 hover:border-[#10b981]/40 transition-colors shadow-2xl p-6 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4 mb-6">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#10b981]">Registro Local</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#f8f7f4] mt-1">Mi Cuaderno de Especies</h2>
+          </div>
+          <button id="gen-profile-btn" type="button" class="px-4 py-2 rounded-xl bg-[#10b981] hover:bg-emerald-400 text-[#0b110e] text-xs font-extrabold uppercase tracking-wider transition-colors">
+            Credencial FLN
+          </button>
+        </div>
+
+        <form id="add-favorite-form" class="grid sm:grid-cols-12 gap-2.5 mb-5">
+          <div class="sm:col-span-6">
+            <label for="fav-common" class="sr-only">Nombre del felino</label>
+            <input type="text" id="fav-common" required placeholder="Registrar especie (ej. Ocelote)" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0b110e] border border-white/10 text-sm text-[#f8f7f4] placeholder-stone-500 focus:outline-none focus:border-[#f59e0b]">
+          </div>
+          <div class="sm:col-span-4">
+            <label for="fav-status" class="sr-only">Estado de observación</label>
+            <select id="fav-status" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0b110e] border border-white/10 text-sm text-[#f8f7f4] focus:outline-none focus:border-[#f59e0b]">
+              <option value="Por explorar">Por explorar</option>
+              <option value="En estudio">En estudio</option>
+              <option value="Dominado">Dominado</option>
+            </select>
+          </div>
+          <div class="sm:col-span-2">
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-[#f59e0b] hover:bg-amber-400 text-[#0b110e] font-extrabold text-xs uppercase">
+              Añadir
+            </button>
+          </div>
+        </form>
+
+        <ul id="favorites-list" class="space-y-2.5 max-h-72 overflow-y-auto pr-1"></ul>
+
+        <div id="profile-code-box" class="hidden mt-5 rounded-2xl bg-[#0b110e] border border-[#f59e0b]/60 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span class="text-[11px] uppercase tracking-widest text-[#f59e0b] font-bold">Código de Explorador Generado</span>
+            <p id="profile-summary" class="text-xs text-stone-300 mt-0.5">-</p>
+          </div>
+          <span id="fln-profile-code" class="px-4 py-2 rounded-xl bg-[#f59e0b] text-[#0b110e] font-mono font-extrabold text-sm tracking-wider text-center">
+            FLN-000000
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <section id="lector-anatomia" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 sm:pb-24 scroll-mt-24 reveal-item">
+      <div class="bg-[#141e18] rounded-3xl border border-white/10 shadow-2xl overflow-hidden">
+        <div class="px-6 py-5 border-b border-white/10 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#f59e0b]">Lector Editorial de Anatomía Comparada</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#f8f7f4] mt-0.5">Crónicas de Ingeniería Felina</h2>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <select id="anatomy-chapter" aria-label="Capítulo anatómico" class="px-3.5 py-2 rounded-xl bg-[#0b110e] border border-white/10 text-xs font-bold text-[#f8f7f4] focus:outline-none focus:border-[#f59e0b]">
+              <option value="vision">01 · Visión Escotópica (Tapetum Lucidum)</option>
+              <option value="garras">02 · Garras Retráctiles y Ligamentos</option>
+              <option value="columna">03 · Columna Elástica y Sprint</option>
+              <option value="rugido">04 · Rugido vs. Ronroneo (Hioides)</option>
+            </select>
+
+            <button id="toggle-theme-btn" type="button" class="px-3.5 py-2 rounded-xl bg-[#f59e0b] text-[#0b110e] text-xs font-extrabold">
+              Ambiente: Noche Selvática
+            </button>
+
+            <select id="reader-fontsize" aria-label="Tamaño de lectura" class="px-3.5 py-2 rounded-xl bg-[#0b110e] border border-white/10 text-xs font-bold text-[#f8f7f4]">
+              <option value="text-xs sm:text-sm">Texto: Compacto</option>
+              <option value="text-sm sm:text-base" selected>Texto: Editorial</option>
+              <option value="text-base sm:text-lg">Texto: Amplio</option>
+            </select>
+
+            <button id="mark-read-btn" type="button" class="px-3.5 py-2 rounded-xl bg-[#0b110e] border border-[#10b981]/50 text-xs font-bold text-[#10b981]">
+              Marcar Crónica Leída
+            </button>
+          </div>
+        </div>
+
+        <div id="reader-viewport" class="bg-[#0b110e] p-6 sm:p-12 transition-colors duration-500">
+          <article class="max-w-3xl mx-auto space-y-7">
+            <div class="border-l-4 border-[#f59e0b] pl-5 space-y-1.5">
+              <div class="flex flex-wrap items-center gap-3">
+                <span id="anat-subtitle" class="text-xs font-bold uppercase tracking-[0.2em] text-[#f59e0b]"></span>
+                <span id="anat-read-badge" class="hidden px-2.5 py-0.5 rounded-full bg-[#10b981]/20 text-[#10b981] text-[11px] font-bold">
+                  &#10003; Crónica completada
+                </span>
+              </div>
+              <h3 id="anat-title" class="font-serif text-3xl sm:text-4xl font-bold text-[#f8f7f4]"></h3>
+              <p id="anat-model-species" class="text-xs italic text-[#10b981]"></p>
+            </div>
+
+            <figure class="rounded-2xl overflow-hidden border border-white/10 bg-[#141e18] shadow-2xl">
+              <div class="photo-skeleton aspect-[16/10] w-full overflow-hidden">
+                <img id="anat-photo" alt="" class="w-full h-full object-cover opacity-0 transition-opacity duration-700">
+              </div>
+            </figure>
+
+            <p id="anat-p1" class="reader-paragraph text-sm sm:text-base text-stone-200 leading-relaxed"></p>
+
+            <div class="rounded-2xl overflow-hidden border border-white/10 shadow-xl bg-[#141e18]">
+              <img id="anat-diagram" alt="Infografía biomecánica" class="w-full h-auto block">
+            </div>
+
+            <blockquote class="rounded-2xl p-6 bg-[#141e18] border-l-4 border-[#10b981] shadow">
+              <p id="anat-p2" class="reader-paragraph text-sm sm:text-base text-stone-200 leading-relaxed"></p>
+            </blockquote>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-[#070b09] text-stone-400 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div>
+        <div class="flex items-center gap-2.5">
+          <span class="w-2.5 h-6 border-2 border-[#f59e0b] inline-block"></span>
+          <span class="font-serif text-xl font-bold text-[#f8f7f4]">FELIDAE</span>
+        </div>
+        <p class="text-xs text-[#f59e0b] font-bold uppercase tracking-widest mt-1.5">Revista Digital de Naturaleza</p>
+        <p class="text-sm text-stone-400 mt-3 leading-relaxed">
+          Divulgación científica interactiva sobre biogeografía, anatomía y conservación de los felinos silvestres.
+        </p>
+      </div>
+      <div>
+        <h4 class="text-[#f8f7f4] font-bold text-xs uppercase tracking-widest mb-3">Edición Digital</h4>
+        <ul class="space-y-2 text-sm">
+          <li><a href="index.html" class="hover:text-[#f59e0b] transition-colors">Portada &amp; Crónicas</a></li>
+          <li><a href="catalogo.html" class="hover:text-[#f59e0b] transition-colors">Catálogo de Especies</a></li>
+          <li><a href="biblioteca.html" class="hover:text-[#f59e0b] transition-colors">Cuaderno &amp; Anatomía</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-[#f8f7f4] font-bold text-xs uppercase tracking-widest mb-3">Rigor Científico</h4>
+        <ul class="space-y-2 text-sm">
+          <li><a href="terminos.html" class="hover:text-[#f59e0b] transition-colors">Marco Editorial y Términos</a></li>
+          <li><a href="terminos.html#fuentes" class="hover:text-[#f59e0b] transition-colors">Créditos Wikipedia &amp; iNaturalist</a></li>
+          <li><a href="terminos.html#etica" class="hover:text-[#f59e0b] transition-colors">Ética de Conservación</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-[#f8f7f4] font-bold text-xs uppercase tracking-widest mb-3">Fuentes Abiertas</h4>
+        <p class="text-sm">Wikimedia REST API · iNaturalist API v1</p>
+        <p class="text-xs text-stone-500 mt-1">Estados de conservación basados en la Lista Roja de la UICN.</p>
+      </div>
+    </div>
+    <div class="border-t border-white/5 py-5 text-center text-xs text-stone-500">
+      &copy; 2026 FELIDAE Crónicas Silvestres. Publicación interactiva de divulgación zoológica.
+    </div>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('icon-open');
+    const iconClose = document.getElementById('icon-close');
+
+    menuBtn.addEventListener('click', () => {
+      const expanded = menuBtn.getAttribute('aria-expanded') === 'true';
+      menuBtn.setAttribute('aria-expanded', String(!expanded));
+      mobileMenu.classList.toggle('hidden');
+      iconOpen.classList.toggle('hidden');
+      iconClose.classList.toggle('hidden');
+    });
+
+    function createEditorialFallbackSvg(commonName, scientificName, accent = '#f59e0b') {
+      const safeCommon = String(commonName || 'Felidae').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      const safeSci = String(scientificName || 'Felidae sp.').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      const words = safeCommon.split(' ');
+      const mid = Math.ceil(words.length / 2);
+      const l1 = words.slice(0, mid).join(' ');
+      const l2 = words.slice(mid).join(' ');
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">
+          <defs>
+            <linearGradient id="jg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#0b110e"/>
+              <stop offset="55%" stop-color="#141e18"/>
+              <stop offset="100%" stop-color="#1e3126"/>
+            </linearGradient>
+            <pattern id="org" width="48" height="48" patternUnits="userSpaceOnUse">
+              <circle cx="24" cy="24" r="14" fill="none" stroke="${accent}" stroke-opacity="0.12" stroke-width="1.5"/>
+              <path d="M0 24 Q24 0 48 24 Q24 48 0 24" fill="none" stroke="#10b981" stroke-opacity="0.1" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="400" height="500" fill="url(#jg)"/>
+          <rect width="400" height="500" fill="url(#org)"/>
+          <rect x="22" y="22" width="356" height="456" rx="16" fill="none" stroke="${accent}" stroke-opacity="0.55" stroke-width="2"/>
+          <text x="200" y="95" fill="${accent}" font-family="sans-serif" font-size="11" font-weight="800" letter-spacing="4" text-anchor="middle">FELIDAE · ARCHIVO NATURALISTA</text>
+          <text x="200" y="235" fill="#f8f7f4" font-family="Georgia, serif" font-size="26" font-weight="700" text-anchor="middle">${l1}</text>
+          ${l2 ? `<text x="200" y="270" fill="#f8f7f4" font-family="Georgia, serif" font-size="26" font-weight="700" text-anchor="middle">${l2}</text>` : ''}
+          <line x1="130" y1="305" x2="270" y2="305" stroke="${accent}" stroke-width="2"/>
+          <text x="200" y="340" fill="#10b981" font-family="Georgia, serif" font-size="16" font-style="italic" text-anchor="middle">${safeSci}</text>
+        </svg>`;
+      return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+    }
+
+    function createAnatomyDiagramSvg(labelTop, metricMain, metricNote, barPct = 85, accent = '#f59e0b') {
+      const barWidth = Math.round((560 * barPct) / 100);
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260">
+          <defs>
+            <linearGradient id="ag" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#0b110e"/>
+              <stop offset="100%" stop-color="#141e18"/>
+            </linearGradient>
+          </defs>
+          <rect width="720" height="260" fill="url(#ag)"/>
+          <g stroke="#10b981" stroke-opacity="0.14" stroke-width="1">
+            <line x1="0" y1="65" x2="720" y2="65"/>
+            <line x1="0" y1="130" x2="720" y2="130"/>
+            <line x1="0" y1="195" x2="720" y2="195"/>
+            <line x1="180" y1="0" x2="180" y2="260"/>
+            <line x1="360" y1="0" x2="360" y2="260"/>
+            <line x1="540" y1="0" x2="540" y2="260"/>
+          </g>
+          <rect x="36" y="30" width="648" height="200" rx="16" fill="#0b110e" fill-opacity="0.85" stroke="${accent}" stroke-opacity="0.6" stroke-width="2"/>
+          <text x="360" y="74" fill="${accent}" font-family="sans-serif" font-size="12" font-weight="800" letter-spacing="3.5" text-anchor="middle">${labelTop}</text>
+          <text x="360" y="124" fill="#f8f7f4" font-family="Georgia, serif" font-size="28" font-weight="700" text-anchor="middle">${metricMain}</text>
+          <rect x="80" y="150" width="560" height="10" rx="5" fill="#1e2d24"/>
+          <rect x="80" y="150" width="${barWidth}" height="10" rx="5" fill="${accent}"/>
+          <text x="360" y="196" fill="#a8b8ae" font-family="sans-serif" font-size="13" font-weight="600" text-anchor="middle">${metricNote}</text>
+        </svg>`;
+      return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+    }
+
+    async function fetchFelinePhoto(wikiTitle, scientificName) {
+      const cacheKey = `fln_hi_v2_${scientificName || wikiTitle}`;
+      try {
+        const cached = sessionStorage.getItem(cacheKey);
+        if (cached) return cached;
+      } catch {}
+
+      if (wikiTitle) {
+        try {
+          const res = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(wikiTitle)}`);
+          if (res.ok) {
+            const data = await res.json();
+            const orig = data?.originalimage;
+            const thumb = data?.thumbnail;
+            let url = orig?.source || thumb?.source;
+            if (thumb?.source && orig?.width && orig.width > 1400) {
+              url = thumb.source.replace(/\/\d+px-/, '/960px-');
+            }
+            if (url) {
+              try { sessionStorage.setItem(cacheKey, url); } catch {}
+              return url;
+            }
+          }
+        } catch {}
+      }
+
+      if (scientificName) {
+        try {
+          const iRes = await fetch(`https://api.inaturalist.org/v1/taxa?q=${encodeURIComponent(scientificName)}&rank=species&per_page=1`);
+          if (iRes.ok) {
+            const iData = await iRes.json();
+            const p = iData?.results?.[0]?.default_photo;
+            const url = p?.original_url || (p?.medium_url ? p.medium_url.replace('/medium.', '/large.') : null) || p?.medium_url;
+            if (url) {
+              try { sessionStorage.setItem(cacheKey, url); } catch {}
+              return url;
+            }
+          }
+        } catch {}
+      }
+
+      return null;
+    }
+
+    async function loadPhotoWithSkeleton(imgEl, common, wiki, scientific, accent) {
+      const frame = imgEl.parentElement;
+      const fallback = createEditorialFallbackSvg(common, scientific, accent);
+      imgEl.dataset.targetSci = scientific;
+
+      imgEl.classList.remove('opacity-100');
+      imgEl.classList.add('opacity-0');
+      if (frame) frame.classList.add('photo-skeleton');
+
+      const reveal = () => {
+        if (frame) frame.classList.remove('photo-skeleton');
+        imgEl.classList.remove('opacity-0');
+        imgEl.classList.add('opacity-100');
+      };
+
+      const url = await fetchFelinePhoto(wiki, scientific);
+      if (imgEl.dataset.targetSci !== scientific) return;
+
+      imgEl.onload = reveal;
+      imgEl.onerror = () => {
+        imgEl.onerror = null;
+        imgEl.src = fallback;
+        reveal();
+      };
+      imgEl.src = url || fallback;
+    }
+
+    const ROULETTE_POOL = [
+      {
+        common: 'Guepardo',
+        scientific: 'Acinonyx jubatus',
+        wiki: 'Cheetah',
+        accent: '#f59e0b',
+        traits: ['velocidad'],
+        biome: 'Sabana Abierta',
+        iucn: 'Vulnerable',
+        iucnClass: 'bg-[#f59e0b] text-[#0b110e]',
+        barLabel: 'Velocidad máxima',
+        barVal: '115 km/h',
+        barPct: '100%',
+        summary: 'Fosas nasales agrandadas, garras semirretráctiles de tracción y una cola timón para giros cerrados en plena carrera.',
+        reason: 'Por qué explorarlo: Cubre 7 metros por zancada con dos fases de vuelo completo.'
+      },
+      {
+        common: 'Jaguar',
+        scientific: 'Panthera onca',
+        wiki: 'Jaguar',
+        accent: '#10b981',
+        traits: ['potencia', 'acuatico'],
+        biome: 'Selva & Pantanal',
+        iucn: 'Vulnerable',
+        iucnClass: 'bg-[#f59e0b] text-[#0b110e]',
+        barLabel: 'Presión mandibular',
+        barVal: '1,500 PSI',
+        barPct: '100%',
+        summary: 'Nadador neotropical cuya musculatura mandibular supera en fuerza relativa a cualquier otro gran felino.',
+        reason: 'Por qué explorarlo: Su caza anfibia en ríos amazónicos rompe todos los tópicos sobre los felinos.'
+      },
+      {
+        common: 'Tigre de Bengala',
+        scientific: 'Panthera tigris',
+        wiki: 'Bengal_tiger',
+        accent: '#ea580c',
+        traits: ['potencia', 'acuatico'],
+        biome: 'Manglar & Bosque',
+        iucn: 'En peligro',
+        iucnClass: 'bg-[#ea580c] text-white',
+        barLabel: 'Masa corporal adulta',
+        barVal: 'Hasta 260 kg',
+        barPct: '98%',
+        summary: 'El mayor félido actual patrulla deltas fluviales nadando varios kilómetros entre islas mareales.',
+        reason: 'Por qué explorarlo: Su patrón de rayas está pigmentado directamente sobre la piel.'
+      },
+      {
+        common: 'Leopardo de las Nieves',
+        scientific: 'Panthera uncia',
+        wiki: 'Snow_leopard',
+        accent: '#10b981',
+        traits: ['frio'],
+        biome: 'Alta Montaña · 5,500 m',
+        iucn: 'Vulnerable',
+        iucnClass: 'bg-[#f59e0b] text-[#0b110e]',
+        barLabel: 'Salto horizontal en roca',
+        barVal: '15 metros',
+        barPct: '95%',
+        summary: 'Habita crestas heladas de Asia Central; su cola afelpada le sirve de balancín y abrigo respiratorio.',
+        reason: 'Por qué explorarlo: Su mimetismo entre pizarras y nieve lo hace casi indetectable.'
+      },
+      {
+        common: 'Gato Pescador',
+        scientific: 'Prionailurus viverrinus',
+        wiki: 'Fishing_cat',
+        accent: '#10b981',
+        traits: ['acuatico', 'pequenos'],
+        biome: 'Humedales Asiáticos',
+        iucn: 'Vulnerable',
+        iucnClass: 'bg-[#f59e0b] text-[#0b110e]',
+        barLabel: 'Especialización anfibia',
+        barVal: 'Buceo activo',
+        barPct: '92%',
+        summary: 'Felino mediano con membranas interdigitales parciales y doble capa de pelaje hidrofóbico.',
+        reason: 'Por qué explorarlo: Golpea suavemente el agua para imitar insectos y atraer peces.'
+      },
+      {
+        common: 'Gato de Pallas (Manul)',
+        scientific: 'Otocolobus manul',
+        wiki: "Pallas's_cat",
+        accent: '#f59e0b',
+        traits: ['frio', 'pequenos'],
+        biome: 'Estepa Continental',
+        iucn: 'Preocupación menor',
+        iucnClass: 'bg-[#10b981] text-[#0b110e]',
+        barLabel: 'Densidad de pelaje',
+        barVal: '9,000 pelos/cm²',
+        barPct: '96%',
+        summary: 'Posee el manto invernal más denso de Felidae y singulares pupilas circulares.',
+        reason: 'Por qué explorarlo: Resiste temperaturas esteparias de -50 °C acechando entre rocas.'
+      },
+      {
+        common: 'Lince Ibérico',
+        scientific: 'Lynx pardinus',
+        wiki: 'Iberian_lynx',
+        accent: '#ea580c',
+        traits: ['pequenos'],
+        biome: 'Monte Mediterráneo',
+        iucn: 'Vulnerable',
+        iucnClass: 'bg-[#f59e0b] text-[#0b110e]',
+        barLabel: 'Recuperación demográfica',
+        barVal: '+2,000 ejemplares',
+        barPct: '86%',
+        summary: 'Endémico ibérico con oído ultrasensible potenciado por largos pinceles negros auriculares.',
+        reason: 'Por qué explorarlo: El mayor hito contemporáneo de salvamento de un carnívoro.'
+      }
+    ];
+
+    let currentRec = ROULETTE_POOL[0];
+    const recPhoto = document.getElementById('rec-photo');
+    const traitSelect = document.getElementById('trait-select');
+
+    function showRecommendation(item) {
+      currentRec = item;
+      document.getElementById('rec-biome').textContent = item.biome;
+      document.getElementById('rec-common').textContent = item.common;
+      document.getElementById('rec-scientific').textContent = item.scientific;
+      document.getElementById('rec-summary').textContent = item.summary;
+      document.getElementById('rec-reason').textContent = item.reason;
+      document.getElementById('rec-bar-label').textContent = item.barLabel;
+      document.getElementById('rec-bar-val').textContent = item.barVal;
+      document.getElementById('rec-bar-fill').style.width = item.barPct;
+
+      const iucnEl = document.getElementById('rec-iucn');
+      iucnEl.textContent = item.iucn;
+      iucnEl.className = `absolute top-3 left-3 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase ${item.iucnClass}`;
+
+      recPhoto.alt = `Fotografía real de ${item.common} (${item.scientific})`;
+      loadPhotoWithSkeleton(recPhoto, item.common, item.wiki, item.scientific, item.accent);
+    }
+
+    showRecommendation(ROULETTE_POOL[0]);
+
+    document.getElementById('spin-btn').addEventListener('click', () => {
+      const trait = traitSelect.value;
+      const pool = trait === 'all' ? ROULETTE_POOL : ROULETTE_POOL.filter((f) => f.traits.includes(trait));
+      const candidates = pool.length > 1 ? pool.filter((f) => f.common !== currentRec.common) : pool;
+      const chosen = candidates[Math.floor(Math.random() * candidates.length)];
+      showRecommendation(chosen);
+    });
+
+    function getList() {
+      try {
+        const stored = JSON.parse(localStorage.getItem('atlasfelidae_list') || 'null');
+        if (Array.isArray(stored) && stored.length > 0) return stored;
+      } catch {}
+      return [
+        { common: 'Leopardo de las Nieves', scientific: 'Panthera uncia', status: 'En estudio' },
+        { common: 'Jaguar', scientific: 'Panthera onca', status: 'Dominado' }
+      ];
+    }
+
+    function saveList(list) {
+      try {
+        localStorage.setItem('atlasfelidae_list', JSON.stringify(list));
+      } catch {}
+    }
+
+    function escapeHtml(s) {
+      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    const favoritesListEl = document.getElementById('favorites-list');
+    let myList = getList();
+
+    function renderFavorites() {
+      favoritesListEl.innerHTML = '';
+      if (myList.length === 0) {
+        favoritesListEl.innerHTML = '<li class="p-5 rounded-2xl bg-[#0b110e] border border-white/10 text-xs text-stone-400 text-center">Tu cuaderno de campo está vacío. Añade especies desde la ruleta, el catálogo o el formulario superior.</li>';
+        return;
+      }
+
+      myList.forEach((item, idx) => {
+        const li = document.createElement('li');
+        li.className = 'p-3.5 rounded-2xl bg-[#0b110e] border border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs';
+        li.innerHTML = `
+          <div>
+            <strong class="block font-serif text-base text-[#f8f7f4]">${escapeHtml(item.common)}</strong>
+            <span class="italic text-[#10b981]">${escapeHtml(item.scientific || 'Familia Felidae')}</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <select data-idx="${idx}" class="status-switch px-2.5 py-1.5 rounded-xl bg-[#141e18] border border-white/10 text-xs text-[#f59e0b] font-bold">
+              <option value="Por explorar" ${item.status === 'Por explorar' ? 'selected' : ''}>Por explorar</option>
+              <option value="En estudio" ${item.status === 'En estudio' ? 'selected' : ''}>En estudio</option>
+              <option value="Dominado" ${item.status === 'Dominado' ? 'selected' : ''}>Dominado</option>
+            </select>
+            <button type="button" data-idx="${idx}" class="remove-fav w-7 h-7 rounded-xl bg-[#ea580c]/20 text-[#ea580c] hover:bg-[#ea580c] hover:text-white font-bold transition-colors" aria-label="Quitar especie">
+              &times;
+            </button>
+          </div>
+        `;
+        favoritesListEl.appendChild(li);
+      });
+
+      document.querySelectorAll('.status-switch').forEach((sel) => {
+        sel.addEventListener('change', (e) => {
+          const i = Number(e.target.dataset.idx);
+          myList[i].status = e.target.value;
+          saveList(myList);
+        });
+      });
+
+      document.querySelectorAll('.remove-fav').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          const i = Number(e.target.dataset.idx);
+          myList.splice(i, 1);
+          saveList(myList);
+          renderFavorites();
+        });
+      });
+    }
+
+    renderFavorites();
+
+    document.getElementById('add-favorite-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('fav-common');
+      const status = document.getElementById('fav-status').value;
+      const common = input.value.trim();
+      if (!common) return;
+
+      myList.unshift({ common, scientific: 'Felidae sp.', status });
+      saveList(myList);
+      renderFavorites();
+      input.value = '';
+    });
+
+    document.getElementById('rec-add-btn').addEventListener('click', () => {
+      if (!myList.some((m) => m.common === currentRec.common)) {
+        myList.unshift({ common: currentRec.common, scientific: currentRec.scientific, status: 'Por explorar' });
+        saveList(myList);
+        renderFavorites();
+      }
+    });
+
+    function generateExplorerCode() {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let code = '';
+      for (let i = 0; i < 6; i++) {
+        code += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      return `FLN-${code}`;
+    }
+
+    document.getElementById('gen-profile-btn').addEventListener('click', () => {
+      const box = document.getElementById('profile-code-box');
+      document.getElementById('fln-profile-code').textContent = generateExplorerCode();
+      document.getElementById('profile-summary').textContent = `${myList.length} especies documentadas en tu bitácora local.`;
+      box.classList.remove('hidden');
+    });
+
+    const ANATOMY_CHAPTERS = {
+      vision: {
+        subtitle: 'Crónica Anatómica 01 · Neurobiología Visual',
+        title: 'Visión Escotópica y el Espejo del Tapetum Lucidum',
+        modelCommon: 'Leopardo de las Nieves',
+        modelWiki: 'Snow_leopard',
+        modelSci: 'Panthera uncia',
+        accent: '#10b981',
+        pct: 90,
+        p1: 'Los ojos de los félidos albergan una densidad extraordinaria de bastones fotorreceptores frente a conos cromáticos, permitiéndoles discernir siluetas y trayectorias con apenas una sexta parte de la luz requerida por la retina humana.',
+        diagTop: 'INDICADOR ÓPTICO · AMPLIFICACIÓN ESCOTÓPICA',
+        diagMain: '600% EFICIENCIA EN PENUMBRA',
+        diagNote: 'Cristales celulares de riboflavina y zinc rebotan los fotones hacia la retina',
+        p2: 'Situado inmediatamente detrás de la retina, el tapetum lucidum actúa como un espejo biológico especular que concede una segunda oportunidad de absorción a cada fotón nocturno, originando el inconfundible destello dorado o verdoso en la oscuridad.'
+      },
+      garras: {
+        subtitle: 'Crónica Anatómica 02 · Osteología Distal',
+        title: 'Garras Retráctiles y Ligamentos Dorsales Elásticos',
+        modelCommon: 'Lince Ibérico',
+        modelWiki: 'Iberian_lynx',
+        modelSci: 'Lynx pardinus',
+        accent: '#ea580c',
+        pct: 88,
+        p1: 'Durante la marcha habitual, las garras permanecen plegadas dentro de vainas dérmicas protectoras. Este mecanismo preserva el filo queratínico frente a la abrasión del sustrato y vuelve inaudible la aproximación del depredador.',
+        diagTop: 'MECÁNICA FALÁNGICA · CONSERVACIÓN DE FILO',
+        diagMain: 'RETRACCIÓN PASIVA SIN GASTO MUSCULAR',
+        diagNote: 'Excepción evolutiva: Acinonyx jubatus mantiene garras semirretráctiles de tracción',
+        p2: 'En reposo, un ligamento elástico dorsal mantiene la falange distal retraída sin esfuerzo energético. Solo cuando se contraen los músculos flexores profundos, la garra rota hacia afuera como un gancho curvo de sujeción.'
+      },
+      columna: {
+        subtitle: 'Crónica Anatómica 03 · Cinemática Axial',
+        title: 'Columna Elástica y Biomecánica del Sprint',
+        modelCommon: 'Guepardo',
+        modelWiki: 'Cheetah',
+        modelSci: 'Acinonyx jubatus',
+        accent: '#f59e0b',
+        pct: 100,
+        p1: 'Las vértebras lumbares felinas poseen articulaciones flexibles y clavículas flotantes reducidas que liberan el giro escapular, sumando centímetros decisivos a cada ciclo de extensión en persecución abierta.',
+        diagTop: 'RESORTE VERTEBRAL · FASE DE SUSPENSIÓN AÉREA',
+        diagMain: '7 METROS POR ZANCADA A 115 KM/H',
+        diagNote: 'Dos vuelos completos sin contacto con el suelo por cada ciclo locomotor',
+        p2: 'Al encogerse bajo el abdomen, la columna almacena energía elástica potencial que inmediatamente catapulta el cuerpo hacia adelante, logrando acelerar de 0 a 100 km/h en apenas tres segundos.'
+      },
+      rugido: {
+        subtitle: 'Crónica Anatómica 04 · Bioacústica Laríngea',
+        title: 'Rugido vs. Ronroneo: El Aparato Hioideo',
+        modelCommon: 'León Africano',
+        modelWiki: 'Lion',
+        modelSci: 'Panthera leo',
+        accent: '#f59e0b',
+        pct: 94,
+        p1: 'La frontera acústica de la familia Felidae reside en la laringe y el hueso hioides. En la subfamilia Felinae, un hioides completamente osificado sostiene vibraciones rápidas y continuas al inhalar y exhalar: el ronroneo.',
+        diagTop: 'PRESIÓN BIOACÚSTICA · PANTHERINAE VS FELINAE',
+        diagMain: '114 DECIBELIOS AUDIBLES A 8 KM',
+        diagNote: 'Panthera uncia carece de almohadillas fibroadiposas vocales pese a su género',
+        p2: 'En leones, tigres, jaguares y leopardos, el ligamento epihioideo flexible alarga el tracto vocal y, junto a pliegues vocales gruesos, produce ondas graves territoriales que atraviesan kilómetros de sabana o selva.'
+      }
+    };
+
+    function getReadChapters() {
+      try {
+        return JSON.parse(localStorage.getItem('atlasfelidae_read_chapters') || '[]');
+      } catch {
+        return [];
+      }
+    }
+
+    function saveReadChapters(arr) {
+      try {
+        localStorage.setItem('atlasfelidae_read_chapters', JSON.stringify(arr));
+      } catch {}
+    }
+
+    let currentChapterKey = 'vision';
+    const anatPhoto = document.getElementById('anat-photo');
+    const anatDiagram = document.getElementById('anat-diagram');
+    const markReadBtn = document.getElementById('mark-read-btn');
+    const readBadge = document.getElementById('anat-read-badge');
+
+    function syncReadChapterUi() {
+      const readList = getReadChapters();
+      const isRead = readList.includes(currentChapterKey);
+      readBadge.classList.toggle('hidden', !isRead);
+      markReadBtn.textContent = isRead ? '✓ Crónica Leída' : 'Marcar Crónica Leída';
+    }
+
+    function loadAnatomyChapter(key) {
+      currentChapterKey = key;
+      const ch = ANATOMY_CHAPTERS[key];
+      document.getElementById('anat-subtitle').textContent = ch.subtitle;
+      document.getElementById('anat-title').textContent = ch.title;
+      document.getElementById('anat-model-species').textContent = `Especie de referencia: ${ch.modelCommon} (${ch.modelSci})`;
+      document.getElementById('anat-p1').textContent = ch.p1;
+      document.getElementById('anat-p2').textContent = ch.p2;
+
+      anatPhoto.alt = `Fotografía en hábitat de ${ch.modelCommon}`;
+      loadPhotoWithSkeleton(anatPhoto, ch.modelCommon, ch.modelWiki, ch.modelSci, ch.accent);
+      anatDiagram.src = createAnatomyDiagramSvg(ch.diagTop, ch.diagMain, ch.diagNote, ch.pct, ch.accent);
+      syncReadChapterUi();
+    }
+
+    loadAnatomyChapter('vision');
+
+    document.getElementById('anatomy-chapter').addEventListener('change', (e) => {
+      loadAnatomyChapter(e.target.value);
+    });
+
+    markReadBtn.addEventListener('click', () => {
+      const list = getReadChapters();
+      const idx = list.indexOf(currentChapterKey);
+      if (idx === -1) list.push(currentChapterKey);
+      else list.splice(idx, 1);
+      saveReadChapters(list);
+      syncReadChapterUi();
+    });
+
+    const toggleThemeBtn = document.getElementById('toggle-theme-btn');
+    const readerViewport = document.getElementById('reader-viewport');
+    let sepiaMode = false;
+
+    toggleThemeBtn.addEventListener('click', () => {
+      sepiaMode = !sepiaMode;
+      if (sepiaMode) {
+        readerViewport.classList.remove('bg-[#0b110e]');
+        readerViewport.classList.add('bg-[#231d16]');
+        toggleThemeBtn.textContent = 'Ambiente: Sepia Naturalista';
+      } else {
+        readerViewport.classList.remove('bg-[#231d16]');
+        readerViewport.classList.add('bg-[#0b110e]');
+        toggleThemeBtn.textContent = 'Ambiente: Noche Selvática';
+      }
+    });
+
+    document.getElementById('reader-fontsize').addEventListener('change', (e) => {
+      const classes = e.target.value.split(' ');
+      document.querySelectorAll('.reader-paragraph').forEach((p) => {
+        p.classList.remove('text-xs', 'text-sm', 'text-base', 'sm:text-sm', 'sm:text-base', 'sm:text-lg');
+        p.classList.add(...classes);
+      });
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) entry.target.classList.add('is-visible');
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal-item').forEach((el) => observer.observe(el));
+  </script>
+</body>
+</html>

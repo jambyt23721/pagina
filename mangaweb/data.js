@@ -1,4 +1,4 @@
-// mangaweb/data.js - Catálogo bilingüe ES/EN, portadas oficiales y diccionario UI
+// mangaweb/data.js - Cargador dinámico de mangas.json, metadatos editoriales y diccionario ES/EN
 
 window.MANGA_I18N = {
   es: {
@@ -11,7 +11,7 @@ window.MANGA_I18N = {
     heroReadBtn: 'Leer Capítulo',
     heroDetailBtn: 'Ver Ficha',
     updatesTitle: 'Actualizaciones Diarias',
-    updatesSubtitle: 'Capítulos oficiales estrenados en simultáneo con Japón',
+    updatesSubtitle: 'Capítulos conectados con el directorio local en mangas.json',
     tabToday: 'Hoy',
     tabYesterday: 'Ayer',
     tabWeek: 'Esta semana',
@@ -24,7 +24,7 @@ window.MANGA_I18N = {
     featuredHeroTitle: 'Selección Editorial MANGA PULSE',
     featuredHeroSub: 'Series imprescindibles, simulpubs de alto impacto y clásicos modernos listos para leer.',
     listHeroTitle: 'Directorio Completo de Mangas',
-    listHeroSub: 'Explora todas las series por género, día de publicación o popularidad.',
+    listHeroSub: 'Explora todas las series cargadas desde mangas.json por género, carpeta o popularidad.',
     favoritesHeroTitle: 'Mi Biblioteca y Favoritos',
     favoritesHeroSub: 'Tus series guardadas e historial reciente de lectura en este navegador.',
     allGenres: 'Todos',
@@ -33,18 +33,19 @@ window.MANGA_I18N = {
     sortRecent: 'Ordenar: Recientes',
     seriesAuthor: 'Autor',
     seriesSchedule: 'Publicación',
-    seriesStatus: 'Estado',
+    seriesFolder: 'Carpeta local',
     seriesAddFav: '+ Añadir a Favoritos',
     seriesAddedFav: '✓ En Favoritos',
     seriesReadFirst: 'Leer Cap. #001',
     seriesReadLatest: 'Leer Último Capítulo',
     seriesSynopsis: 'Sinopsis',
     seriesChapters: 'Lista de Capítulos',
-    seriesChaptersNote: 'Primeros 3 capítulos y últimos lanzamientos disponibles en el lector integrado',
+    seriesChaptersNote: 'Rutas locales conectadas al formato {ruta}/01.jpg (.jpg, .png, .webp)',
+    seriesJumpPlaceholder: 'Ej. 1 o 150',
+    seriesJumpBtn: 'Abrir Cap.',
     seriesComments: 'Comentarios de Lectores',
     seriesCommentPlaceholder: 'Comparte tu reacción sobre el último capítulo (sin spoilers)...',
     seriesCommentBtn: 'Publicar Comentario',
-    seriesSpoilerLabel: 'Ocultar comentarios marcados con spoiler',
     backToList: '← Volver',
     readerBackSeries: 'Volver a la Serie',
     readerModeRTL: 'Manga (Der → Izq)',
@@ -57,6 +58,10 @@ window.MANGA_I18N = {
     readerNextPage: 'Pág. Anterior →',
     readerEndBanner: '¡Has completado este capítulo!',
     readerEndSub: 'Continúa con el siguiente capítulo o vuelve a la ficha de la serie.',
+    readerLoading: 'Buscando páginas secuenciales en la carpeta local...',
+    readerEmptyTitle: 'Este capítulo todavía no tiene páginas cargadas en su carpeta local',
+    readerEmptyHint: 'Coloca imágenes numeradas (01.jpg, 02.jpg, 03.jpg... o formatos .png / .webp) dentro de la ruta indicada:',
+    readerReloadBtn: 'Buscar de nuevo',
     continueReading: 'Continuar Leyendo',
     emptyFavorites: 'Aún no tienes series guardadas en Favoritos. Toca el botón "+ Añadir a Favoritos" dentro de cualquier manga.',
     exploreCatalog: 'Explorar Catálogo',
@@ -64,12 +69,11 @@ window.MANGA_I18N = {
     noResults: 'No se encontraron mangas con ese título o autor.',
     clearSearch: 'Limpiar búsqueda',
     statusOngoing: 'En emisión',
-    statusHiatus: 'En pausa',
-    footerTagline: 'Lectura digital simultánea, gratuita y optimizada para fans del manga en español e inglés.',
+    statusEnded: 'Finalizado',
+    footerTagline: 'Lectura digital conectada con carpetas locales y optimizada para manga japonés en español e inglés.',
     footerNav: 'Explorar',
-    footerInfo: 'Plataforma',
     footerLegal: 'Aviso Legal',
-    footerLegalText: 'Prototipo interactivo de lectura digital con fines demostrativos. Todas las obras pertenecen a sus respectivos autores y editoriales.'
+    footerLegalText: 'Plataforma de lectura conectada a mangas.json. Coloca tus imágenes locales dentro de cada subcarpeta de capítulo.'
   },
   en: {
     navUpdates: 'Updates',
@@ -81,7 +85,7 @@ window.MANGA_I18N = {
     heroReadBtn: 'Read Chapter',
     heroDetailBtn: 'View Series',
     updatesTitle: 'Daily Updates',
-    updatesSubtitle: 'Official chapters released simultaneously with Japan',
+    updatesSubtitle: 'Chapters connected directly to your local mangas.json folders',
     tabToday: 'Today',
     tabYesterday: 'Yesterday',
     tabWeek: 'This Week',
@@ -94,7 +98,7 @@ window.MANGA_I18N = {
     featuredHeroTitle: 'MANGA PULSE Editorial Picks',
     featuredHeroSub: 'Must-read simulpubs, high-octane shonen hits, and modern classics ready to read.',
     listHeroTitle: 'Complete Manga Directory',
-    listHeroSub: 'Browse all series by genre, release day, or Hottest ranking.',
+    listHeroSub: 'Browse all series loaded from mangas.json by genre, folder, or Hottest ranking.',
     favoritesHeroTitle: 'My Library & Favorites',
     favoritesHeroSub: 'Your saved series and recent reading history stored locally in this browser.',
     allGenres: 'All',
@@ -103,18 +107,19 @@ window.MANGA_I18N = {
     sortRecent: 'Sort: Latest',
     seriesAuthor: 'Author',
     seriesSchedule: 'Schedule',
-    seriesStatus: 'Status',
+    seriesFolder: 'Local folder',
     seriesAddFav: '+ Add to Favorites',
     seriesAddedFav: '✓ In Favorites',
     seriesReadFirst: 'Read Ch. #001',
     seriesReadLatest: 'Read Latest Chapter',
     seriesSynopsis: 'Synopsis',
     seriesChapters: 'Chapter List',
-    seriesChaptersNote: 'First 3 chapters & latest releases available in the integrated reader',
+    seriesChaptersNote: 'Local paths mapped to {path}/01.jpg (.jpg, .png, .webp)',
+    seriesJumpPlaceholder: 'e.g. 1 or 150',
+    seriesJumpBtn: 'Open Ch.',
     seriesComments: 'Reader Comments',
     seriesCommentPlaceholder: 'Share your thoughts on the latest chapter (no spoilers)...',
     seriesCommentBtn: 'Post Comment',
-    seriesSpoilerLabel: 'Hide spoiler-tagged comments',
     backToList: '← Back',
     readerBackSeries: 'Back to Series',
     readerModeRTL: 'Manga (Right → Left)',
@@ -127,6 +132,10 @@ window.MANGA_I18N = {
     readerNextPage: 'Prev Page →',
     readerEndBanner: 'You finished this chapter!',
     readerEndSub: 'Continue to the next chapter or return to the series detail page.',
+    readerLoading: 'Scanning local chapter folder for sequential pages...',
+    readerEmptyTitle: 'Este capítulo todavía no tiene páginas cargadas en su carpeta local',
+    readerEmptyHint: 'Add sequentially numbered images (01.jpg, 02.jpg, 03.jpg... or .png / .webp) inside:',
+    readerReloadBtn: 'Retry Scan',
     continueReading: 'Continue Reading',
     emptyFavorites: 'You do not have any saved series yet. Click "+ Add to Favorites" on any manga detail page.',
     exploreCatalog: 'Browse Catalog',
@@ -134,408 +143,448 @@ window.MANGA_I18N = {
     noResults: 'No manga matched that title or author.',
     clearSearch: 'Clear search',
     statusOngoing: 'Ongoing',
-    statusHiatus: 'Hiatus',
-    footerTagline: 'Simultaneous digital manga platform optimized for Japanese comic reading in Spanish & English.',
+    statusEnded: 'Completed',
+    footerTagline: 'Digital manga reader connected to local chapter folders in Spanish & English.',
     footerNav: 'Explore',
-    footerInfo: 'Platform',
     footerLegal: 'Legal Notice',
-    footerLegalText: 'Interactive digital manga reading showcase. All titles and characters belong to their respective creators and publishers.'
+    footerLegalText: 'Local manga library showcase powered by mangas.json. Place local page images inside each chapter directory.'
   }
 };
 
-window.MANGA_CATALOG = [
-  {
-    id: 'one-piece',
-    title: 'ONE PIECE',
-    author: 'Eiichiro Oda',
-    latestChapter: 1134,
-    chapterTitleEs: 'La Biblioteca de la Búho',
-    chapterTitleEn: 'The Owl Library',
-    views: 1840000,
-    viewsLabel: '1.84M',
-    rank: 1,
-    badge: 'HOY',
-    badgeType: 'gold',
-    updateBucket: 'today',
+// Metadatos editoriales enriquecidos (portadas, banners, sinopsis y géneros) vinculados por título / carpeta
+window.MANGA_EDITORIAL_META = {
+  'one piece': {
+    slug: 'one-piece',
     featuredHero: true,
     featuredTagEs: 'SIMULPUB / ESTRENO MUNDIAL',
     featuredTagEn: 'SIMULPUB / WORLD PREMIERE',
     heroAccent: '#E60012',
+    updateBucket: 'today',
+    status: 'ongoing',
     genres: ['Acción', 'Aventura', 'Fantasía'],
     genresEn: ['Action', 'Adventure', 'Fantasy'],
     scheduleEs: 'Cada Domingo',
     scheduleEn: 'Every Sunday',
-    status: 'ongoing',
+    chapterTitleEs: 'La Biblioteca de la Búho',
+    chapterTitleEn: 'The Owl Library',
     cover: 'https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx30013-BeslEMqiPhlk.jpg',
     banner: 'https://s4.anilist.co/file/anilistcdn/media/manga/banner/30013-hbbRZqC5MjYh.jpg',
-    synopsisEs: '¡Sigue las aventuras de Monkey D. Luffy y su tripulación de los Sombrero de Paja en busca del mayor tesoro jamás escondido por Gol D. Roger! Tras zarpas desde Egghead hacia las tierras legendarias de Elbaph, secretos ancestrales del Siglo Vacío comienzan a revelarse.',
-    synopsisEn: 'Join Monkey D. Luffy and the Straw Hat crew in their legendary quest for the One Piece! Having reached the fabled land of Elbaph, ancient secrets of the Void Century and the destiny of the world begin to unfold.',
-    pagesSampleCount: 6
+    synopsisEs: '¡Sigue las aventuras de Monkey D. Luffy y su tripulación de los Sombrero de Paja en busca del mayor tesoro jamás escondido por Gol D. Roger! Tras zarpar hacia las tierras legendarias de Elbaph, secretos ancestrales del Siglo Vacío comienzan a revelarse.',
+    synopsisEn: 'Join Monkey D. Luffy and the Straw Hat crew in their legendary quest for the One Piece! Reaching the fabled land of Elbaph, ancient secrets of the Void Century begin to unfold.'
   },
-  {
-    id: 'kagurabachi',
-    title: 'Kagurabachi',
-    author: 'Takeru Hokazono',
-    latestChapter: 62,
-    chapterTitleEs: 'Espada Encantada vs Hishaku',
-    chapterTitleEn: 'Enchanted Blade vs Hishaku',
-    views: 1120000,
-    viewsLabel: '1.12M',
-    rank: 2,
-    badge: 'NUEVO',
-    badgeType: 'red',
-    updateBucket: 'today',
-    featuredHero: true,
-    featuredTagEs: 'SIMULPUB / ACCIÓN TOP',
-    featuredTagEn: 'SIMULPUB / TOP ACTION',
+  'jujutsu kaisen': {
+    slug: 'jujutsu-kaisen',
+    featuredHero: false,
     heroAccent: '#E60012',
+    updateBucket: 'week',
+    status: 'completed',
     genres: ['Acción', 'Sobrenatural'],
     genresEn: ['Action', 'Supernatural'],
-    scheduleEs: 'Cada Domingo',
-    scheduleEn: 'Every Sunday',
-    status: 'ongoing',
-    cover: 'https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx169355-5pqzh1Wb4NOQ.png',
-    banner: 'https://s4.anilist.co/file/anilistcdn/media/manga/banner/169355-MzURKZ3veXa7.jpg',
-    synopsisEs: 'El joven Chihiro Rokuhira despierta cada mañana con un odio fresco en su corazón. Entrenado como herrero por su legendario padre, ahora empuña la séptima espada encantada Enten para recuperar las hojas robadas y hacer justicia por su propia mano.',
-    synopsisEn: 'Young Chihiro awakens every day with fresh hatred in his heart. Trained by his legendary swordsmith father, he now wields the seventh enchanted blade Enten to reclaim the stolen swords and cut down the Hishaku syndicate.',
-    pagesSampleCount: 6
+    scheduleEs: 'Serie Finalizada',
+    scheduleEn: 'Completed Series',
+    chapterTitleEs: 'A Partir de Ahora',
+    chapterTitleEn: 'From Here On Out',
+    cover: 'https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx101517-H3TdM3g5ZUe9.jpg',
+    banner: 'https://s4.anilist.co/file/anilistcdn/media/manga/banner/101517-FrJtb3Th3HtF.jpg',
+    synopsisEs: 'Yuji Itadori ingiere el dedo maldito de Ryomen Sukuna para salvar a sus compañeros, sumergiéndose en la escuela de hechicería jujutsu hasta la batalla decisiva en Shinjuku.',
+    synopsisEn: 'Yuji Itadori swallows a cursed talisman—the finger of Ryomen Sukuna—plunging into the ruthless world of Jujutsu sorcerers all the way to the Shinjuku Showdown.'
   },
-  {
-    id: 'sakamoto-days',
-    title: 'SAKAMOTO DAYS',
-    author: 'Yuto Suzuki',
-    latestChapter: 194,
-    chapterTitleEs: 'Fuga en la Prisión Subterránea',
-    chapterTitleEn: 'Underground Prison Breakout',
-    views: 945000,
-    viewsLabel: '945K',
-    rank: 3,
-    badge: 'HOY',
-    badgeType: 'gold',
-    updateBucket: 'today',
-    featuredHero: true,
-    featuredTagEs: 'SIMULPUB / ESTRENO',
-    featuredTagEn: 'SIMULPUB / NEW CHAPTER',
-    heroAccent: '#FFC107',
-    genres: ['Acción', 'Comedia'],
-    genresEn: ['Action', 'Comedy'],
-    scheduleEs: 'Cada Domingo',
-    scheduleEn: 'Every Sunday',
-    status: 'ongoing',
-    cover: 'https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx125828-p78Z8SflkfmO.jpg',
-    banner: 'https://s4.anilist.co/file/anilistcdn/media/manga/banner/125828-wnmpFCNg0WkK.jpg',
-    synopsisEs: 'Taro Sakamoto fue alguna vez el sicario más temido del bajo mundo, hasta que se enamoró, engordó y abrió una tienda de conveniencia de barrio. Sin embargo, cuando los asesinos de la Orden y X amenazan su paz familiar, las balas vuelven a volar.',
-    synopsisEn: 'Taro Sakamoto was once the most feared hitman in history until he fell in love, gained a few pounds, and opened a neighborhood convenience store. When rival assassins threaten his peaceful family life, unbelievable action erupts.',
-    pagesSampleCount: 6
-  },
-  {
-    id: 'dandadan',
-    title: 'Dandadan',
-    author: 'Yukinobu Tatsu',
-    latestChapter: 178,
-    chapterTitleEs: 'La Maldición del Estadio Cósmico',
-    chapterTitleEn: 'Curse of the Cosmic Stadium',
-    views: 890000,
-    viewsLabel: '890K',
-    rank: 4,
-    badge: 'UP',
-    badgeType: 'red',
-    updateBucket: 'today',
-    featuredHero: true,
-    featuredTagEs: 'SIMULPUB / FENÓMENO GLOBAL',
-    featuredTagEn: 'SIMULPUB / GLOBAL HIT',
-    heroAccent: '#E60012',
-    genres: ['Acción', 'Ciencia Ficción', 'Comedia'],
-    genresEn: ['Action', 'Sci-Fi', 'Comedy'],
-    scheduleEs: 'Cada Lunes',
-    scheduleEn: 'Every Monday',
-    status: 'ongoing',
-    cover: 'https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx132029-prGF4gePdSKv.jpg',
-    banner: 'https://s4.anilist.co/file/anilistcdn/media/manga/banner/132029-V1x9JAh3G8QK.jpg',
-    synopsisEs: 'Momo Ayase cree en los fantasmas pero no en los alienígenas; su compañero Okarun cree en los ovnis pero niega lo oculto. Cuando ambos deciden probar quién tiene razón, desatan una vorágine delirante de yokais furiosos, naves extraterrestres y poderes psíquicos.',
-    synopsisEn: 'Momo Ayase believes in ghosts but denies aliens; her classmate Okarun believes in UFOs but scoffs at spirits. When both investigate eerie hotspots on a dare, they collide with furious yokai, chaotic aliens, and awakening psychic powers.',
-    pagesSampleCount: 6
-  },
-  {
-    id: 'chainsaw-man',
-    title: 'Chainsaw Man',
-    author: 'Tatsuki Fujimoto',
-    latestChapter: 187,
-    chapterTitleEs: 'El Pánico del Demonio de la Guerra',
-    chapterTitleEn: 'Panic of the War Devil',
-    views: 1340000,
-    viewsLabel: '1.34M',
-    rank: 5,
-    badge: 'NUEVO',
-    badgeType: 'red',
-    updateBucket: 'yesterday',
+  'chainsaw man': {
+    slug: 'chainsaw-man',
     featuredHero: false,
+    heroAccent: '#E60012',
+    updateBucket: 'yesterday',
+    status: 'ongoing',
     genres: ['Acción', 'Sobrenatural', 'Drama'],
     genresEn: ['Action', 'Supernatural', 'Drama'],
     scheduleEs: 'Martes Quincenal',
     scheduleEn: 'Biweekly Tuesdays',
-    status: 'ongoing',
+    chapterTitleEs: 'El Pánico del Demonio de la Guerra',
+    chapterTitleEn: 'Panic of the War Devil',
     cover: 'https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx105778-euxXZEIfDY2u.png',
     banner: 'https://s4.anilist.co/file/anilistcdn/media/manga/banner/105778-ppHaMwown6c9.jpg',
     synopsisEs: 'Denji fusiona su corazón con Pochita, el demonio motosierra, pasando de cazador endeudado a protagonista involuntario de una guerra apocalíptica entre los Cuatro Jinetes y el Demonio de la Vejez.',
-    synopsisEn: 'Denji fused his heart with Pochita, the Chainsaw Devil, spiraling from a broke devil hunter into the eye of an apocalyptic storm between the Four Horsemen and primal fears.',
-    pagesSampleCount: 6
+    synopsisEn: 'Denji fused his heart with Pochita, the Chainsaw Devil, spiraling from a broke devil hunter into the eye of an apocalyptic storm between the Four Horsemen and primal fears.'
   },
-  {
-    id: 'boruto-tbv',
-    title: 'BORUTO: TWO BLUE VORTEX',
-    author: 'Masashi Kishimoto / Mikio Ikemoto',
-    latestChapter: 17,
-    chapterTitleEs: 'El Árbol Divino Jura',
-    chapterTitleEn: 'God Tree Jura',
-    views: 815000,
-    viewsLabel: '815K',
-    rank: 6,
-    badge: 'UP',
-    badgeType: 'gold',
-    updateBucket: 'yesterday',
+  'kagurabachi': {
+    slug: 'kagurabachi',
+    featuredHero: true,
+    featuredTagEs: 'SIMULPUB / ACCIÓN TOP',
+    featuredTagEn: 'SIMULPUB / TOP ACTION',
+    heroAccent: '#E60012',
+    updateBucket: 'today',
+    status: 'ongoing',
+    genres: ['Acción', 'Sobrenatural'],
+    genresEn: ['Action', 'Supernatural'],
+    scheduleEs: 'Cada Domingo',
+    scheduleEn: 'Every Sunday',
+    chapterTitleEs: 'Espada Encantada vs Hishaku',
+    chapterTitleEn: 'Enchanted Blade vs Hishaku',
+    cover: 'https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx169355-5pqzh1Wb4NOQ.png',
+    banner: 'https://s4.anilist.co/file/anilistcdn/media/manga/banner/169355-MzURKZ3veXa7.jpg',
+    synopsisEs: 'El joven Chihiro Rokuhira despierta cada mañana con un odio fresco en su corazón. Entrenado como herrero por su legendario padre, empuña la séptima espada encantada Enten para recuperar las hojas robadas.',
+    synopsisEn: 'Young Chihiro awakens every day with fresh hatred in his heart, wielding the seventh enchanted blade Enten to reclaim the stolen swords and cut down the Hishaku syndicate.'
+  },
+  'sakamoto days': {
+    slug: 'sakamoto-days',
+    featuredHero: true,
+    featuredTagEs: 'SIMULPUB / ESTRENO',
+    featuredTagEn: 'SIMULPUB / NEW CHAPTER',
+    heroAccent: '#FFC107',
+    updateBucket: 'today',
+    status: 'ongoing',
+    genres: ['Acción', 'Comedia'],
+    genresEn: ['Action', 'Comedy'],
+    scheduleEs: 'Cada Domingo',
+    scheduleEn: 'Every Sunday',
+    chapterTitleEs: 'Fuga en la Prisión Subterránea',
+    chapterTitleEn: 'Underground Prison Breakout',
+    cover: 'https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx125828-p78Z8SflkfmO.jpg',
+    banner: 'https://s4.anilist.co/file/anilistcdn/media/manga/banner/125828-wnmpFCNg0WkK.jpg',
+    synopsisEs: 'Taro Sakamoto fue el sicario más temido del bajo mundo hasta que se enamoró y abrió una tienda de conveniencia. Cuando los asesinos amenazan la paz de su familia, las balas vuelven a volar.',
+    synopsisEn: 'Taro Sakamoto was once the most feared hitman in history until he fell in love and opened a neighborhood convenience store. When rival assassins threaten his peaceful family life, unbelievable action erupts.'
+  },
+  'dandadan': {
+    slug: 'dandadan',
+    featuredHero: true,
+    featuredTagEs: 'SIMULPUB / FENÓMENO GLOBAL',
+    featuredTagEn: 'SIMULPUB / GLOBAL HIT',
+    heroAccent: '#E60012',
+    updateBucket: 'today',
+    status: 'ongoing',
+    genres: ['Acción', 'Ciencia Ficción', 'Comedia'],
+    genresEn: ['Action', 'Sci-Fi', 'Comedy'],
+    scheduleEs: 'Cada Lunes',
+    scheduleEn: 'Every Monday',
+    chapterTitleEs: 'La Maldición del Estadio Cósmico',
+    chapterTitleEn: 'Curse of the Cosmic Stadium',
+    cover: 'https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx132029-prGF4gePdSKv.jpg',
+    banner: 'https://s4.anilist.co/file/anilistcdn/media/manga/banner/132029-V1x9JAh3G8QK.jpg',
+    synopsisEs: 'Momo Ayase cree en los fantasmas pero no en los alienígenas; Okarun cree en los ovnis pero niega lo oculto. Al investigar ambos mundos, desatan un caos delirante de yokais furiosos y poderes psíquicos.',
+    synopsisEn: 'Momo Ayase believes in ghosts but denies aliens; Okarun believes in UFOs but scoffs at spirits. Investigating eerie hotspots plunges them into wild battles with yokai and extraterrestrials.'
+  },
+  'boruto: two blue vortex': {
+    slug: 'boruto-tbv',
     featuredHero: false,
+    heroAccent: '#E60012',
+    updateBucket: 'yesterday',
+    status: 'ongoing',
     genres: ['Acción', 'Aventura', 'Fantasía'],
     genresEn: ['Action', 'Adventure', 'Fantasy'],
     scheduleEs: 'Día 20 de cada mes',
     scheduleEn: '20th Monthly',
-    status: 'ongoing',
+    chapterTitleEs: 'El Árbol Divino Jura',
+    chapterTitleEn: 'God Tree Jura',
     cover: 'https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx168468-FEo5x1ZZyWj4.png',
     banner: 'https://s4.anilist.co/file/anilistcdn/media/manga/banner/168468-y1v4LyF4e4Jm.jpg',
-    synopsisEs: 'Tres años después de que las memorias de todo el mundo fueran alteradas por Omnipotencia, Boruto regresa a Konoha convertido en un shinobi solitario para enfrentar a las temibles encarnaciones conscientes del Diez Colas.',
-    synopsisEn: 'Three years after Omnipotence rewrote the world’s memories, Boruto Uzumaki returns to the Hidden Leaf Village to confront the sentient God Tree incarnations threatening all ninja kind.',
-    pagesSampleCount: 6
+    synopsisEs: 'Tres años después de que las memorias del mundo fueran alteradas por Omnipotencia, Boruto regresa a Konoha convertido en un shinobi solitario para enfrentar a las encarnaciones conscientes del Diez Colas.',
+    synopsisEn: 'Three years after Omnipotence rewrote the world’s memories, Boruto Uzumaki returns to Konoha to confront the sentient God Tree incarnations threatening all shinobi.'
   },
-  {
-    id: 'jujutsu-kaisen',
-    title: 'Jujutsu Kaisen',
-    author: 'Gege Akutami',
-    latestChapter: 271,
-    chapterTitleEs: 'A Partir de Ahora',
-    chapterTitleEn: 'From Here On Out',
-    views: 1580000,
-    viewsLabel: '1.58M',
-    rank: 7,
-    badge: 'COMPLETO',
-    badgeType: 'dark',
-    updateBucket: 'week',
+  'spy×family': {
+    slug: 'spy-x-family',
     featuredHero: false,
-    genres: ['Acción', 'Sobrenatural'],
-    genresEn: ['Action', 'Supernatural'],
-    scheduleEs: 'Serie Finalizada',
-    scheduleEn: 'Completed Series',
-    status: 'completed',
-    cover: 'https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx101517-H3TdM3g5ZUe9.jpg',
-    banner: 'https://s4.anilist.co/file/anilistcdn/media/manga/banner/101517-FrJtb3Th3HtF.jpg',
-    synopsisEs: 'Yuji Itadori ingiere el dedo maldito de Ryomen Sukuna para salvar a sus compañeros, sumergiéndose en la escuela de hechicería jujutsu hasta la batalla decisiva en Shinjuku.',
-    synopsisEn: 'Yuji Itadori swallows a cursed talisman—the finger of Ryomen Sukuna—plunging into the ruthless world of Jujutsu sorcerers all the way to the Shinjuku Showdown.',
-    pagesSampleCount: 6
-  },
-  {
-    id: 'spy-x-family',
-    title: 'SPY×FAMILY',
-    author: 'Tatsuya Endo',
-    latestChapter: 108,
-    chapterTitleEs: 'Misión Secreta en Edén',
-    chapterTitleEn: 'Secret Mission at Eden',
-    views: 760000,
-    viewsLabel: '760K',
-    rank: 8,
-    badge: 'HOY',
-    badgeType: 'gold',
+    heroAccent: '#FFC107',
     updateBucket: 'today',
-    featuredHero: false,
+    status: 'ongoing',
     genres: ['Acción', 'Comedia'],
     genresEn: ['Action', 'Comedy'],
     scheduleEs: 'Domingos Quincenal',
     scheduleEn: 'Biweekly Sundays',
-    status: 'ongoing',
+    chapterTitleEs: 'Misión Secreta en Edén',
+    chapterTitleEn: 'Secret Mission at Eden',
     cover: 'https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx108556-NHjkz0BNJhLx.jpg',
     banner: 'https://s4.anilist.co/file/anilistcdn/media/manga/banner/108556-iCiPfU0GU4OM.jpg',
-    synopsisEs: 'El súper espía Twilight necesita formar una familia falsa para infiltrarse en una prestigiosa academia. Lo que no imagina es que su esposa es una letal asesina profesional y su hija adoptiva lee mentes.',
-    synopsisEn: 'Master spy Twilight must build a fake family to complete Operation Strix—unaware that his new wife is an elite assassin and his adopted daughter is a telepath.',
-    pagesSampleCount: 6
+    synopsisEs: 'El súper espía Twilight forma una familia falsa para infiltrarse en una prestigiosa academia, sin sospechar que su esposa es una asesina profesional y su hija adoptiva es telépata.',
+    synopsisEn: 'Master spy Twilight builds a fake family for Operation Strix—unaware that his new wife is an elite assassin and his adopted daughter is a telepath.'
   },
-  {
-    id: 'kaiju-no-8',
-    title: 'Kaiju No. 8',
-    author: 'Naoya Matsumoto',
-    latestChapter: 118,
-    chapterTitleEs: 'Golpe al Núcleo de Meireki',
-    chapterTitleEn: 'Strike at Meireki’s Core',
-    views: 685000,
-    viewsLabel: '685K',
-    rank: 9,
-    badge: 'NUEVO',
-    badgeType: 'red',
-    updateBucket: 'yesterday',
+  'kaiju no. 8': {
+    slug: 'kaiju-no-8',
     featuredHero: false,
+    heroAccent: '#E60012',
+    updateBucket: 'yesterday',
+    status: 'ongoing',
     genres: ['Acción', 'Ciencia Ficción'],
     genresEn: ['Action', 'Sci-Fi'],
     scheduleEs: 'Jueves Quincenal',
     scheduleEn: 'Biweekly Thursdays',
-    status: 'ongoing',
+    chapterTitleEs: 'Golpe al Núcleo de Meireki',
+    chapterTitleEn: 'Strike at Meireki’s Core',
     cover: 'https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx120760-MtXvMgujLBpe.jpg',
     banner: 'https://s4.anilist.co/file/anilistcdn/media/manga/banner/120760-f81MiocMQK03.jpg',
-    synopsisEs: 'Kafka Hibino trabaja limpiando restos de monstruos gigantes en Japón hasta que un pequeño parásito entra en su boca, otorgándole el poder de transformarse en el formidable Kaiju Número 8.',
-    synopsisEn: 'Kafka Hibino cleans up monster aftermath for a living until a bizarre parasite turns him into the humanoid powerhouse known as Kaiju No. 8—forcing him to fight alongside the Defense Force.',
-    pagesSampleCount: 6
+    synopsisEs: 'Kafka Hibino trabaja limpiando restos de monstruos gigantes hasta que un parásito le otorga el poder de transformarse en el formidable Kaiju Número 8.',
+    synopsisEn: 'Kafka Hibino cleans up monster aftermath for a living until a bizarre parasite turns him into the humanoid powerhouse known as Kaiju No. 8.'
   },
-  {
-    id: 'blue-box',
-    title: 'Blue Box (Ao no Hako)',
-    author: 'Kouji Miura',
-    latestChapter: 176,
-    chapterTitleEs: 'Promesa en el Torneo Nacional',
-    chapterTitleEn: 'Promise at Nationals',
-    views: 540000,
-    viewsLabel: '540K',
-    rank: 10,
-    badge: 'HOY',
-    badgeType: 'gold',
-    updateBucket: 'today',
+  '[oshi no ko]': {
+    slug: 'oshi-no-ko',
     featuredHero: false,
-    genres: ['Romance', 'Deportes'],
-    genresEn: ['Romance', 'Sports'],
-    scheduleEs: 'Cada Domingo',
-    scheduleEn: 'Every Sunday',
-    status: 'ongoing',
-    cover: 'https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx132182-maXh2QzYPrqR.jpg',
-    banner: 'https://s4.anilist.co/file/anilistcdn/media/manga/banner/132182-1jdVSMx8ShXd.jpg',
-    synopsisEs: 'Taiki Inomata juega al bádminton en el instituto Eimei y admira cada mañana a Chinatsu Kano, la estrella del baloncesto femenino. Un giro inesperado los lleva a vivir bajo el mismo techo mientras persiguen los Nacionales.',
-    synopsisEn: 'Junior high badminton player Taiki Inomata admires girls’ basketball ace Chinatsu Kano from afar every morning—until an unexpected twist puts them under the same roof chasing Nationals.',
-    pagesSampleCount: 6
-  },
-  {
-    id: 'oshi-no-ko',
-    title: '[Oshi no Ko]',
-    author: 'Aka Akasaka / Mengo Yokoyari',
-    latestChapter: 166,
-    chapterTitleEs: 'Estrella Bajo los Focos',
-    chapterTitleEn: 'Star Under the Spotlight',
-    views: 620000,
-    viewsLabel: '620K',
-    rank: 11,
-    badge: 'COMPLETO',
-    badgeType: 'dark',
+    heroAccent: '#E60012',
     updateBucket: 'week',
-    featuredHero: false,
+    status: 'completed',
     genres: ['Drama', 'Misterio'],
     genresEn: ['Drama', 'Mystery'],
     scheduleEs: 'Serie Finalizada',
     scheduleEn: 'Completed Series',
-    status: 'completed',
+    chapterTitleEs: 'Estrella Bajo los Focos',
+    chapterTitleEn: 'Star Under the Spotlight',
     cover: 'https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx117195-r3kf8eF0xkDJ.png',
     banner: 'https://s4.anilist.co/file/anilistcdn/media/manga/banner/117195-VVYq1EEOwR0K.jpg',
-    synopsisEs: 'En el deslumbrante y despiadado mundo del espectáculo japonés, las mentiras brillan tanto como el talento. Aqua y Ruby Hoshino se adentran en la industria del entretenimiento para desvelar una oscura verdad.',
-    synopsisEn: 'In the dazzling, cutthroat entertainment industry, lies shine as bright as talent. Twins Aqua and Ruby step onto the stage to uncover the truth behind their past.',
-    pagesSampleCount: 6
+    synopsisEs: 'En el deslumbrante y despiadado mundo del espectáculo japonés, Aqua y Ruby Hoshino se adentran en la industria del entretenimiento para desvelar una oscura verdad.',
+    synopsisEn: 'In the dazzling, cutthroat entertainment industry, twins Aqua and Ruby step onto the stage to uncover the truth behind their past.'
   },
-  {
-    id: 'black-clover',
-    title: 'Black Clover',
-    author: 'Yuuki Tabata',
-    latestChapter: 376,
-    chapterTitleEs: 'El Grimore Anti-Magia',
-    chapterTitleEn: 'Anti-Magic Grimoire Unbound',
-    views: 590000,
-    viewsLabel: '590K',
-    rank: 12,
-    badge: 'UP',
-    badgeType: 'gold',
-    updateBucket: 'week',
+  'black clover': {
+    slug: 'black-clover',
     featuredHero: false,
+    heroAccent: '#E60012',
+    updateBucket: 'week',
+    status: 'ongoing',
     genres: ['Acción', 'Fantasía'],
     genresEn: ['Action', 'Fantasy'],
     scheduleEs: 'Jump GIGA Trimestral',
     scheduleEn: 'Seasonal Jump GIGA',
-    status: 'ongoing',
+    chapterTitleEs: 'El Grimore Anti-Magia',
+    chapterTitleEn: 'Anti-Magic Grimoire Unbound',
     cover: 'https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx86123-Ill8uBdtvWrR.png',
     banner: 'https://s4.anilist.co/file/anilistcdn/media/manga/banner/86123-vPWHXqCLYv86.jpg',
-    synopsisEs: 'En un reino donde la magia lo es todo, Asta nació sin una gota de maná. Armado con su grimorio de cinco hojas y una determinación inquebrantable junto a los Toros Negros, desafía al mismísimo Rey Mago.',
-    synopsisEn: 'In a kingdom where magic rules everything, Asta was born without a drop of mana. Armed with his five-leaf Anti-Magic grimoire and the Black Bulls, he battles to become the Wizard King.',
-    pagesSampleCount: 6
+    synopsisEs: 'En un reino donde la magia lo es todo, Asta nació sin maná. Armado con su grimorio de cinco hojas junto a los Toros Negros, desafía al mismísimo Rey Mago.',
+    synopsisEn: 'In a kingdom where magic rules everything, Asta was born without mana. Armed with his five-leaf Anti-Magic grimoire and the Black Bulls, he battles to become the Wizard King.'
   },
-  {
-    id: 'undead-unluck',
-    title: 'Undead Unluck',
-    author: 'Yoshifumi Tozuka',
-    latestChapter: 235,
-    chapterTitleEs: 'Ragnarok: El Último Bucle',
-    chapterTitleEn: 'Ragnarok: The Final Loop',
-    views: 410000,
-    viewsLabel: '410K',
-    rank: 13,
-    badge: 'HOY',
-    badgeType: 'gold',
-    updateBucket: 'today',
+  'blue box (ao no hako)': {
+    slug: 'blue-box',
     featuredHero: false,
-    genres: ['Acción', 'Ciencia Ficción', 'Comedia'],
-    genresEn: ['Action', 'Sci-Fi', 'Comedy'],
+    heroAccent: '#FFC107',
+    updateBucket: 'today',
+    status: 'ongoing',
+    genres: ['Romance', 'Deportes'],
+    genresEn: ['Romance', 'Sports'],
     scheduleEs: 'Cada Domingo',
     scheduleEn: 'Every Sunday',
-    status: 'ongoing',
-    cover: 'https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx114791-Rj07uWUnsgLY.jpg',
-    banner: 'https://s4.anilist.co/file/anilistcdn/media/manga/banner/114791-NPjwp1AgS0d3.jpg',
-    synopsisEs: 'Fuuko tiene el poder de traer mala suerte mortal a cualquiera que toque, y Andy es un zombi inmortal que anhela morir. Juntos forman la Unión para desafiar las Reglas del universo.',
-    synopsisEn: 'Fuuko inflicts catastrophic unluck on anyone she touches, while Andy is an immortal Undead craving the greatest death. Together they defy the cosmic Rules of the Union.',
-    pagesSampleCount: 6
+    chapterTitleEs: 'Promesa en el Torneo Nacional',
+    chapterTitleEn: 'Promise at Nationals',
+    cover: 'https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx132182-maXh2QzYPrqR.jpg',
+    banner: 'https://s4.anilist.co/file/anilistcdn/media/manga/banner/132182-1jdVSMx8ShXd.jpg',
+    synopsisEs: 'Taiki Inomata juega al bádminton en el instituto Eimei y admira cada mañana a Chinatsu Kano, la estrella del baloncesto femenino. Un giro inesperado los lleva a vivir bajo el mismo techo.',
+    synopsisEn: 'Badminton player Taiki Inomata admires girls’ basketball ace Chinatsu Kano every morning—until an unexpected twist puts them under the same roof chasing Nationals.'
   },
-  {
-    id: 'ruri-dragon',
-    title: 'RuriDragon',
-    author: 'Masaoki Shindo',
-    latestChapter: 27,
-    chapterTitleEs: 'Electricidad en el Club Escolar',
-    chapterTitleEn: 'Electricity in the School Club',
-    views: 475000,
-    viewsLabel: '475K',
-    rank: 14,
-    badge: 'NUEVO',
-    badgeType: 'red',
-    updateBucket: 'yesterday',
+  'choujin x': {
+    slug: 'choujin-x',
     featuredHero: false,
-    genres: ['Comedia', 'Fantasía', 'Drama'],
-    genresEn: ['Comedy', 'Fantasy', 'Drama'],
-    scheduleEs: 'Domingos Quincenal',
-    scheduleEn: 'Biweekly Sundays',
-    status: 'ongoing',
-    cover: 'https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx150440-QdBFoMh4YHsK.jpg',
-    banner: 'https://s4.anilist.co/file/anilistcdn/media/manga/banner/150440-xvrwegI0XlIR.jpg',
-    synopsisEs: 'Una mañana cualquiera, Ruri Aoki despierta con dos cuernos de dragón en la frente. Entre llamas inesperadas y electricidad en clase, intenta llevar una vida adolescente normal con ayuda de sus amigos.',
-    synopsisEn: 'One ordinary morning, high schooler Ruri Aoki wakes up with dragon horns on her forehead. Between sneezing fire and crackling sparks in class, she just wants an everyday school life.',
-    pagesSampleCount: 6
-  },
-  {
-    id: 'choujin-x',
-    title: 'Choujin X',
-    author: 'Sui Ishida',
-    latestChapter: 59,
-    chapterTitleEs: 'La Torre de los Profetas',
-    chapterTitleEn: 'Tower of the Prophets',
-    views: 510000,
-    viewsLabel: '510K',
-    rank: 15,
-    badge: 'UP',
-    badgeType: 'red',
+    heroAccent: '#E60012',
     updateBucket: 'week',
-    featuredHero: false,
+    status: 'ongoing',
     genres: ['Acción', 'Sobrenatural', 'Misterio'],
     genresEn: ['Action', 'Supernatural', 'Mystery'],
     scheduleEs: 'Irregular / Mensual',
     scheduleEn: 'Irregular / Monthly',
-    status: 'ongoing',
+    chapterTitleEs: 'La Torre de los Profetas',
+    chapterTitleEn: 'Tower of the Prophets',
     cover: 'https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx126693-hEqUWtBfUHyc.jpg',
     banner: 'https://s4.anilist.co/file/anilistcdn/media/manga/banner/126693-MuGVrfQfbEx8.jpg',
-    synopsisEs: 'En la prefectura de Yamato, humanos superpoderosos llamados Choujin alteran el destino de la sociedad. Tokio Kurohara obtiene la transformación del Buitre tras enfrentarse a una amenaza mortal.',
-    synopsisEn: 'In Yamato Prefecture, superpowered beings known as Choujin reshape society. Young Tokio Kurohara awakens his Vulture transformation in a desperate bid to survive with his best friend.',
-    pagesSampleCount: 6
+    synopsisEs: 'En la prefectura de Yamato, humanos superpoderosos llamados Choujin alteran el destino de la sociedad. Tokio Kurohara obtiene la transformación del Buitre tras enfrentar una amenaza mortal.',
+    synopsisEn: 'In Yamato Prefecture, superpowered beings known as Choujin reshape society. Tokio Kurohara awakens his Vulture transformation in a desperate bid to survive.'
+  },
+  'ruridragon': {
+    slug: 'ruri-dragon',
+    featuredHero: false,
+    heroAccent: '#FFC107',
+    updateBucket: 'yesterday',
+    status: 'ongoing',
+    genres: ['Comedia', 'Fantasía', 'Drama'],
+    genresEn: ['Comedy', 'Fantasy', 'Drama'],
+    scheduleEs: 'Domingos Quincenal',
+    scheduleEn: 'Biweekly Sundays',
+    chapterTitleEs: 'Electricidad en el Club Escolar',
+    chapterTitleEn: 'Electricity in the School Club',
+    cover: 'https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx150440-QdBFoMh4YHsK.jpg',
+    banner: 'https://s4.anilist.co/file/anilistcdn/media/manga/banner/150440-xvrwegI0XlIR.jpg',
+    synopsisEs: 'Una mañana cualquiera, Ruri Aoki despierta con dos cuernos de dragón en la frente. Entre llamas inesperadas y electricidad en clase, intenta llevar una vida adolescente normal.',
+    synopsisEn: 'One ordinary morning, high schooler Ruri Aoki wakes up with dragon horns on her forehead, juggling fire sneezes and sparks in class.'
+  },
+  'undead unluck': {
+    slug: 'undead-unluck',
+    featuredHero: false,
+    heroAccent: '#FFC107',
+    updateBucket: 'today',
+    status: 'ongoing',
+    genres: ['Acción', 'Ciencia Ficción', 'Comedia'],
+    genresEn: ['Action', 'Sci-Fi', 'Comedy'],
+    scheduleEs: 'Cada Domingo',
+    scheduleEn: 'Every Sunday',
+    chapterTitleEs: 'Ragnarok: El Último Bucle',
+    chapterTitleEn: 'Ragnarok: The Final Loop',
+    cover: 'https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx114791-Rj07uWUnsgLY.jpg',
+    banner: 'https://s4.anilist.co/file/anilistcdn/media/manga/banner/114791-NPjwp1AgS0d3.jpg',
+    synopsisEs: 'Fuuko tiene el poder de atraer mala suerte mortal a cualquiera que toque, y Andy es un zombi inmortal que anhela morir. Juntos forman la Unión para desafiar las Reglas del universo.',
+    synopsisEn: 'Fuuko inflicts catastrophic unluck on anyone she touches, while Andy is an immortal Undead craving the greatest death. Together they defy the cosmic Rules of the Union.'
   }
-];
+};
 
-// Respaldo SVG tipográfico instantáneo si alguna imagen remota falla al cargar
+// Respaldo de base idéntico al esquema de mangas.json por si el navegador bloquea fetch() en modo file://
+const FALLBACK_MANGAS_JSON = {
+  plataforma: 'MANGA PULSE',
+  total_mangas: 15,
+  mangas: [
+    { id: 1, titulo: 'ONE PIECE', autor: 'Eiichiro Oda', etiqueta: 'HOY', vistas: '1.84M', total_capitulos: 1134, ultimo_capitulo: '#1134', carpeta_manga: 'mangas/ONE_PIECE', patron_capitulo: '{num:03d}_ONE_PIECE' },
+    { id: 2, titulo: 'Jujutsu Kaisen', autor: 'Gege Akutami', etiqueta: 'COMPLETO', vistas: '1.58M', total_capitulos: 271, ultimo_capitulo: '#271', carpeta_manga: 'mangas/Jujutsu_Kaisen', patron_capitulo: '{num:03d}_Jujutsu_Kaisen' },
+    { id: 3, titulo: 'Chainsaw Man', autor: 'Tatsuki Fujimoto', etiqueta: 'NUEVO', vistas: '1.34M', total_capitulos: 187, ultimo_capitulo: '#187', carpeta_manga: 'mangas/Chainsaw_Man', patron_capitulo: '{num:03d}_Chainsaw_Man' },
+    { id: 4, titulo: 'Kagurabachi', autor: 'Takeru Hokazono', etiqueta: 'NUEVO', vistas: '1.12M', total_capitulos: 62, ultimo_capitulo: '#062', carpeta_manga: 'mangas/Kagurabachi', patron_capitulo: '{num:03d}_Kagurabachi' },
+    { id: 5, titulo: 'SAKAMOTO DAYS', autor: 'Yuto Suzuki', etiqueta: 'HOY', vistas: '945K', total_capitulos: 194, ultimo_capitulo: '#194', carpeta_manga: 'mangas/SAKAMOTO_DAYS', patron_capitulo: '{num:03d}_SAKAMOTO_DAYS' },
+    { id: 6, titulo: 'Dandadan', autor: 'Yukinobu Tatsu', etiqueta: 'UP', vistas: '890K', total_capitulos: 178, ultimo_capitulo: '#178', carpeta_manga: 'mangas/Dandadan', patron_capitulo: '{num:03d}_Dandadan' },
+    { id: 7, titulo: 'BORUTO: TWO BLUE VORTEX', autor: 'Masashi Kishimoto / Mikio Ikemoto', etiqueta: 'UP', vistas: '815K', total_capitulos: 17, ultimo_capitulo: '#017', carpeta_manga: 'mangas/BORUTO_TWO_BLUE_VORTEX', patron_capitulo: '{num:03d}_BORUTO_TWO_BLUE_VORTEX' },
+    { id: 8, titulo: 'SPY×FAMILY', autor: 'Tatsuya Endo', etiqueta: 'HOY', vistas: '760K', total_capitulos: 108, ultimo_capitulo: '#108', carpeta_manga: 'mangas/SPY_FAMILY', patron_capitulo: '{num:03d}_SPY_FAMILY' },
+    { id: 9, titulo: 'Kaiju No. 8', autor: 'Naoya Matsumoto', etiqueta: 'NUEVO', vistas: '685K', total_capitulos: 118, ultimo_capitulo: '#118', carpeta_manga: 'mangas/Kaiju_No_8', patron_capitulo: '{num:03d}_Kaiju_No_8' },
+    { id: 10, titulo: '[Oshi no Ko]', autor: 'Aka Akasaka / Mengo Yokoyari', etiqueta: 'COMPLETO', vistas: '620K', total_capitulos: 166, ultimo_capitulo: '#166', carpeta_manga: 'mangas/Oshi_no_Ko', patron_capitulo: '{num:03d}_Oshi_no_Ko' },
+    { id: 11, titulo: 'Black Clover', autor: 'Yuuki Tabata', etiqueta: 'UP', vistas: '590K', total_capitulos: 376, ultimo_capitulo: '#376', carpeta_manga: 'mangas/Black_Clover', patron_capitulo: '{num:03d}_Black_Clover' },
+    { id: 12, titulo: 'Blue Box (Ao no Hako)', autor: 'Kouji Miura', etiqueta: 'HOY', vistas: '540K', total_capitulos: 176, ultimo_capitulo: '#176', carpeta_manga: 'mangas/Blue_Box_Ao_no_Hako', patron_capitulo: '{num:03d}_Blue_Box_Ao_no_Hako' },
+    { id: 13, titulo: 'Choujin X', autor: 'Sui Ishida', etiqueta: 'UP', vistas: '510K', total_capitulos: 59, ultimo_capitulo: '#059', carpeta_manga: 'mangas/Choujin_X', patron_capitulo: '{num:03d}_Choujin_X' },
+    { id: 14, titulo: 'RuriDragon', autor: 'Masaoki Shindo', etiqueta: 'NUEVO', vistas: '475K', total_capitulos: 27, ultimo_capitulo: '#027', carpeta_manga: 'mangas/RuriDragon', patron_capitulo: '{num:03d}_RuriDragon' },
+    { id: 15, titulo: 'Undead Unluck', autor: 'Yoshifumi Tozuka', etiqueta: 'HOY', vistas: '410K', total_capitulos: 235, ultimo_capitulo: '#235', carpeta_manga: 'mangas/Undead_Unluck', patron_capitulo: '{num:03d}_Undead_Unluck' }
+  ]
+};
+
+function parseViewsCount(str) {
+  const s = String(str || '0').trim().toUpperCase();
+  const num = parseFloat(s.replace(/[^0-9.]/g, '')) || 0;
+  if (s.endsWith('M')) return Math.round(num * 1000000);
+  if (s.endsWith('K')) return Math.round(num * 1000);
+  return Math.round(num);
+}
+
+function makeSlug(title) {
+  return String(title || '')
+    .toLowerCase()
+    .replace(/×/g, 'x')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/(^-|-$)/g, '');
+}
+
+function generateChaptersFromPattern(carpetaManga, patron, total) {
+  const folderSuffix = (patron || '').replace('{num:03d}_', '') || carpetaManga.split('/').pop();
+  const arr = [];
+  for (let n = 1; n <= total; n++) {
+    const pad = String(n).padStart(3, '0');
+    const carpeta = `${pad}_${folderSuffix}`;
+    arr.push({
+      numero: n,
+      codigo: `#${pad}`,
+      carpeta,
+      ruta: `${carpetaManga}/${carpeta}`
+    });
+  }
+  return arr;
+}
+
+function normalizeJsonEntry(raw, idx) {
+  const key = String(raw.titulo || '').trim().toLowerCase();
+  const meta = window.MANGA_EDITORIAL_META[key] || {};
+  const id = meta.slug || makeSlug(raw.titulo) || `manga-${raw.id || idx + 1}`;
+  const totalCaps = Number(raw.total_capitulos) || (Array.isArray(raw.capitulos) ? raw.capitulos.length : 1);
+  const capitulos = Array.isArray(raw.capitulos) && raw.capitulos.length > 0
+    ? raw.capitulos
+    : generateChaptersFromPattern(raw.carpeta_manga || `mangas/${makeSlug(raw.titulo)}`, raw.patron_capitulo, totalCaps);
+
+  const badge = raw.etiqueta || 'UP';
+  const defaultBucket = badge === 'HOY' ? 'today' : badge === 'NUEVO' ? 'yesterday' : 'week';
+
+  return {
+    id,
+    jsonId: raw.id,
+    title: raw.titulo,
+    author: raw.autor || 'Autor Desconocido',
+    badge,
+    viewsLabel: raw.vistas || '100K',
+    views: parseViewsCount(raw.vistas),
+    rank: idx + 1,
+    latestChapter: totalCaps,
+    ultimoCapitulo: raw.ultimo_capitulo || `#${String(totalCaps).padStart(3, '0')}`,
+    carpeta_manga: raw.carpeta_manga || `mangas/${raw.titulo}`,
+    patron_capitulo: raw.patron_capitulo || `{num:03d}_${raw.titulo}`,
+    capitulos,
+    updateBucket: meta.updateBucket || defaultBucket,
+    featuredHero: Boolean(meta.featuredHero),
+    featuredTagEs: meta.featuredTagEs || 'SIMULPUB / ESTRENO',
+    featuredTagEn: meta.featuredTagEn || 'SIMULPUB / NEW RELEASE',
+    heroAccent: meta.heroAccent || '#E60012',
+    genres: meta.genres || ['Acción', 'Manga'],
+    genresEn: meta.genresEn || ['Action', 'Manga'],
+    scheduleEs: meta.scheduleEs || 'Actualización Local',
+    scheduleEn: meta.scheduleEn || 'Local Schedule',
+    status: meta.status || (badge === 'COMPLETO' ? 'completed' : 'ongoing'),
+    chapterTitleEs: meta.chapterTitleEs || `Capítulo ${totalCaps}`,
+    chapterTitleEn: meta.chapterTitleEn || `Chapter ${totalCaps}`,
+    cover: meta.cover || window.createMangaFallbackSvg(raw.titulo, raw.autor, '#E60012'),
+    banner: meta.banner || meta.cover || window.createMangaFallbackSvg(raw.titulo, raw.autor, '#E60012'),
+    synopsisEs:
+      meta.synopsisEs ||
+      `Serie disponible en la carpeta local ${raw.carpeta_manga} con ${totalCaps} capítulos listos para lectura.`,
+    synopsisEn:
+      meta.synopsisEn ||
+      `Series mapped to local folder ${raw.carpeta_manga} with ${totalCaps} chapter directories ready to read.`
+  };
+}
+
+window.MANGA_CATALOG = [];
+window.MANGA_JSON_SOURCE = 'pending';
+
+window.loadMangaCatalog = async function loadMangaCatalog() {
+  let jsonData = null;
+  try {
+    const res = await fetch('./mangas.json', { cache: 'no-store' });
+    if (res.ok) {
+      jsonData = await res.json();
+      window.MANGA_JSON_SOURCE = 'mangas.json';
+    }
+  } catch {
+    // Fallback automático si file:// bloquea fetch() por CORS
+  }
+
+  if (!jsonData || !Array.isArray(jsonData.mangas)) {
+    jsonData = FALLBACK_MANGAS_JSON;
+    window.MANGA_JSON_SOURCE = 'fallback';
+  }
+
+  const normalized = jsonData.mangas.map((entry, idx) => normalizeJsonEntry(entry, idx));
+  // Asignar ranking real ordenado por vistas descendentes
+  const sortedByViews = [...normalized].sort((a, b) => b.views - a.views);
+  sortedByViews.forEach((item, rIdx) => {
+    item.rank = rIdx + 1;
+  });
+
+  window.MANGA_CATALOG = normalized;
+  return normalized;
+};
+
+window.findSeriesById = function findSeriesById(idOrNumeric) {
+  const needle = String(idOrNumeric || '').toLowerCase();
+  return (
+    window.MANGA_CATALOG.find(
+      (s) => s.id.toLowerCase() === needle || String(s.jsonId) === needle
+    ) || window.MANGA_CATALOG[0]
+  );
+};
+
+window.getChapterInfo = function getChapterInfo(series, chapterNum) {
+  const num = Number(chapterNum) || 1;
+  if (series && Array.isArray(series.capitulos)) {
+    const found = series.capitulos.find((c) => Number(c.numero) === num);
+    if (found) return found;
+  }
+  const suffix =
+    (series?.patron_capitulo || '').replace('{num:03d}_', '') ||
+    (series?.carpeta_manga || '').split('/').pop() ||
+    'CAP';
+  const pad = String(num).padStart(3, '0');
+  const carpeta = `${pad}_${suffix}`;
+  return {
+    numero: num,
+    codigo: `#${pad}`,
+    carpeta,
+    ruta: `${series?.carpeta_manga || 'mangas'}/${carpeta}`
+  };
+};
+
+// Respaldo SVG tipográfico instantáneo si alguna portada externa no carga
 window.createMangaFallbackSvg = function createMangaFallbackSvg(title, author, accent = '#E60012') {
-  const safeTitle = String(title).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const safeTitle = String(title || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   const safeAuthor = String(author || 'MANGA PULSE').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   const words = safeTitle.split(' ');
   const mid = Math.ceil(words.length / 2);

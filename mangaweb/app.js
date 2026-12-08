@@ -1,7 +1,6 @@
-// mangaweb/app.js - Enrutamiento, vistas dinámicas MANGA PULSE y lector integrado
+// mangaweb/app.js - Enrutamiento, vistas MANGA PULSE conectadas a mangas.json y lector local
 
 (function () {
-  const CATALOG = window.MANGA_CATALOG || [];
   const I18N = window.MANGA_I18N || {};
 
   const STORAGE_KEYS = {
@@ -27,10 +26,13 @@
   }
 
   const state = {
+    catalog: [],
+    catalogLoaded: false,
     lang: safeReadStorage(STORAGE_KEYS.lang, 'es'),
     route: 'updates',
     seriesId: 'one-piece',
     chapterNum: 1134,
+    chapterRangeStart: null, // para filtrar rangos en Vista de Serie
     heroIndex: 0,
     updatesTab: 'today',
     listGenre: 'all',
@@ -44,7 +46,13 @@
     readerMode: 'rtl', // 'rtl' | 'vertical'
     readerSpread: 'single', // 'single' | 'double'
     readerPage: 0,
-    readerBg: 'pure' // 'pure' | 'coal'
+    readerBg: 'pure', // 'pure' | 'coal'
+    readerScan: {
+      route: null,
+      status: 'idle', // 'idle' | 'scanning' | 'loading' | 'ready' | 'empty'
+      pages: [],
+      token: 0
+    }
   };
 
   let heroTimer = null;
@@ -79,7 +87,7 @@
 
   function renderMangaCard(series, compact = false) {
     const badge = getSeriesBadge(series);
-    const chapStr = `#${String(series.latestChapter).padStart(3, '0')}`;
+    const chapStr = series.ultimoCapitulo || `#${String(series.latestChapter).padStart(3, '0')}`;
     const isFav = state.favorites.includes(series.id);
 
     return `
@@ -87,7 +95,7 @@
         data-open-series="${esc(series.id)}"
         tabindex="0"
         role="button"
-        aria-label="${esc(series.title)} ${chapStr}"
+        aria-label="${esc(series.title)} ${esc(chapStr)}"
         class="manga-card group cursor-pointer bg-[#1E1E1E] border border-[#2C2C2C] rounded-lg overflow-hidden flex flex-col focus:outline-none focus:ring-2 focus:ring-[#E60012]"
       >
         <div class="relative aspect-[2/3] overflow-hidden bg-[#121212]">
@@ -104,7 +112,7 @@
           </span>
 
           <span class="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-[#121212]/90 border border-white/15 text-[#FFC107] font-display text-xs tracking-wider font-bold">
-            ${chapStr}
+            ${esc(chapStr)}
           </span>
 
           ${
@@ -138,7 +146,7 @@
   }
 
   function renderHottestSidebar() {
-    const top10 = [...CATALOG].sort((a, b) => a.rank - b.rank).slice(0, 10);
+    const top10 = [...state.catalog].sort((a, b) => a.rank - b.rank).slice(0, 10);
 
     return `
       <aside class="bg-[#1E1E1E] border border-[#2C2C2C] rounded-xl overflow-hidden lg:sticky lg:top-20">
@@ -195,9 +203,12 @@
   }
 
   function renderHeroCarousel() {
-    const heroSeries = CATALOG.filter((s) => s.featuredHero);
+    const featured = state.catalog.filter((s) => s.featuredHero);
+    const heroSeries = featured.length > 0 ? featured : state.catalog.slice(0, 4);
+    if (heroSeries.length === 0) return '';
+
     const current = heroSeries[state.heroIndex % heroSeries.length] || heroSeries[0];
-    const chapStr = `#${String(current.latestChapter).padStart(3, '0')}`;
+    const chapStr = current.ultimoCapitulo || `#${String(current.latestChapter).padStart(3, '0')}`;
     const chapTitle = state.lang === 'es' ? current.chapterTitleEs : current.chapterTitleEn;
     const tag = state.lang === 'es' ? current.featuredTagEs : current.featuredTagEn;
     const synopsis = state.lang === 'es' ? current.synopsisEs : current.synopsisEn;
@@ -207,7 +218,6 @@
         id="hero-carousel"
         class="relative bg-[#121212] border-b border-[#2C2C2C] overflow-hidden"
       >
-        <!-- Fondo artístico del banner -->
         <div class="relative min-h-[340px] sm:min-h-[410px] flex items-center">
           <img
             src="${esc(current.banner || current.cover)}"
@@ -225,7 +235,7 @@
                   ${esc(tag)}
                 </span>
                 <span class="px-2.5 py-0.5 rounded bg-[#FFC107] text-[#121212] text-xs font-extrabold">
-                  ${chapStr}
+                  ${esc(chapStr)}
                 </span>
               </div>
 
@@ -249,7 +259,7 @@
                   class="px-6 py-3 rounded-lg bg-[#E60012] hover:bg-red-700 text-white font-heading font-extrabold text-xs sm:text-sm uppercase tracking-wider shadow-lg shadow-red-900/30 transition-all inline-flex items-center gap-2"
                 >
                   <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                  ${t('heroReadBtn')} ${chapStr}
+                  ${t('heroReadBtn')} ${esc(chapStr)}
                 </button>
                 <button
                   type="button"
@@ -274,7 +284,6 @@
             </div>
           </div>
 
-          <!-- Controles del carrusel -->
           <button
             type="button"
             id="hero-prev"
@@ -293,7 +302,6 @@
           </button>
         </div>
 
-        <!-- Indicadores del carrusel -->
         <div class="bg-[#181818] px-4 py-2.5 flex items-center justify-center gap-2 border-t border-[#262626]">
           ${heroSeries
             .map(
@@ -313,11 +321,11 @@
   }
 
   function renderUpdatesView() {
-    let filtered = CATALOG;
+    let filtered = state.catalog;
     if (state.updatesTab === 'today') {
-      filtered = CATALOG.filter((s) => s.updateBucket === 'today');
+      filtered = state.catalog.filter((s) => s.updateBucket === 'today');
     } else if (state.updatesTab === 'yesterday') {
-      filtered = CATALOG.filter((s) => s.updateBucket === 'yesterday');
+      filtered = state.catalog.filter((s) => s.updateBucket === 'yesterday');
     }
 
     return `
@@ -375,9 +383,9 @@
   }
 
   function renderFeaturedView() {
-    const simulpubs = CATALOG.filter((s) => s.featuredHero);
-    const comedyRomance = CATALOG.filter((s) => s.genres.includes('Comedia') || s.genres.includes('Romance'));
-    const completed = CATALOG.filter((s) => s.status === 'completed' || s.genres.includes('Misterio'));
+    const simulpubs = state.catalog.filter((s) => s.featuredHero);
+    const comedyRomance = state.catalog.filter((s) => s.genres.includes('Comedia') || s.genres.includes('Romance'));
+    const completed = state.catalog.filter((s) => s.status === 'completed' || s.genres.includes('Misterio'));
 
     return `
       <div class="view-enter max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-12">
@@ -427,7 +435,7 @@
   function renderCatalogListView() {
     const genresList = ['Acción', 'Aventura', 'Comedia', 'Fantasía', 'Ciencia Ficción', 'Romance', 'Sobrenatural', 'Drama', 'Misterio'];
 
-    let items = [...CATALOG];
+    let items = [...state.catalog];
     if (state.listGenre !== 'all') {
       items = items.filter((s) => s.genres.includes(state.listGenre));
     }
@@ -465,7 +473,7 @@
                 : 'bg-[#1E1E1E] text-[#B3B3B3] border border-[#333333] hover:text-white'
             }"
           >
-            ${t('allGenres')} (${CATALOG.length})
+            ${t('allGenres')} (${state.catalog.length})
           </button>
           ${genresList
             .map((g) => {
@@ -493,10 +501,10 @@
   }
 
   function renderFavoritesView() {
-    const favSeries = CATALOG.filter((s) => state.favorites.includes(s.id));
+    const favSeries = state.catalog.filter((s) => state.favorites.includes(s.id));
     const historyIds = Object.keys(state.history);
     const historySeries = historyIds
-      .map((id) => ({ series: CATALOG.find((s) => s.id === id), chap: state.history[id] }))
+      .map((id) => ({ series: state.catalog.find((s) => s.id === id), chap: state.history[id] }))
       .filter((x) => x.series);
 
     return `
@@ -563,8 +571,11 @@
 
   function renderSearchView() {
     const q = state.searchQuery.trim().toLowerCase();
-    const matches = CATALOG.filter(
-      (s) => s.title.toLowerCase().includes(q) || s.author.toLowerCase().includes(q)
+    const matches = state.catalog.filter(
+      (s) =>
+        s.title.toLowerCase().includes(q) ||
+        s.author.toLowerCase().includes(q) ||
+        (s.carpeta_manga || '').toLowerCase().includes(q)
     );
 
     return `
@@ -590,40 +601,56 @@
     `;
   }
 
-  function buildSeriesChapters(series) {
-    const max = series.latestChapter;
-    const nums = [];
-    for (let i = 1; i <= Math.min(3, max); i++) nums.push(i);
-    for (let j = Math.max(4, max - 3); j <= max; j++) {
-      if (!nums.includes(j)) nums.push(j);
+  function getSeriesChapterSlices(series) {
+    const caps = series.capitulos || [];
+    const total = caps.length;
+    if (total === 0) return { ranges: [], visibleChapters: [] };
+
+    // Dividir en bloques de 50 capítulos para navegar cómodamente (del último hacia el 001)
+    const blockSize = 50;
+    const ranges = [];
+    for (let end = total; end >= 1; end -= blockSize) {
+      const start = Math.max(1, end - blockSize + 1);
+      ranges.push({ start, end });
     }
-    // Orden descendente como MANGA Plus (último primero)
-    return nums.sort((a, b) => b - a);
+
+    const activeRange =
+      ranges.find((r) => r.start === state.chapterRangeStart) || ranges[0];
+
+    const visibleChapters = caps
+      .filter((c) => c.numero >= activeRange.start && c.numero <= activeRange.end)
+      .sort((a, b) => b.numero - a.numero);
+
+    return { ranges, activeRange, visibleChapters };
   }
 
   function renderSeriesDetailView() {
-    const series = CATALOG.find((s) => s.id === state.seriesId) || CATALOG[0];
+    const series = window.findSeriesById(state.seriesId);
+    if (!series) return '';
+
     const isFav = state.favorites.includes(series.id);
     const genres = state.lang === 'es' ? series.genres : series.genresEn;
     const schedule = state.lang === 'es' ? series.scheduleEs : series.scheduleEn;
     const synopsis = state.lang === 'es' ? series.synopsisEs : series.synopsisEn;
-    const statusLabel = series.status === 'ongoing' ? t('statusOngoing') : t('badgeNew') === 'NEW' ? 'Completed' : 'Finalizado';
-    const chapters = buildSeriesChapters(series);
+    const statusLabel = series.status === 'ongoing' ? t('statusOngoing') : t('statusEnded');
+    const { ranges, activeRange, visibleChapters } = getSeriesChapterSlices(series);
 
     const savedComments = safeReadStorage(STORAGE_KEYS.comments, {});
     const defaultComments = [
       {
         user: 'KuroSensei99',
-        text: state.lang === 'es'
-          ? 'El ritmo narrativo y el dibujo en el último capítulo estuvieron a otro nivel.'
-          : 'The pacing and linework in this week’s chapter were on another level!',
+        text:
+          state.lang === 'es'
+            ? 'El ritmo narrativo y el dibujo en el último capítulo estuvieron a otro nivel.'
+            : 'The pacing and linework in this week’s chapter were on another level!',
         spoiler: false
       },
       {
         user: 'NakamaReader',
-        text: state.lang === 'es'
-          ? '¡Me encanta poder leer el simulpub en español apenas sale en Japón!'
-          : 'Love reading the simulpub right when it drops!',
+        text:
+          state.lang === 'es'
+            ? '¡Genial tener todas las carpetas de capítulos conectadas por número!'
+            : 'Awesome having every chapter folder connected directly by number!',
         spoiler: false
       }
     ];
@@ -631,7 +658,6 @@
 
     return `
       <div class="view-enter">
-        <!-- Cabecera con Banner -->
         <div class="relative bg-[#181818] border-b border-[#2C2C2C] overflow-hidden">
           <img
             src="${esc(series.banner || series.cover)}"
@@ -664,6 +690,9 @@
                   <span class="px-2.5 py-0.5 rounded bg-[#1E1E1E] border border-[#333333] text-xs font-semibold text-emerald-400">
                     ${esc(statusLabel)}
                   </span>
+                  <span class="px-2.5 py-0.5 rounded bg-[#121212] border border-[#333333] text-[11px] font-mono text-[#B3B3B3]">
+                    ${esc(series.carpeta_manga)}
+                  </span>
                 </div>
 
                 <h1 class="font-display text-3xl sm:text-5xl font-bold uppercase text-white leading-none">
@@ -672,7 +701,8 @@
 
                 <p class="text-sm text-[#B3B3B3] font-semibold">
                   <span class="text-white">${t('seriesAuthor')}:</span> ${esc(series.author)} &bull;
-                  <span class="text-white">${t('seriesSchedule')}:</span> <span class="text-[#FFC107]">${esc(schedule)}</span>
+                  <span class="text-white">${t('seriesSchedule')}:</span> <span class="text-[#FFC107]">${esc(schedule)}</span> &bull;
+                  <span class="text-white">${series.latestChapter} Caps.</span>
                 </p>
 
                 <div class="flex flex-wrap gap-2">
@@ -698,7 +728,7 @@
                     data-chapter="${series.latestChapter}"
                     class="px-6 py-3 rounded-lg bg-[#E60012] hover:bg-red-700 text-white font-heading font-extrabold text-xs sm:text-sm uppercase tracking-wider shadow-lg transition-all"
                   >
-                    ${t('seriesReadLatest')} (#${series.latestChapter})
+                    ${t('seriesReadLatest')} (${esc(series.ultimoCapitulo)})
                   </button>
                   <button
                     type="button"
@@ -726,55 +756,85 @@
           </div>
         </div>
 
-        <!-- Lista de Capítulos y Comentarios -->
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 grid lg:grid-cols-12 gap-8">
-          <div class="lg:col-span-7">
-            <div class="mb-4">
-              <h2 class="font-display text-2xl font-bold uppercase text-white">${t('seriesChapters')}</h2>
-              <p class="text-xs text-[#B3B3B3] mt-0.5">${t('seriesChaptersNote')}</p>
+          <div class="lg:col-span-7 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+              <div>
+                <h2 class="font-display text-2xl font-bold uppercase text-white">
+                  ${t('seriesChapters')} (${series.latestChapter})
+                </h2>
+                <p class="text-xs text-[#B3B3B3] mt-0.5">${t('seriesChaptersNote')}</p>
+              </div>
+
+              <form id="chapter-jump-form" class="flex items-center gap-2">
+                <input
+                  id="chapter-jump-input"
+                  type="number"
+                  min="1"
+                  max="${series.latestChapter}"
+                  placeholder="${esc(t('seriesJumpPlaceholder'))}"
+                  class="w-28 px-3 py-1.5 rounded bg-[#1E1E1E] border border-[#333333] text-xs text-white placeholder-[#737373] focus:outline-none focus:border-[#E60012]"
+                >
+                <button type="submit" class="px-3 py-1.5 rounded bg-[#E60012] hover:bg-red-700 text-white text-xs font-bold uppercase">
+                  ${t('seriesJumpBtn')}
+                </button>
+              </form>
             </div>
 
-            <div class="bg-[#1E1E1E] border border-[#2C2C2C] rounded-xl divide-y divide-[#2C2C2C] overflow-hidden">
-              ${chapters
-                .map((num, idx) => {
-                  const isLatest = num === series.latestChapter;
-                  const chapSub = isLatest
-                    ? state.lang === 'es'
-                      ? series.chapterTitleEs
-                      : series.chapterTitleEn
-                    : `${state.lang === 'es' ? 'Capítulo' : 'Chapter'} #${String(num).padStart(3, '0')}`;
-                  const needsGapNote = idx === 3 && series.latestChapter > 7;
+            ${
+              ranges.length > 1
+                ? `
+              <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
+                ${ranges
+                  .map((r) => {
+                    const isCur = activeRange && r.start === activeRange.start;
+                    return `
+                      <button
+                        type="button"
+                        data-chap-range="${r.start}"
+                        class="shrink-0 px-2.5 py-1 rounded text-[11px] font-bold transition-colors ${
+                          isCur
+                            ? 'bg-[#E60012] text-white'
+                            : 'bg-[#1E1E1E] text-[#B3B3B3] border border-[#2C2C2C] hover:text-white'
+                        }"
+                      >
+                        #${String(r.start).padStart(3, '0')} - #${String(r.end).padStart(3, '0')}
+                      </button>
+                    `;
+                  })
+                  .join('')}
+              </div>
+            `
+                : ''
+            }
 
+            <div class="bg-[#1E1E1E] border border-[#2C2C2C] rounded-xl divide-y divide-[#2C2C2C] max-h-[620px] overflow-y-auto">
+              ${visibleChapters
+                .map((cap) => {
+                  const isLatest = cap.numero === series.latestChapter;
                   return `
-                    ${
-                      needsGapNote
-                        ? `<div class="px-4 py-2 bg-[#161616] text-center text-[11px] font-bold uppercase tracking-widest text-[#737373]">••• ${state.lang === 'es' ? 'Capítulos intermedios en archivo' : 'Archive chapters'} •••</div>`
-                        : ''
-                    }
                     <button
                       type="button"
                       data-open-reader="${esc(series.id)}"
-                      data-chapter="${num}"
-                      class="w-full px-4 py-3.5 flex items-center justify-between gap-4 hover:bg-[#262626] transition-colors text-left group"
+                      data-chapter="${cap.numero}"
+                      class="w-full px-4 py-3 flex items-center justify-between gap-4 hover:bg-[#262626] transition-colors text-left group"
                     >
-                      <div class="flex items-center gap-4 min-w-0">
-                        <div class="w-11 h-14 rounded overflow-hidden bg-[#121212] border border-white/10 shrink-0">
+                      <div class="flex items-center gap-3.5 min-w-0">
+                        <div class="w-10 h-13 rounded overflow-hidden bg-[#121212] border border-white/10 shrink-0">
                           <img ${coverImgAttr(series)} alt="" class="w-full h-full object-cover">
                         </div>
                         <div class="min-w-0">
                           <div class="flex items-center gap-2">
                             <span class="font-display text-lg font-bold text-white group-hover:text-[#FFC107] transition-colors">
-                              #${String(num).padStart(3, '0')}
+                              ${esc(cap.codigo)}
                             </span>
                             ${
                               isLatest
                                 ? `<span class="px-2 py-0.5 rounded bg-[#E60012] text-white text-[10px] font-black uppercase">${t('badgeNew')}</span>`
-                                : num <= 3
-                                  ? `<span class="px-2 py-0.5 rounded bg-zinc-700 text-zinc-200 text-[10px] font-bold uppercase">FREE</span>`
-                                  : ''
+                                : ''
                             }
                           </div>
-                          <p class="text-xs sm:text-sm font-semibold text-[#B3B3B3] truncate mt-0.5">${esc(chapSub)}</p>
+                          <p class="text-[11px] font-mono text-[#B3B3B3] truncate mt-0.5">${esc(cap.ruta)}</p>
                         </div>
                       </div>
                       <span class="shrink-0 px-3 py-1.5 rounded bg-[#E60012] group-hover:bg-red-700 text-white text-xs font-bold uppercase">
@@ -823,104 +883,257 @@
     `;
   }
 
-  function renderReaderView() {
-    const series = CATALOG.find((s) => s.id === state.seriesId) || CATALOG[0];
-    const chapNum = Number(state.chapterNum) || series.latestChapter;
-    const totalPages = series.pagesSampleCount || 6;
-    const pageIdx = Math.max(0, Math.min(state.readerPage, totalPages - 1));
-    const chapters = buildSeriesChapters(series);
+  function renderReaderStageHtml(series, chapInfo) {
+    const scan = state.readerScan;
+    const totalPages = scan.pages.length;
 
-    const chapPos = chapters.indexOf(chapNum);
-    const newerChap = chapPos > 0 ? chapters[chapPos - 1] : null;
-    const olderChap = chapPos >= 0 && chapPos < chapters.length - 1 ? chapters[chapPos + 1] : null;
-
-    const bgCls = state.readerBg === 'pure' ? 'bg-black' : 'bg-[#121212]';
-
-    let stageHtml = '';
-    if (state.readerMode === 'vertical') {
-      const allPages = Array.from({ length: totalPages }, (_, idx) =>
-        window.createMangaPageSvg(series, chapNum, idx, totalPages, state.lang)
-      );
-      stageHtml = `
-        <div class="max-w-3xl mx-auto space-y-5 py-6 px-3">
-          ${allPages
-            .map(
-              (src, idx) => `
-              <div class="rounded overflow-hidden shadow-2xl border border-white/10 bg-white">
-                <img src="${src}" alt="Página ${idx + 1}" class="w-full h-auto block">
-              </div>
-            `
-            )
-            .join('')}
-        </div>
-      `;
-    } else {
-      // Modo Horizontal Japonés (Derecha -> Izquierda)
-      const isDouble = state.readerSpread === 'double' && pageIdx + 1 < totalPages;
-      const rightPageSrc = window.createMangaPageSvg(series, chapNum, pageIdx, totalPages, state.lang);
-      const leftPageSrc = isDouble
-        ? window.createMangaPageSvg(series, chapNum, pageIdx + 1, totalPages, state.lang)
-        : null;
-
-      stageHtml = `
-        <div class="relative max-w-5xl mx-auto py-4 px-2 sm:px-6 flex flex-col items-center">
-          <div class="relative w-full flex justify-center reader-page-stage">
-            <div class="relative flex justify-center gap-1 max-h-[82vh]">
-              ${
-                leftPageSrc
-                  ? `<img src="${leftPageSrc}" alt="Página ${pageIdx + 2}" class="hidden md:block max-h-[80vh] w-auto object-contain rounded shadow-2xl border border-white/15 bg-white">`
-                  : ''
-              }
-              <img src="${rightPageSrc}" alt="Página ${pageIdx + 1}" class="max-h-[80vh] w-auto object-contain rounded shadow-2xl border border-white/15 bg-white">
-            </div>
-
-            <!-- Zonas táctiles Derecho-a-Izquierda: Izquierda avanza, Derecha retrocede -->
-            <button
-              type="button"
-              id="reader-zone-next"
-              aria-label="${t('readerPrevPage')}"
-              class="absolute inset-y-0 left-0 w-1/2 cursor-w-resize group flex items-center justify-start pl-3 focus:outline-none"
-            >
-              <span class="opacity-0 group-hover:opacity-100 transition-opacity px-3 py-1.5 rounded bg-[#121212]/90 border border-[#E60012] text-white text-xs font-bold">
-                ${t('readerPrevPage')}
-              </span>
-            </button>
-            <button
-              type="button"
-              id="reader-zone-prev"
-              aria-label="${t('readerNextPage')}"
-              class="absolute inset-y-0 right-0 w-1/2 cursor-e-resize group flex items-center justify-end pr-3 focus:outline-none"
-            >
-              <span class="opacity-0 group-hover:opacity-100 transition-opacity px-3 py-1.5 rounded bg-[#121212]/90 border border-white/20 text-white text-xs font-bold">
-                ${t('readerNextPage')}
-              </span>
-            </button>
-          </div>
-
-          <div class="w-full max-w-2xl mt-4 px-2 flex items-center gap-4">
-            <span class="text-xs font-bold text-[#FFC107] shrink-0">${totalPages}</span>
-            <input
-              id="reader-slider"
-              type="range"
-              min="0"
-              max="${totalPages - 1}"
-              value="${pageIdx}"
-              dir="rtl"
-              aria-label="Progreso de lectura"
-              class="w-full accent-[#E60012] cursor-pointer"
-            >
-            <span class="text-xs font-bold text-white shrink-0">${pageIdx + 1}</span>
-          </div>
-          <p class="text-[11px] text-[#B3B3B3] mt-1.5">
-            ${state.lang === 'es' ? 'Lectura Japonesa Derecha → Izquierda · Usa las flechas ← / → o haz clic en el borde izquierdo para avanzar' : 'Japanese Right → Left Reading · Use ← / → keys or click left edge for next page'}
+    if (scan.status === 'idle' || (scan.status === 'scanning' && totalPages === 0)) {
+      return `
+        <div class="max-w-2xl mx-auto px-4 py-20 text-center space-y-4">
+          <div class="w-12 h-12 mx-auto rounded-full border-4 border-[#2C2C2C] border-t-[#E60012] animate-spin"></div>
+          <p class="text-sm font-semibold text-white">${t('readerLoading')}</p>
+          <p class="text-xs font-mono text-[#FFC107] bg-[#1E1E1E] inline-block px-3 py-1.5 rounded border border-[#2C2C2C]">
+            ${esc(chapInfo.ruta)}
           </p>
         </div>
       `;
     }
 
+    if (scan.status === 'empty' || totalPages === 0) {
+      const chapNum = chapInfo.numero;
+      const newerChap = chapNum < series.latestChapter ? chapNum + 1 : null;
+      const olderChap = chapNum > 1 ? chapNum - 1 : null;
+
+      return `
+        <div class="max-w-2xl mx-auto px-4 py-14 sm:py-20">
+          <div class="bg-[#1E1E1E] border border-[#2C2C2C] rounded-2xl p-7 sm:p-10 text-center space-y-5 shadow-2xl">
+            <div class="w-16 h-16 mx-auto rounded-2xl bg-[#121212] border border-[#E60012]/50 flex items-center justify-center text-[#FFC107]">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" />
+              </svg>
+            </div>
+
+            <div class="space-y-2">
+              <span class="px-2.5 py-0.5 rounded bg-[#FFC107] text-[#121212] text-[10px] font-black uppercase tracking-widest">
+                ${esc(chapInfo.codigo)} &bull; ${esc(series.title)}
+              </span>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-white leading-snug">
+                ${t('readerEmptyTitle')}
+              </h2>
+            </div>
+
+            <div class="bg-[#121212] border border-[#2C2C2C] rounded-xl p-4 space-y-2">
+              <p class="text-xs text-[#B3B3B3]">${t('readerEmptyHint')}</p>
+              <code class="block text-xs sm:text-sm font-mono text-[#FFC107] break-all">${esc(chapInfo.ruta)}/</code>
+              <p class="text-[11px] text-[#737373]">01.jpg &bull; 02.jpg &bull; 03.jpg (.jpg, .png, .webp)</p>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+              <button
+                type="button"
+                id="reader-reload-btn"
+                class="px-5 py-2.5 rounded-lg bg-[#E60012] hover:bg-red-700 text-white text-xs font-extrabold uppercase tracking-wider transition-colors"
+              >
+                &#8635; ${t('readerReloadBtn')}
+              </button>
+              <button
+                type="button"
+                data-open-series="${esc(series.id)}"
+                class="px-4 py-2.5 rounded-lg bg-[#262626] hover:bg-[#333333] border border-white/15 text-white text-xs font-bold uppercase"
+              >
+                ${t('readerBackSeries')}
+              </button>
+              ${
+                olderChap
+                  ? `<button type="button" data-open-reader="${esc(series.id)}" data-chapter="${olderChap}" class="px-3.5 py-2.5 rounded-lg bg-[#121212] border border-[#333333] text-[#B3B3B3] hover:text-white text-xs font-bold uppercase">
+                      &larr; #${String(olderChap).padStart(3, '0')}
+                    </button>`
+                  : ''
+              }
+              ${
+                newerChap
+                  ? `<button type="button" data-open-reader="${esc(series.id)}" data-chapter="${newerChap}" class="px-3.5 py-2.5 rounded-lg bg-[#121212] border border-[#333333] text-[#B3B3B3] hover:text-white text-xs font-bold uppercase">
+                      #${String(newerChap).padStart(3, '0')} &rarr;
+                    </button>`
+                  : ''
+              }
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // Hay páginas locales reales encontradas
+    if (state.readerMode === 'vertical') {
+      return `
+        <div class="max-w-3xl mx-auto space-y-3 py-6 px-2 sm:px-4">
+          ${scan.pages
+            .map(
+              (src, idx) => `
+              <figure class="rounded overflow-hidden shadow-2xl border border-white/10 bg-[#181818]">
+                <img src="${esc(src)}" alt="${esc(series.title)} ${esc(chapInfo.codigo)} - Pág. ${idx + 1}" class="w-full h-auto block">
+              </figure>
+            `
+            )
+            .join('')}
+          ${
+            scan.status === 'loading'
+              ? `<div class="py-4 text-center text-xs text-[#B3B3B3]">${t('readerLoading')} (${totalPages})</div>`
+              : ''
+          }
+        </div>
+      `;
+    }
+
+    // Modo Horizontal Japonés (Derecha -> Izquierda)
+    const pageIdx = Math.max(0, Math.min(state.readerPage, totalPages - 1));
+    const isDouble = state.readerSpread === 'double' && pageIdx + 1 < totalPages;
+    const rightPageSrc = scan.pages[pageIdx];
+    const leftPageSrc = isDouble ? scan.pages[pageIdx + 1] : null;
+
+    return `
+      <div class="relative max-w-6xl mx-auto py-4 px-2 sm:px-6 flex flex-col items-center">
+        <div class="relative w-full flex justify-center reader-page-stage">
+          <div class="relative flex justify-center gap-1 max-h-[82vh]">
+            ${
+              leftPageSrc
+                ? `<img src="${esc(leftPageSrc)}" alt="Pág. ${pageIdx + 2}" class="hidden md:block max-h-[80vh] w-auto object-contain rounded shadow-2xl border border-white/15 bg-[#181818]">`
+                : ''
+            }
+            <img src="${esc(rightPageSrc)}" alt="Pág. ${pageIdx + 1}" class="max-h-[80vh] w-auto object-contain rounded shadow-2xl border border-white/15 bg-[#181818]">
+          </div>
+
+          <button
+            type="button"
+            id="reader-zone-next"
+            aria-label="${t('readerPrevPage')}"
+            class="absolute inset-y-0 left-0 w-1/2 cursor-w-resize group flex items-center justify-start pl-3 focus:outline-none"
+          >
+            <span class="opacity-0 group-hover:opacity-100 transition-opacity px-3 py-1.5 rounded bg-[#121212]/90 border border-[#E60012] text-white text-xs font-bold">
+              ${t('readerPrevPage')}
+            </span>
+          </button>
+          <button
+            type="button"
+            id="reader-zone-prev"
+            aria-label="${t('readerNextPage')}"
+            class="absolute inset-y-0 right-0 w-1/2 cursor-e-resize group flex items-center justify-end pr-3 focus:outline-none"
+          >
+            <span class="opacity-0 group-hover:opacity-100 transition-opacity px-3 py-1.5 rounded bg-[#121212]/90 border border-white/20 text-white text-xs font-bold">
+              ${t('readerNextPage')}
+            </span>
+          </button>
+        </div>
+
+        <div class="w-full max-w-2xl mt-4 px-2 flex items-center gap-4">
+          <span class="text-xs font-bold text-[#FFC107] shrink-0">${totalPages}</span>
+          <input
+            id="reader-slider"
+            type="range"
+            min="0"
+            max="${Math.max(0, totalPages - 1)}"
+            value="${pageIdx}"
+            dir="rtl"
+            aria-label="Progreso de lectura"
+            class="w-full accent-[#E60012] cursor-pointer"
+          >
+          <span class="text-xs font-bold text-white shrink-0">${pageIdx + 1}</span>
+        </div>
+        <p class="text-[11px] text-[#B3B3B3] mt-1.5">
+          ${
+            state.lang === 'es'
+              ? `Pág. ${pageIdx + 1} / ${totalPages} · Lectura Japonesa Der → Izq (flecha ← o clic izquierdo para avanzar)`
+              : `Page ${pageIdx + 1} / ${totalPages} · Japanese Right → Left (press ← or click left edge for next)`
+          }
+        </p>
+      </div>
+    `;
+  }
+
+  function updateReaderStageDom() {
+    const stage = document.getElementById('reader-stage-container');
+    if (!stage || state.route !== 'reader') return;
+    const series = window.findSeriesById(state.seriesId);
+    if (!series) return;
+    const chapInfo = window.getChapterInfo(series, state.chapterNum);
+    stage.innerHTML = renderReaderStageHtml(series, chapInfo);
+  }
+
+  async function ensureChapterPagesLoaded(forceRefresh = false) {
+    if (state.route !== 'reader' || !window.MangaLocalReader) return;
+    const series = window.findSeriesById(state.seriesId);
+    if (!series) return;
+
+    const chapInfo = window.getChapterInfo(series, state.chapterNum);
+    const targetRoute = chapInfo.ruta;
+
+    if (!forceRefresh) {
+      const cached = window.MangaLocalReader.getCached(targetRoute);
+      if (cached && state.readerScan.route === targetRoute && state.readerScan.status === cached.status) {
+        return;
+      }
+      if (cached) {
+        state.readerScan = {
+          route: targetRoute,
+          status: cached.status,
+          pages: [...cached.pages],
+          token: state.readerScan.token
+        };
+        updateReaderStageDom();
+        return;
+      }
+    }
+
+    const token = state.readerScan.token + 1;
+    state.readerScan = {
+      route: targetRoute,
+      status: 'scanning',
+      pages: [],
+      token
+    };
+    updateReaderStageDom();
+
+    await window.MangaLocalReader.discoverPages(targetRoute, {
+      forceRefresh,
+      shouldContinue: () => state.route === 'reader' && state.readerScan.token === token,
+      onUpdate: (res) => {
+        if (state.route !== 'reader' || state.readerScan.token !== token) return;
+        state.readerScan = {
+          route: targetRoute,
+          status: res.status,
+          pages: [...res.pages],
+          token
+        };
+        if (state.readerPage >= res.pages.length) {
+          state.readerPage = Math.max(0, res.pages.length - 1);
+        }
+        updateReaderStageDom();
+      }
+    });
+  }
+
+  function renderReaderView() {
+    const series = window.findSeriesById(state.seriesId);
+    if (!series) return '';
+
+    const chapNum = Number(state.chapterNum) || series.latestChapter;
+    const chapInfo = window.getChapterInfo(series, chapNum);
+    const newerChap = chapNum < series.latestChapter ? chapNum + 1 : null;
+    const olderChap = chapNum > 1 ? chapNum - 1 : null;
+    const bgCls = state.readerBg === 'pure' ? 'bg-black' : 'bg-[#121212]';
+
+    // Selector compacto para series largas (>100 caps muestra bloque actual + extremos) o completo
+    const caps = series.capitulos || [];
+    const chapOptionsHtml = [...caps]
+      .reverse()
+      .map(
+        (c) =>
+          `<option value="${c.numero}" ${c.numero === chapNum ? 'selected' : ''}>${esc(c.codigo)} - ${esc(c.carpeta)}</option>`
+      )
+      .join('');
+
     return `
       <div class="view-enter min-h-screen ${bgCls}">
-        <!-- Barra de herramientas del Lector -->
         <div class="sticky top-16 z-30 bg-[#181818]/95 backdrop-blur border-b border-[#2C2C2C] px-4 py-2.5">
           <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center gap-3 min-w-0">
@@ -932,19 +1145,17 @@
                 &larr; ${t('readerBackSeries')}
               </button>
               <div class="min-w-0">
-                <p class="font-display text-base font-bold uppercase text-white truncate">${esc(series.title)}</p>
-                <p class="text-[11px] text-[#FFC107] font-semibold">#${String(chapNum).padStart(3, '0')}</p>
+                <div class="flex items-center gap-2">
+                  <p class="font-display text-base font-bold uppercase text-white truncate">${esc(series.title)}</p>
+                  <span class="px-1.5 py-0.5 rounded bg-[#FFC107] text-[#121212] text-[10px] font-black">${esc(chapInfo.codigo)}</span>
+                </div>
+                <p class="text-[11px] font-mono text-[#B3B3B3] truncate">${esc(chapInfo.ruta)}</p>
               </div>
             </div>
 
             <div class="flex flex-wrap items-center gap-2">
-              <select id="reader-chap-select" aria-label="Capítulo" class="px-2.5 py-1.5 rounded bg-[#121212] border border-[#333333] text-xs font-bold text-white">
-                ${chapters
-                  .map(
-                    (c) =>
-                      `<option value="${c}" ${c === chapNum ? 'selected' : ''}>#${String(c).padStart(3, '0')}</option>`
-                  )
-                  .join('')}
+              <select id="reader-chap-select" aria-label="Capítulo" class="max-w-[180px] sm:max-w-[230px] px-2.5 py-1.5 rounded bg-[#121212] border border-[#333333] text-xs font-bold text-white">
+                ${chapOptionsHtml}
               </select>
 
               <button
@@ -966,36 +1177,37 @@
               <button type="button" id="reader-bg-btn" class="px-3 py-1.5 rounded bg-[#262626] border border-white/15 text-[#B3B3B3] hover:text-white text-xs font-bold">
                 ${state.readerBg === 'pure' ? 'BG: #000' : 'BG: #121212'}
               </button>
+
+              <button type="button" id="reader-reload-btn" title="${esc(t('readerReloadBtn'))}" class="px-2.5 py-1.5 rounded bg-[#262626] border border-white/15 text-[#FFC107] hover:bg-[#333333] text-xs font-bold">
+                &#8635;
+              </button>
             </div>
           </div>
         </div>
 
-        ${stageHtml}
+        <div id="reader-stage-container">
+          ${renderReaderStageHtml(series, chapInfo)}
+        </div>
 
-        <!-- Banner final de capítulo + navegación entre capítulos -->
-        <div class="max-w-3xl mx-auto px-4 py-8">
-          <div class="bg-[#1E1E1E] border border-[#2C2C2C] rounded-xl p-6 text-center space-y-4">
-            <h3 class="font-display text-2xl font-bold uppercase text-white">${t('readerEndBanner')}</h3>
-            <p class="text-xs sm:text-sm text-[#B3B3B3]">${t('readerEndSub')}</p>
-            <div class="flex flex-wrap items-center justify-center gap-3">
-              ${
-                olderChap
-                  ? `<button type="button" data-open-reader="${esc(series.id)}" data-chapter="${olderChap}" class="px-4 py-2 rounded-lg bg-[#262626] hover:bg-[#333333] text-white text-xs font-bold uppercase">
-                      &larr; ${t('readerPrevChap')} (#${olderChap})
-                    </button>`
-                  : ''
-              }
-              <button type="button" data-open-series="${esc(series.id)}" class="px-4 py-2 rounded-lg bg-[#262626] hover:bg-[#333333] border border-white/15 text-white text-xs font-bold uppercase">
-                ${t('readerBackSeries')}
-              </button>
-              ${
-                newerChap
-                  ? `<button type="button" data-open-reader="${esc(series.id)}" data-chapter="${newerChap}" class="px-5 py-2 rounded-lg bg-[#E60012] hover:bg-red-700 text-white text-xs font-extrabold uppercase">
-                      ${t('readerNextChap')} (#${newerChap}) &rarr;
-                    </button>`
-                  : ''
-              }
-            </div>
+        <div class="max-w-3xl mx-auto px-4 pb-10">
+          <div class="bg-[#1E1E1E] border border-[#2C2C2C] rounded-xl p-5 flex flex-wrap items-center justify-between gap-3">
+            ${
+              olderChap
+                ? `<button type="button" data-open-reader="${esc(series.id)}" data-chapter="${olderChap}" class="px-4 py-2 rounded-lg bg-[#262626] hover:bg-[#333333] text-white text-xs font-bold uppercase">
+                    &larr; ${t('readerPrevChap')} (#${olderChap})
+                  </button>`
+                : '<span></span>'
+            }
+            <button type="button" data-open-series="${esc(series.id)}" class="px-4 py-2 rounded-lg bg-[#121212] hover:bg-[#262626] border border-white/15 text-[#B3B3B3] hover:text-white text-xs font-bold uppercase">
+              ${t('readerBackSeries')}
+            </button>
+            ${
+              newerChap
+                ? `<button type="button" data-open-reader="${esc(series.id)}" data-chapter="${newerChap}" class="px-5 py-2 rounded-lg bg-[#E60012] hover:bg-red-700 text-white text-xs font-extrabold uppercase">
+                    ${t('readerNextChap')} (#${newerChap}) &rarr;
+                  </button>`
+                : '<span></span>'
+            }
           </div>
         </div>
       </div>
@@ -1040,12 +1252,12 @@
   }
 
   function stepReaderPage(delta) {
-    const series = CATALOG.find((s) => s.id === state.seriesId) || CATALOG[0];
-    const total = series.pagesSampleCount || 6;
+    const total = state.readerScan.pages.length;
+    if (total === 0) return;
     const step = state.readerSpread === 'double' && state.readerMode === 'rtl' ? 2 : 1;
     const next = state.readerPage + (delta > 0 ? step : -step);
     state.readerPage = Math.max(0, Math.min(total - 1, next));
-    renderApp();
+    updateReaderStageDom();
   }
 
   function syncUrlHash() {
@@ -1064,10 +1276,12 @@
     if (parts[0] === 'title' && parts[1]) {
       state.route = 'series';
       state.seriesId = parts[1];
+      state.chapterRangeStart = null;
     } else if (parts[0] === 'read' && parts[1]) {
       state.route = 'reader';
       state.seriesId = parts[1];
       state.chapterNum = Number(parts[2]) || 1;
+      state.readerPage = 0;
     } else if (['updates', 'featured', 'list', 'favorites'].includes(parts[0])) {
       state.route = parts[0];
     }
@@ -1075,8 +1289,8 @@
 
   function resetHeroAutoPlay() {
     if (heroTimer) clearInterval(heroTimer);
-    if (state.route === 'updates' && !state.searchQuery.trim()) {
-      const heroCount = CATALOG.filter((s) => s.featuredHero).length || 4;
+    if (state.route === 'updates' && !state.searchQuery.trim() && state.catalog.length > 0) {
+      const heroCount = state.catalog.filter((s) => s.featuredHero).length || Math.min(4, state.catalog.length);
       heroTimer = setInterval(() => {
         const carousel = document.getElementById('hero-carousel');
         if (carousel && carousel.matches(':hover')) return;
@@ -1092,6 +1306,16 @@
 
     updateHeaderUi();
 
+    if (!state.catalogLoaded) {
+      root.innerHTML = `
+        <div class="max-w-7xl mx-auto px-4 py-24 text-center space-y-4">
+          <div class="w-10 h-10 mx-auto rounded-full border-4 border-[#2C2C2C] border-t-[#E60012] animate-spin"></div>
+          <p class="text-xs font-bold uppercase tracking-widest text-[#B3B3B3]">Cargando catálogo mangas.json...</p>
+        </div>
+      `;
+      return;
+    }
+
     if (state.searchQuery.trim()) {
       root.innerHTML = renderSearchView();
     } else if (state.route === 'featured') {
@@ -1104,6 +1328,7 @@
       root.innerHTML = renderSeriesDetailView();
     } else if (state.route === 'reader') {
       root.innerHTML = renderReaderView();
+      ensureChapterPagesLoaded(false);
     } else {
       root.innerHTML = renderUpdatesView();
     }
@@ -1145,9 +1370,11 @@
 
     const openSeriesBtn = e.target.closest('[data-open-series]');
     if (openSeriesBtn) {
+      e.preventDefault();
       state.searchQuery = '';
       state.route = 'series';
       state.seriesId = openSeriesBtn.dataset.openSeries;
+      state.chapterRangeStart = null;
       renderApp();
       return;
     }
@@ -1155,6 +1382,13 @@
     const tabBtn = e.target.closest('[data-updates-tab]');
     if (tabBtn) {
       state.updatesTab = tabBtn.dataset.updatesTab;
+      renderApp(false);
+      return;
+    }
+
+    const rangeBtn = e.target.closest('[data-chap-range]');
+    if (rangeBtn) {
+      state.chapterRangeStart = Number(rangeBtn.dataset.chapRange);
       renderApp(false);
       return;
     }
@@ -1174,14 +1408,14 @@
     }
 
     if (e.target.closest('#hero-prev')) {
-      const heroCount = CATALOG.filter((s) => s.featuredHero).length || 4;
+      const heroCount = state.catalog.filter((s) => s.featuredHero).length || Math.min(4, state.catalog.length);
       state.heroIndex = (state.heroIndex - 1 + heroCount) % heroCount;
       renderApp(false);
       return;
     }
 
     if (e.target.closest('#hero-next')) {
-      const heroCount = CATALOG.filter((s) => s.featuredHero).length || 4;
+      const heroCount = state.catalog.filter((s) => s.featuredHero).length || Math.min(4, state.catalog.length);
       state.heroIndex = (state.heroIndex + 1) % heroCount;
       renderApp(false);
       return;
@@ -1226,13 +1460,27 @@
 
     if (e.target.closest('#reader-spread-btn')) {
       state.readerSpread = state.readerSpread === 'single' ? 'double' : 'single';
-      renderApp(false);
+      updateReaderStageDom();
+      const spreadBtn = document.getElementById('reader-spread-btn');
+      if (spreadBtn) {
+        spreadBtn.textContent = state.readerSpread === 'double' ? t('readerSpreadDouble') : t('readerSpreadSingle');
+      }
       return;
     }
 
     if (e.target.closest('#reader-bg-btn')) {
       state.readerBg = state.readerBg === 'pure' ? 'coal' : 'pure';
       renderApp(false);
+      return;
+    }
+
+    if (e.target.closest('#reader-reload-btn')) {
+      const series = window.findSeriesById(state.seriesId);
+      if (series) {
+        const chapInfo = window.getChapterInfo(series, state.chapterNum);
+        window.MangaLocalReader.clearCache(chapInfo.ruta);
+        ensureChapterPagesLoaded(true);
+      }
     }
   });
 
@@ -1252,7 +1500,7 @@
   document.addEventListener('input', (e) => {
     if (e.target.id === 'reader-slider') {
       state.readerPage = Number(e.target.value);
-      renderApp(false);
+      updateReaderStageDom();
     } else if (e.target.id === 'search-input-desktop' || e.target.id === 'search-input-mobile') {
       state.searchQuery = e.target.value;
       renderApp(false);
@@ -1270,6 +1518,17 @@
       all[state.seriesId].unshift({ user: 'LectorPulse', text: val, spoiler: false });
       safeWriteStorage(STORAGE_KEYS.comments, all);
       renderApp(false);
+    } else if (e.target.id === 'chapter-jump-form') {
+      e.preventDefault();
+      const series = window.findSeriesById(state.seriesId);
+      const input = document.getElementById('chapter-jump-input');
+      const num = Math.max(1, Math.min(series.latestChapter, Number(input?.value) || 1));
+      state.route = 'reader';
+      state.chapterNum = num;
+      state.readerPage = 0;
+      state.history[state.seriesId] = num;
+      safeWriteStorage(STORAGE_KEYS.history, state.history);
+      renderApp();
     }
   });
 
@@ -1277,10 +1536,10 @@
     if (state.route === 'reader' && state.readerMode === 'rtl') {
       if (e.key === 'ArrowLeft') {
         e.preventDefault();
-        stepReaderPage(1); // En manga RTL izquierda avanza
+        stepReaderPage(1);
       } else if (e.key === 'ArrowRight') {
         e.preventDefault();
-        stepReaderPage(-1); // En manga RTL derecha retrocede
+        stepReaderPage(-1);
       }
     }
     if (e.key === 'Enter' && document.activeElement?.dataset?.openSeries) {
@@ -1288,7 +1547,7 @@
     }
   });
 
-  window.addEventListener('DOMContentLoaded', () => {
+  window.addEventListener('DOMContentLoaded', async () => {
     applyHashFromUrl();
 
     const langEs = document.getElementById('lang-btn-es');
@@ -1316,6 +1575,10 @@
       });
     }
 
+    renderApp(false);
+
+    state.catalog = await window.loadMangaCatalog();
+    state.catalogLoaded = true;
     renderApp(false);
   });
 

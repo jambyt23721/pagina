@@ -1,0 +1,29 @@
+MANGA PULSE - ESTRUCTURA DE CARPETAS DE CAPITULOS
+===================================================
+
+Este ZIP contiene la estructura organizada de carpetas vacias para los 15 mangas
+de tu catalogo, con el nombre del manga junto a cada numero de capitulo para que
+tu modelo de IA o codigo web pueda identificar cada serie y capitulo sin confusion.
+
+IMPORTANTE: Las carpetas estan vacias (no contienen capitulos ni imagenes con
+derechos de autor). Sirven como esqueleto de directorios y mapa de rutas.
+
+ESTRUCTURA:
+  mangas.json
+  mangas/
+    ONE_PIECE/
+      001_ONE_PIECE/
+      002_ONE_PIECE/
+      ...
+      1134_ONE_PIECE/
+    Jujutsu_Kaisen/
+      001_Jujutsu_Kaisen/
+      ...
+      271_Jujutsu_Kaisen/
+    (y asi sucesivamente para los 15 mangas)
+
+COMO USARLO CON TU MODELO DE IA:
+1. Descomprime este archivo en la carpeta de tu proyecto web.
+2. Entrega el archivo mangas.json a la IA e indicale que lea las rutas de
+   `carpeta_manga` y `capitulos[].ruta` (formato `001_Nombre_Manga`, `002_Nombre_Manga`, etc.)
+   para conectar cada boton de capitulo de tu interfaz.

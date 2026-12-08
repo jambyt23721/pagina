@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<!-- Archivo: felinosv2/index.html -->
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FELIDAE | Revista Digital de Exploración y Biología Felina</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            jungle: '#0b110e',
+            slateforest: '#141e18',
+            amberwild: '#f59e0b',
+            emeraldwild: '#10b981',
+            terracotta: '#ea580c',
+            ivory: '#f8f7f4',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @keyframes shimmerSweep {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    .photo-skeleton {
+      background: linear-gradient(110deg, #141e18 25%, #1f2f26 45%, #141e18 65%);
+      background-size: 200% 100%;
+      animation: shimmerSweep 1.7s ease-in-out infinite;
+    }
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.65s ease-out, transform 0.65s ease-out;
+    }
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .bio-bar {
+      width: 0%;
+      transition: width 1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  </style>
+</head>
+<body class="bg-[#0b110e] text-[#f8f7f4] font-sans antialiased selection:bg-[#f59e0b] selection:text-[#0b110e]">
+
+  <header class="fixed top-0 inset-x-0 z-50 bg-[#0b110e]/80 backdrop-blur-md border-b border-white/10">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" aria-label="Navegación principal">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <a href="index.html" class="flex items-center gap-3 group">
+          <span class="w-3.5 h-8 border-2 border-[#f59e0b] inline-block shrink-0 group-hover:bg-[#f59e0b]/20 transition-colors"></span>
+          <div>
+            <span class="block font-serif text-xl sm:text-2xl font-extrabold tracking-tight text-[#f8f7f4] leading-none">FELIDAE</span>
+            <span class="block text-[#f59e0b] text-[10px] font-bold tracking-[0.25em] uppercase mt-0.5">Crónicas Silvestres</span>
+          </div>
+        </a>
+
+        <div class="hidden md:flex items-center gap-1">
+          <a href="index.html" aria-current="page" class="px-4 py-2 rounded-full text-sm font-semibold text-[#0b110e] bg-[#f59e0b] shadow-md">
+            Portada &amp; Crónicas
+          </a>
+          <a href="catalogo.html" class="px-4 py-2 rounded-full text-sm font-medium text-stone-300 hover:text-[#f8f7f4] hover:bg-white/5 transition-all">
+            Catálogo de Especies
+          </a>
+          <a href="biblioteca.html" class="px-4 py-2 rounded-full text-sm font-medium text-stone-300 hover:text-[#f8f7f4] hover:bg-white/5 transition-all">
+            Cuaderno &amp; Anatomía
+          </a>
+          <a href="terminos.html" class="px-4 py-2 rounded-full text-sm font-medium text-stone-300 hover:text-[#f8f7f4] hover:bg-white/5 transition-all">
+            Marco Editorial
+          </a>
+        </div>
+
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          class="md:hidden inline-flex items-center justify-center p-2.5 rounded-xl bg-[#141e18] border border-white/10 text-[#f8f7f4] hover:border-[#f59e0b]/60 focus:outline-none"
+          aria-controls="mobile-menu"
+          aria-expanded="false"
+          aria-label="Abrir menú"
+        >
+          <svg id="icon-open" class="w-6 h-6 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h10" />
+          </svg>
+          <svg id="icon-close" class="hidden w-6 h-6 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="mobile-menu" class="hidden md:hidden pb-5 pt-3 border-t border-white/10 space-y-1.5">
+        <a href="index.html" aria-current="page" class="block px-4 py-2.5 rounded-xl text-sm font-bold text-[#0b110e] bg-[#f59e0b]">
+          Portada &amp; Crónicas
+        </a>
+        <a href="catalogo.html" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-stone-300 hover:text-[#f8f7f4] hover:bg-[#141e18]">
+          Catálogo de Especies
+        </a>
+        <a href="biblioteca.html" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-stone-300 hover:text-[#f8f7f4] hover:bg-[#141e18]">
+          Cuaderno &amp; Anatomía
+        </a>
+        <a href="terminos.html" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-stone-300 hover:text-[#f8f7f4] hover:bg-[#141e18]">
+          Marco Editorial
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="relative min-h-[92vh] flex items-end pt-24 pb-12 sm:pb-16 overflow-hidden border-b border-white/10">
+      <div class="photo-skeleton absolute inset-0">
+        <img
+          id="hero-bg-photo"
+          data-feline-photo="Tigre de Bengala"
+          data-wiki="Bengal_tiger"
+          data-scientific="Panthera tigris"
+          data-highres="true"
+          data-accent="#f59e0b"
+          alt="Fotografía en alta resolución de Panthera tigris en su hábitat"
+          class="w-full h-full object-cover object-center opacity-0 transition-opacity duration-1000 scale-105"
+        >
+      </div>
+      <div class="absolute inset-0 bg-gradient-to-t from-[#0b110e] via-[#0b110e]/75 to-[#0b110e]/35"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-[#0b110e]/95 via-[#0b110e]/55 to-transparent"></div>
+
+      <div class="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 space-y-10">
+        <div class="max-w-3xl border-l-4 border-[#f59e0b] pl-5 sm:pl-7 space-y-4">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span class="px-3 py-1 rounded-full bg-[#f59e0b] text-[#0b110e] text-[11px] font-extrabold uppercase tracking-widest">
+              Reportaje de Portada
+            </span>
+            <span class="px-3 py-1 rounded-full bg-[#141e18]/85 backdrop-blur-md border border-white/15 text-[#10b981] text-xs font-semibold">
+              Familia Felidae · 41 Especies Vivientes
+            </span>
+          </div>
+
+          <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.06] text-[#f8f7f4]">
+            Arquitectos del <span class="italic text-[#f59e0b]">Sigilo Salvaje</span>
+          </h1>
+
+          <p class="text-stone-200 text-base sm:text-lg leading-relaxed max-w-2xl">
+            Desde los manglares sumergidos de Bengala hasta las cornisas heladas del Himalaya a 5,500 metros: explora la biomecánica, ecología y estado de conservación de los depredadores más especializados de la Tierra.
+          </p>
+        </div>
+
+        <form action="catalogo.html" method="get" class="bg-[#141e18]/85 backdrop-blur-xl border border-white/15 rounded-2xl p-5 sm:p-6 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#f59e0b]">Explorador Taxonómico y Biogeográfico</span>
+            <span class="text-xs text-stone-300">Fotografía real vía Wikipedia &amp; iNaturalist</span>
+          </div>
+
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 items-end">
+            <div>
+              <label for="qs-species" class="block text-xs font-semibold text-stone-300 mb-1.5">Especie o Nomenclatura</label>
+              <input
+                type="text"
+                id="qs-species"
+                name="q"
+                placeholder="Ej. Jaguar, Panthera uncia..."
+                class="w-full px-3.5 py-2.5 rounded-xl bg-[#0b110e]/90 border border-white/10 text-sm text-[#f8f7f4] placeholder-stone-500 focus:outline-none focus:border-[#f59e0b]"
+              >
+            </div>
+
+            <div>
+              <label for="qs-habitat" class="block text-xs font-semibold text-stone-300 mb-1.5">Bioma / Subfamilia</label>
+              <select
+                id="qs-habitat"
+                name="group"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-[#0b110e]/90 border border-white/10 text-sm text-[#f8f7f4] focus:outline-none focus:border-[#f59e0b]"
+              >
+                <option value="all">Todos los biomas y linajes</option>
+                <option value="pantherinae">Grandes Felinos (Pantherinae)</option>
+                <option value="america">Selvas y Américas</option>
+                <option value="montana">Alta Montaña y Estepa Fría</option>
+                <option value="felinae">Pequeños y Medianos (Felinae)</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="qs-iucn" class="block text-xs font-semibold text-stone-300 mb-1.5">Lista Roja UICN</label>
+              <select
+                id="qs-iucn"
+                name="iucn"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-[#0b110e]/90 border border-white/10 text-sm text-[#f8f7f4] focus:outline-none focus:border-[#f59e0b]"
+              >
+                <option value="all">Cualquier categoría UICN</option>
+                <option value="Preocupación menor">Preocupación menor (LC)</option>
+                <option value="Vulnerable">Vulnerable (VU)</option>
+                <option value="En peligro">En peligro (EN)</option>
+              </select>
+            </div>
+
+            <div>
+              <button type="submit" class="w-full py-2.5 px-5 rounded-xl bg-[#f59e0b] hover:bg-amber-400 text-[#0b110e] font-extrabold text-sm uppercase tracking-wider shadow-lg transition-all">
+                Explorar Especies &rarr;
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 reveal-item">
+      <div class="bg-[#141e18]/90 backdrop-blur-md border border-white/10 hover:border-[#f59e0b]/40 transition-colors rounded-3xl p-6 sm:p-10 shadow-2xl relative overflow-hidden">
+        <div class="absolute -right-16 -top-16 w-64 h-64 rounded-full bg-[#10b981]/10 blur-3xl pointer-events-none"></div>
+
+        <div class="grid lg:grid-cols-12 gap-8 items-center relative">
+          <div class="lg:col-span-8 space-y-4">
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="px-3 py-1 rounded-full bg-[#10b981]/15 border border-[#10b981]/40 text-[#10b981] text-xs font-bold uppercase tracking-wider">
+                Dato Salvaje del Día
+              </span>
+              <span id="fact-category" class="text-xs font-semibold uppercase tracking-widest text-[#f59e0b]">
+                Bioacústica Evolucionada
+              </span>
+              <span id="fact-index" class="text-xs font-mono text-stone-400 ml-auto">01 / 06</span>
+            </div>
+
+            <h2 id="fact-title" class="font-serif text-2xl sm:text-3xl font-bold text-[#f8f7f4] leading-snug">
+              ¿Por qué el guepardo no puede rugir como un león?
+            </h2>
+
+            <p id="fact-body" class="text-stone-300 text-sm sm:text-base leading-relaxed">
+              A diferencia del género Panthera, cuyo aparato hioideo posee un ligamento epihioideo elástico y pliegues vocales fibroadiposos gruesos, el guepardo (Acinonyx jubatus) tiene un hueso hioides completamente osificado y rígido. Esto le impide rugir, pero le permite emitir un ronroneo continuo tanto al inhalar como al exhalar.
+            </p>
+          </div>
+
+          <div class="lg:col-span-4 bg-[#0b110e]/80 border border-white/10 rounded-2xl p-5 space-y-4">
+            <div>
+              <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
+                <span id="fact-metric-label" class="text-stone-300">Frecuencia de ronroneo</span>
+                <span id="fact-metric-val" class="text-[#f59e0b] font-bold">25 – 30 Hz</span>
+              </div>
+              <div class="h-2.5 w-full rounded-full bg-white/10 overflow-hidden">
+                <div id="fact-metric-bar" class="h-full rounded-full bg-gradient-to-r from-[#10b981] to-[#f59e0b] transition-all duration-700" style="width: 78%"></div>
+              </div>
+            </div>
+
+            <p id="fact-species-ref" class="text-xs italic text-stone-400">
+              Especie de referencia: Acinonyx jubatus · Sabana africana
+            </p>
+
+            <button
+              id="next-fact-btn"
+              type="button"
+              class="w-full py-3 px-4 rounded-xl bg-white/5 hover:bg-[#f59e0b] hover:text-[#0b110e] border border-white/15 text-[#f8f7f4] font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2"
+            >
+              <span>Siguiente Curiosidad Científica</span>
+              <span aria-hidden="true">&#8635;</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 reveal-item">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#f59e0b]">Portafolio Naturalista · Alta Resolución</span>
+          <h2 class="font-serif text-3xl sm:text-5xl font-bold text-[#f8f7f4] mt-2">Especies Destacadas</h2>
+          <p class="text-stone-400 mt-2 max-w-2xl text-sm sm:text-base">
+            Pulsa sobre cualquier retrato para abrir su dosier biológico interactivo con galería fotográfica dual e indicadores biomecánicos.
+          </p>
+        </div>
+        <a href="catalogo.html" class="inline-flex items-center gap-2 text-sm font-bold text-[#10b981] hover:text-[#f59e0b] transition-colors">
+          <span>Abrir catálogo completo</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-6">
+        <article
+          data-open-dossier="tigre-bengala"
+          tabindex="0"
+          role="button"
+          class="lg:col-span-7 group cursor-pointer relative rounded-3xl overflow-hidden bg-[#141e18] border border-white/10 hover:border-[#f59e0b]/60 shadow-2xl transition-all duration-500"
+        >
+          <div class="photo-skeleton aspect-[16/10] w-full overflow-hidden">
+            <img
+              data-feline-photo="Tigre de Bengala"
+              data-wiki="Bengal_tiger"
+              data-scientific="Panthera tigris"
+              data-highres="true"
+              data-accent="#f59e0b"
+              alt="Retrato de Tigre de Bengala (Panthera tigris)"
+              class="w-full h-full object-cover opacity-0 group-hover:scale-105 transition-all duration-700 ease-out"
+            >
+          </div>
+          <div class="absolute inset-0 bg-gradient-to-t from-[#0b110e] via-[#0b110e]/45 to-transparent"></div>
+
+          <div class="absolute top-4 left-4 right-4 flex flex-wrap items-center justify-between gap-2">
+            <span class="px-3 py-1 rounded-full bg-[#0b110e]/75 backdrop-blur-md border border-white/15 text-[#10b981] text-xs font-bold">
+              Selva Tropical &amp; Manglar
+            </span>
+            <span class="px-3 py-1 rounded-full bg-[#ea580c] text-white text-xs font-extrabold uppercase tracking-wider">
+              UICN: En Peligro (EN)
+            </span>
+          </div>
+
+          <div class="absolute bottom-0 inset-x-0 p-6 sm:p-8 space-y-3">
+            <div>
+              <p class="text-xs italic text-[#f59e0b] font-semibold">Panthera tigris</p>
+              <h3 class="font-serif text-2xl sm:text-4xl font-bold text-[#f8f7f4]">Tigre de Bengala</h3>
+            </div>
+            <p class="text-xs sm:text-sm text-stone-200 max-w-xl leading-relaxed">
+              El mayor félido viviente domina los deltas sumergidos de Sunderbans con una fuerza de mordida de 1,050 PSI y un diseño dérmico de rayas irrepetible.
+            </p>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2 max-w-lg text-[11px]">
+              <div>
+                <div class="flex justify-between text-stone-300 mb-1"><span>Masa</span><strong class="text-[#10b981]">220 kg</strong></div>
+                <div class="h-1.5 rounded-full bg-white/15"><div class="bio-bar h-full rounded-full bg-[#10b981]" data-width="95%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between text-stone-300 mb-1"><span>Mordida</span><strong class="text-[#ea580c]">1,050 PSI</strong></div>
+                <div class="h-1.5 rounded-full bg-white/15"><div class="bio-bar h-full rounded-full bg-[#ea580c]" data-width="72%"></div></div>
+              </div>
+              <div class="col-span-2 sm:col-span-1 flex items-end">
+                <span class="text-xs font-bold text-[#f59e0b] group-hover:translate-x-1 transition-transform">Ver dosier y galería &rarr;</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article
+          data-open-dossier="leopardo-nieves"
+          tabindex="0"
+          role="button"
+          class="lg:col-span-5 group cursor-pointer relative rounded-3xl overflow-hidden bg-[#141e18] border border-white/10 hover:border-[#f59e0b]/60 shadow-2xl transition-all duration-500 flex flex-col justify-end min-h-[360px]"
+        >
+          <div class="photo-skeleton absolute inset-0 overflow-hidden">
+            <img
+              data-feline-photo="Leopardo de las Nieves"
+              data-wiki="Snow_leopard"
+              data-scientific="Panthera uncia"
+              data-accent="#10b981"
+              alt="Retrato de Leopardo de las Nieves (Panthera uncia)"
+              class="w-full h-full object-cover opacity-0 group-hover:scale-105 transition-all duration-700 ease-out"
+            >
+          </div>
+          <div class="absolute inset-0 bg-gradient-to-t from-[#0b110e] via-[#0b110e]/50 to-transparent"></div>
+
+          <div class="absolute top-4 left-4 right-4 flex flex-wrap items-center justify-between gap-2">
+            <span class="px-3 py-1 rounded-full bg-[#0b110e]/75 backdrop-blur-md border border-white/15 text-stone-200 text-xs font-bold">
+              Cumbres del Himalaya
+            </span>
+            <span class="px-3 py-1 rounded-full bg-[#f59e0b] text-[#0b110e] text-xs font-extrabold uppercase tracking-wider">
+              UICN: Vulnerable (VU)
+            </span>
+          </div>
+
+          <div class="relative p-6 sm:p-7 space-y-3">
+            <div>
+              <p class="text-xs italic text-[#f59e0b] font-semibold">Panthera uncia</p>
+              <h3 class="font-serif text-2xl sm:text-3xl font-bold text-[#f8f7f4]">Leopardo de las Nieves</h3>
+            </div>
+            <p class="text-xs sm:text-sm text-stone-200 leading-relaxed">
+              Senos nasales ensanchados para entibiar aire glaciar y saltos horizontales de 15 metros entre abismos rocosos.
+            </p>
+            <div>
+              <div class="flex justify-between text-[11px] text-stone-300 mb-1"><span>Adaptación altitudinal</span><strong class="text-[#f59e0b]">5,500 m s. n. m.</strong></div>
+              <div class="h-1.5 rounded-full bg-white/15"><div class="bio-bar h-full rounded-full bg-[#f59e0b]" data-width="96%"></div></div>
+            </div>
+          </div>
+        </article>
+
+        <article
+          data-open-dossier="jaguar"
+          tabindex="0"
+          role="button"
+          class="lg:col-span-4 group cursor-pointer relative rounded-3xl overflow-hidden bg-[#141e18] border border-white/10 hover:border-[#f59e0b]/60 shadow-xl transition-all duration-500"
+        >
+          <div class="photo-skeleton aspect-[4/5] w-full overflow-hidden">
+            <img
+              data-feline-photo="Jaguar"
+              data-wiki="Jaguar"
+              data-scientific="Panthera onca"
+              data-accent="#10b981"
+              alt="Fotografía de Jaguar (Panthera onca)"
+              class="w-full h-full object-cover opacity-0 group-hover:scale-105 transition-all duration-700 ease-out"
+            >
+          </div>
+          <div class="absolute inset-0 bg-gradient-to-t from-[#0b110e] via-[#0b110e]/45 to-transparent"></div>
+          <div class="absolute top-4 left-4 right-4 flex justify-between gap-2">
+            <span class="px-2.5 py-1 rounded-full bg-[#0b110e]/75 backdrop-blur-md border border-white/15 text-[#10b981] text-[11px] font-bold">Humedal &amp; Selva</span>
+            <span class="px-2.5 py-1 rounded-full bg-[#f59e0b] text-[#0b110e] text-[11px] font-extrabold uppercase">Vulnerable</span>
+          </div>
+          <div class="absolute bottom-0 inset-x-0 p-6 space-y-2.5">
+            <p class="text-xs italic text-[#f59e0b]">Panthera onca</p>
+            <h3 class="font-serif text-2xl font-bold text-[#f8f7f4]">Jaguar</h3>
+            <p class="text-xs text-stone-300 leading-relaxed">Mandíbula récord proporcional de 1,500 PSI especializada en caimanes y quelonios fluviales.</p>
+            <div>
+              <div class="flex justify-between text-[11px] text-stone-300 mb-1"><span>Fuerza de mordida</span><strong class="text-[#ea580c]">1,500 PSI</strong></div>
+              <div class="h-1.5 rounded-full bg-white/15"><div class="bio-bar h-full rounded-full bg-[#ea580c]" data-width="100%"></div></div>
+            </div>
+          </div>
+        </article>
+
+        <article
+          data-open-dossier="guepardo"
+          tabindex="0"
+          role="button"
+          class="lg:col-span-4 group cursor-pointer relative rounded-3xl overflow-hidden bg-[#141e18] border border-white/10 hover:border-[#f59e0b]/60 shadow-xl transition-all duration-500"
+        >
+          <div class="photo-skeleton aspect-[4/5] w-full overflow-hidden">
+            <img
+              data-feline-photo="Guepardo"
+              data-wiki="Cheetah"
+              data-scientific="Acinonyx jubatus"
+              data-accent="#f59e0b"
+              alt="Fotografía de Guepardo (Acinonyx jubatus)"
+              class="w-full h-full object-cover opacity-0 group-hover:scale-105 transition-all duration-700 ease-out"
+            >
+          </div>
+          <div class="absolute inset-0 bg-gradient-to-t from-[#0b110e] via-[#0b110e]/45 to-transparent"></div>
+          <div class="absolute top-4 left-4 right-4 flex justify-between gap-2">
+            <span class="px-2.5 py-1 rounded-full bg-[#0b110e]/75 backdrop-blur-md border border-white/15 text-[#f59e0b] text-[11px] font-bold">Sabana Abierta</span>
+            <span class="px-2.5 py-1 rounded-full bg-[#f59e0b] text-[#0b110e] text-[11px] font-extrabold uppercase">Vulnerable</span>
+          </div>
+          <div class="absolute bottom-0 inset-x-0 p-6 space-y-2.5">
+            <p class="text-xs italic text-[#f59e0b]">Acinonyx jubatus</p>
+            <h3 class="font-serif text-2xl font-bold text-[#f8f7f4]">Guepardo</h3>
+            <p class="text-xs text-stone-300 leading-relaxed">Acelera de 0 a 100 km/h en 3 segundos mediante columna hipermóvil y garras de tracción.</p>
+            <div>
+              <div class="flex justify-between text-[11px] text-stone-300 mb-1"><span>Velocidad punta</span><strong class="text-[#f59e0b]">115 km/h</strong></div>
+              <div class="h-1.5 rounded-full bg-white/15"><div class="bio-bar h-full rounded-full bg-[#f59e0b]" data-width="100%"></div></div>
+            </div>
+          </div>
+        </article>
+
+        <article
+          data-open-dossier="lince-iberico"
+          tabindex="0"
+          role="button"
+          class="lg:col-span-4 group cursor-pointer relative rounded-3xl overflow-hidden bg-[#141e18] border border-white/10 hover:border-[#f59e0b]/60 shadow-xl transition-all duration-500"
+        >
+          <div class="photo-skeleton aspect-[4/5] w-full overflow-hidden">
+            <img
+              data-feline-photo="Lince Ibérico"
+              data-wiki="Iberian_lynx"
+              data-scientific="Lynx pardinus"
+              data-accent="#ea580c"
+              alt="Fotografía de Lince Ibérico (Lynx pardinus)"
+              class="w-full h-full object-cover opacity-0 group-hover:scale-105 transition-all duration-700 ease-out"
+            >
+          </div>
+          <div class="absolute inset-0 bg-gradient-to-t from-[#0b110e] via-[#0b110e]/45 to-transparent"></div>
+          <div class="absolute top-4 left-4 right-4 flex justify-between gap-2">
+            <span class="px-2.5 py-1 rounded-full bg-[#0b110e]/75 backdrop-blur-md border border-white/15 text-stone-200 text-[11px] font-bold">Monte Mediterráneo</span>
+            <span class="px-2.5 py-1 rounded-full bg-[#10b981] text-[#0b110e] text-[11px] font-extrabold uppercase">Recuperación UICN</span>
+          </div>
+          <div class="absolute bottom-0 inset-x-0 p-6 space-y-2.5">
+            <p class="text-xs italic text-[#f59e0b]">Lynx pardinus</p>
+            <h3 class="font-serif text-2xl font-bold text-[#f8f7f4]">Lince Ibérico</h3>
+            <p class="text-xs text-stone-300 leading-relaxed">Hito de restauración ecológica europea tras superar los 2,000 ejemplares en libertad.</p>
+            <div>
+              <div class="flex justify-between text-[11px] text-stone-300 mb-1"><span>Agudeza auditiva</span><strong class="text-[#10b981]">Pinceles activos</strong></div>
+              <div class="h-1.5 rounded-full bg-white/15"><div class="bio-bar h-full rounded-full bg-[#10b981]" data-width="92%"></div></div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="bg-[#141e18]/50 border-y border-white/10 py-14 sm:py-20 reveal-item">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#10b981]">Edición Semanal Interactiva</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-[#f8f7f4] mt-1">Calendario de Crónicas Semanales</h2>
+            <p class="text-stone-400 text-sm mt-1">Haz clic en cualquier día de la semana para desplegar su crónica biológica ilustrada.</p>
+          </div>
+          <a href="biblioteca.html#lector-anatomia" class="text-sm font-bold text-[#f59e0b] hover:text-[#10b981] transition-colors">
+            Ir a las crónicas anatómicas completas &rarr;
+          </a>
+        </div>
+
+        <div id="chronicle-tabs" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5 mb-6" role="tablist"></div>
+
+        <div id="chronicle-panel" class="bg-[#141e18] border border-white/10 rounded-3xl overflow-hidden shadow-2xl grid lg:grid-cols-12">
+          <div class="lg:col-span-5 photo-skeleton aspect-[16/10] lg:aspect-auto min-h-[250px] relative overflow-hidden">
+            <img id="chronicle-photo" alt="" class="w-full h-full object-cover opacity-0 transition-opacity duration-700">
+            <span id="chronicle-habitat" class="absolute top-4 left-4 px-3 py-1 rounded-full bg-[#0b110e]/80 backdrop-blur-md border border-white/15 text-[#f59e0b] text-xs font-bold"></span>
+          </div>
+          <div class="lg:col-span-7 p-6 sm:p-9 flex flex-col justify-between space-y-5">
+            <div class="space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span id="chronicle-day-badge" class="text-xs font-extrabold uppercase tracking-[0.2em] text-[#10b981]"></span>
+                <span id="chronicle-species" class="text-xs italic text-stone-400"></span>
+              </div>
+              <h3 id="chronicle-title" class="font-serif text-2xl sm:text-3xl font-bold text-[#f8f7f4]"></h3>
+              <p id="chronicle-text" class="text-sm sm:text-base text-stone-300 leading-relaxed"></p>
+            </div>
+
+            <div class="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
+              <div class="flex-1 min-w-[200px]">
+                <div class="flex justify-between text-xs mb-1">
+                  <span id="chronicle-bar-label" class="text-stone-400"></span>
+                  <strong id="chronicle-bar-val" class="text-[#f59e0b]"></strong>
+                </div>
+                <div class="h-2 rounded-full bg-white/10 overflow-hidden">
+                  <div id="chronicle-bar-fill" class="h-full rounded-full bg-[#f59e0b] transition-all duration-700" style="width: 85%"></div>
+                </div>
+              </div>
+              <a id="chronicle-link" href="catalogo.html" class="px-5 py-2.5 rounded-xl bg-[#f59e0b] hover:bg-amber-400 text-[#0b110e] font-extrabold text-xs uppercase tracking-wider transition-colors">
+                Explorar Especie &rarr;
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="dossier-modal" class="hidden fixed inset-0 z-50 bg-[#0b110e]/85 backdrop-blur-md p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="dossier-title">
+    <div class="max-w-3xl mx-auto my-6 sm:my-10 bg-[#141e18] border border-white/15 rounded-3xl shadow-2xl overflow-hidden">
+      <div class="grid md:grid-cols-12">
+        <div class="md:col-span-6 bg-[#0b110e] flex flex-col justify-between">
+          <div class="photo-skeleton relative aspect-[4/5] w-full overflow-hidden">
+            <img id="dossier-main-img" alt="" class="w-full h-full object-cover opacity-0 transition-opacity duration-500">
+            <span id="dossier-photo-source" class="absolute bottom-3 left-3 px-2.5 py-1 rounded-md bg-[#0b110e]/80 backdrop-blur-sm text-[10px] font-semibold text-stone-300 border border-white/10">
+              Fuente: Wikimedia Commons
+            </span>
+          </div>
+          <div id="dossier-thumbs" class="p-3 bg-[#0b110e] border-t border-white/10 flex items-center gap-2.5"></div>
+        </div>
+
+        <div class="md:col-span-6 p-6 sm:p-7 flex flex-col justify-between space-y-5">
+          <div class="space-y-4">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span id="dossier-iucn" class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-extrabold uppercase mb-1.5"></span>
+                <h2 id="dossier-title" class="font-serif text-2xl sm:text-3xl font-bold text-[#f8f7f4]"></h2>
+                <p id="dossier-sci" class="text-sm italic text-[#f59e0b]"></p>
+              </div>
+              <button type="button" id="close-dossier-btn" class="w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 text-stone-300 hover:text-white text-xl leading-none flex items-center justify-center" aria-label="Cerrar dosier">
+                &times;
+              </button>
+            </div>
+
+            <p id="dossier-desc" class="text-xs sm:text-sm text-stone-300 leading-relaxed"></p>
+
+            <div class="space-y-2.5 pt-1">
+              <div>
+                <div class="flex justify-between text-xs mb-1"><span class="text-stone-400">Velocidad máxima</span><strong id="dossier-speed-txt" class="text-[#f59e0b]"></strong></div>
+                <div class="h-2 rounded-full bg-white/10"><div id="dossier-speed-bar" class="h-full rounded-full bg-[#f59e0b] transition-all duration-700"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs mb-1"><span class="text-stone-400">Fuerza de mordida</span><strong id="dossier-bite-txt" class="text-[#ea580c]"></strong></div>
+                <div class="h-2 rounded-full bg-white/10"><div id="dossier-bite-bar" class="h-full rounded-full bg-[#ea580c] transition-all duration-700"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs mb-1"><span class="text-stone-400">Masa corporal adulta</span><strong id="dossier-weight-txt" class="text-[#10b981]"></strong></div>
+                <div class="h-2 rounded-full bg-white/10"><div id="dossier-weight-bar" class="h-full rounded-full bg-[#10b981] transition-all duration-700"></div></div>
+              </div>
+            </div>
+
+            <div class="bg-[#0b110e]/70 border border-white/10 rounded-xl p-3.5 space-y-1.5 text-xs">
+              <p><strong class="text-stone-300">Hábitat:</strong> <span id="dossier-habitat" class="text-stone-400"></span></p>
+              <p><strong class="text-stone-300">Dieta:</strong> <span id="dossier-diet" class="text-stone-400"></span></p>
+            </div>
+          </div>
+
+          <a id="dossier-cat-link" href="catalogo.html" class="block w-full py-3 rounded-xl bg-[#f59e0b] hover:bg-amber-400 text-[#0b110e] font-extrabold text-xs uppercase tracking-wider text-center transition-colors">
+            Ver en Catálogo Comparativo &rarr;
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="bg-[#070b09] text-stone-400 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div>
+        <div class="flex items-center gap-2.5">
+          <span class="w-2.5 h-6 border-2 border-[#f59e0b] inline-block"></span>
+          <span class="font-serif text-xl font-bold text-[#f8f7f4]">FELIDAE</span>
+        </div>
+        <p class="text-xs text-[#f59e0b] font-bold uppercase tracking-widest mt-1.5">Revista Digital de Naturaleza</p>
+        <p class="text-sm text-stone-400 mt-3 leading-relaxed">
+          Divulgación científica interactiva sobre biogeografía, anatomía y conservación de los felinos silvestres.
+        </p>
+      </div>
+      <div>
+        <h4 class="text-[#f8f7f4] font-bold text-xs uppercase tracking-widest mb-3">Edición Digital</h4>
+        <ul class="space-y-2 text-sm">
+          <li><a href="index.html" class="hover:text-[#f59e0b] transition-colors">Portada &amp; Crónicas</a></li>
+          <li><a href="catalogo.html" class="hover:text-[#f59e0b] transition-colors">Catálogo de Especies</a></li>
+          <li><a href="biblioteca.html" class="hover:text-[#f59e0b] transition-colors">Cuaderno &amp; Anatomía</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-[#f8f7f4] font-bold text-xs uppercase tracking-widest mb-3">Rigor Científico</h4>
+        <ul class="space-y-2 text-sm">
+          <li><a href="terminos.html" class="hover:text-[#f59e0b] transition-colors">Marco Editorial y Términos</a></li>
+          <li><a href="terminos.html#fuentes" class="hover:text-[#f59e0b] transition-colors">Créditos Wikipedia &amp; iNaturalist</a></li>
+          <li><a href="terminos.html#etica" class="hover:text-[#f59e0b] transition-colors">Ética de Conservación</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-[#f8f7f4] font-bold text-xs uppercase tracking-widest mb-3">Fuentes Abiertas</h4>
+        <p class="text-sm">Wikimedia REST API · iNaturalist API v1</p>
+        <p class="text-xs text-stone-500 mt-1">Estados de conservación basados en la Lista Roja de la UICN.</p>
+      </div>
+    </div>
+    <div class="border-t border-white/5 py-5 text-center text-xs text-stone-500">
+      &copy; 2026 FELIDAE Crónicas Silvestres. Publicación interactiva de divulgación zoológica.
+    </div>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('icon-open');
+    const iconClose = document.getElementById('icon-close');
+
+    menuBtn.addEventListener('click', () => {
+      const expanded = menuBtn.getAttribute('aria-expanded') === 'true';
+      menuBtn.setAttribute('aria-expanded', String(!expanded));
+      mobileMenu.classList.toggle('hidden');
+      iconOpen.classList.toggle('hidden');
+      iconClose.classList.toggle('hidden');
+    });
+
+    function createEditorialFallbackSvg(commonName, scientificName, accent = '#f59e0b') {
+      const safeCommon = String(commonName || 'Felidae').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      const safeSci = String(scientificName || 'Felidae sp.').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      const words = safeCommon.split(' ');
+      const mid = Math.ceil(words.length / 2);
+      const l1 = words.slice(0, mid).join(' ');
+      const l2 = words.slice(mid).join(' ');
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">
+          <defs>
+            <linearGradient id="jg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#0b110e"/>
+              <stop offset="55%" stop-color="#141e18"/>
+              <stop offset="100%" stop-color="#1e3126"/>
+            </linearGradient>
+            <pattern id="org" width="48" height="48" patternUnits="userSpaceOnUse">
+              <circle cx="24" cy="24" r="14" fill="none" stroke="${accent}" stroke-opacity="0.12" stroke-width="1.5"/>
+              <path d="M0 24 Q24 0 48 24 Q24 48 0 24" fill="none" stroke="#10b981" stroke-opacity="0.1" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="400" height="500" fill="url(#jg)"/>
+          <rect width="400" height="500" fill="url(#org)"/>
+          <rect x="22" y="22" width="356" height="456" rx="16" fill="none" stroke="${accent}" stroke-opacity="0.55" stroke-width="2"/>
+          <text x="200" y="95" fill="${accent}" font-family="sans-serif" font-size="11" font-weight="800" letter-spacing="4" text-anchor="middle">FELIDAE · ARCHIVO NATURALISTA</text>
+          <text x="200" y="235" fill="#f8f7f4" font-family="Georgia, serif" font-size="28" font-weight="700" text-anchor="middle">${l1}</text>
+          ${l2 ? `<text x="200" y="272" fill="#f8f7f4" font-family="Georgia, serif" font-size="28" font-weight="700" text-anchor="middle">${l2}</text>` : ''}
+          <line x1="130" y1="305" x2="270" y2="305" stroke="${accent}" stroke-width="2"/>
+          <text x="200" y="340" fill="#10b981" font-family="Georgia, serif" font-size="16" font-style="italic" text-anchor="middle">${safeSci}</text>
+        </svg>`;
+      return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+    }
+
+    async function fetchSpeciesGallery(wikiTitle, scientificName, preferOriginal = false) {
+      const cacheKey = `fln_gal_v2_${scientificName}_${preferOriginal ? 'hi' : 'std'}`;
+      try {
+        const cached = sessionStorage.getItem(cacheKey);
+        if (cached) return JSON.parse(cached);
+      } catch {}
+
+      const photos = [];
+
+      if (wikiTitle) {
+        try {
+          const res = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(wikiTitle)}`);
+          if (res.ok) {
+            const data = await res.json();
+            const orig = data?.originalimage;
+            const thumb = data?.thumbnail;
+            let url = orig?.source || thumb?.source;
+            if (!preferOriginal && thumb?.source && orig?.width && orig.width > 1200) {
+              url = thumb.source.replace(/\/\d+px-/, '/960px-');
+            }
+            if (url) {
+              photos.push({ url, backup: orig?.source || thumb?.source, credit: 'Wikimedia Commons' });
+            }
+          }
+        } catch {}
+      }
+
+      if (scientificName) {
+        try {
+          const iRes = await fetch(`https://api.inaturalist.org/v1/taxa?q=${encodeURIComponent(scientificName)}&rank=species&per_page=1`);
+          if (iRes.ok) {
+            const iData = await iRes.json();
+            const p = iData?.results?.[0]?.default_photo;
+            const med = p?.medium_url;
+            const hi = p?.original_url || (med ? med.replace('/medium.', '/large.') : null) || med;
+            if (hi) {
+              photos.push({ url: hi, backup: med || hi, credit: 'iNaturalist Ciencia Ciudadana' });
+            }
+          }
+        } catch {}
+      }
+
+      if (photos.length > 0) {
+        try { sessionStorage.setItem(cacheKey, JSON.stringify(photos)); } catch {}
+      }
+      return photos;
+    }
+
+    function mountImageWithSkeleton(imgEl, common, wiki, scientific, accent, highRes = false) {
+      const frame = imgEl.parentElement;
+      const fallback = createEditorialFallbackSvg(common, scientific, accent);
+
+      const reveal = () => {
+        if (frame) frame.classList.remove('photo-skeleton');
+        imgEl.classList.remove('opacity-0');
+        imgEl.classList.add('opacity-100');
+      };
+
+      fetchSpeciesGallery(wiki, scientific, highRes).then((gallery) => {
+        if (!gallery || gallery.length === 0) {
+          imgEl.onload = reveal;
+          imgEl.src = fallback;
+          return;
+        }
+        const primary = gallery[0];
+        imgEl.onload = reveal;
+        imgEl.onerror = () => {
+          if (primary.backup && imgEl.src !== primary.backup) {
+            imgEl.src = primary.backup;
+          } else if (gallery[1] && imgEl.src !== gallery[1].url) {
+            imgEl.src = gallery[1].url;
+          } else {
+            imgEl.onerror = null;
+            imgEl.src = fallback;
+            reveal();
+          }
+        };
+        imgEl.src = primary.url;
+      });
+    }
+
+    document.querySelectorAll('img[data-feline-photo]').forEach((img) => {
+      mountImageWithSkeleton(
+        img,
+        img.dataset.felinePhoto,
+        img.dataset.wiki,
+        img.dataset.scientific,
+        img.dataset.accent || '#f59e0b',
+        img.dataset.highres === 'true'
+      );
+    });
+
+    const WILD_FACTS = [
+      {
+        category: 'Bioacústica Evolucionada',
+        title: '¿Por qué el guepardo no puede rugir como un león?',
+        body: 'A diferencia del género Panthera, cuyo aparato hioideo posee un ligamento elástico y cuerdas vocales gruesas, el guepardo tiene un hueso hioides totalmente osificado. Esto le impide rugir, pero le permite ronronear de forma continua al inhalar y exhalar.',
+        metricLabel: 'Frecuencia acústica de ronroneo',
+        metricVal: '25 – 30 Hz',
+        metricPct: '78%',
+        ref: 'Especie de referencia: Acinonyx jubatus · Sabana abierta'
+      },
+      {
+        category: 'Biomecánica Mandibular',
+        title: 'La mordida perforadora del jaguar en los ríos neotropicales',
+        body: 'Mientras otros grandes felinos asfixian a sus presas por la tráquea, el jaguar (Panthera onca) aplica hasta 1,500 PSI directamente sobre los huesos temporales del cráneo o perfora caparazones óseos de tortugas fluviales y caimanes.',
+        metricLabel: 'Presión mandibular máxima',
+        metricVal: '1,500 PSI',
+        metricPct: '100%',
+        ref: 'Especie de referencia: Panthera onca · Humedales del Pantanal'
+      },
+      {
+        category: 'Óptica Nocturna',
+        title: 'Un espejo biológico detrás de la retina llamado tapetum lucidum',
+        body: 'Compuesto por cristales reflectantes de riboflavina y zinc, el tapetum lucidum rebota los fotones no absorbidos de nuevo hacia los bastones retinianos, permitiendo a los felinos cazar con apenas una sexta parte de la luz que necesita el ser humano.',
+        metricLabel: 'Amplificación lumínica escotópica',
+        metricVal: '600% vs. humano',
+        metricPct: '90%',
+        ref: 'Adaptación transversal · Familia Felidae'
+      },
+      {
+        category: 'Fisiología de Altitud',
+        title: 'La cola térmica y el salto abismal del leopardo de las nieves',
+        body: 'Su cola alcanza casi el 90% de la longitud de su propio cuerpo: funciona como timón aerodinámico en saltos de hasta 15 metros sobre cañones rocosos y como bufanda aislante sobre el hocico durante ventiscas himalayas.',
+        metricLabel: 'Alcance máximo de salto horizontal',
+        metricVal: '15 metros',
+        metricPct: '94%',
+        ref: 'Especie de referencia: Panthera uncia · Asia Central'
+      },
+      {
+        category: 'Anatomía Dérmica',
+        title: 'Las rayas del tigre están grabadas incluso en su piel',
+        body: 'El patrón disruptivo de Panthera tigris no reside solo en el pelaje: los folículos melanocíticos pigmentan directamente la epidermis, haciendo que cada individuo conserve un mapa dérmico tan único como una huella dactilar.',
+        metricLabel: 'Singularidad de patrón individual',
+        metricVal: '100% irrepetible',
+        metricPct: '100%',
+        ref: 'Especie de referencia: Panthera tigris · Bosques de Asia'
+      },
+      {
+        category: 'Criobiología de Estepa',
+        title: 'El gato de Pallas posee pupilas circulares y récord de densidad capilar',
+        body: 'Para sobrevivir a -50 °C en las estepas mongolas, Otocolobus manul desarrolla hasta 9,000 pelos por centímetro cuadrado en su vientre para acechar tumbado sobre nieve congelada sin perder calor corporal.',
+        metricLabel: 'Densidad folicular invernal',
+        metricVal: '9,000 pelos/cm²',
+        metricPct: '96%',
+        ref: 'Especie de referencia: Otocolobus manul · Estepa centroasiática'
+      }
+    ];
+
+    let factIdx = 0;
+    document.getElementById('next-fact-btn').addEventListener('click', () => {
+      factIdx = (factIdx + 1) % WILD_FACTS.length;
+      const f = WILD_FACTS[factIdx];
+      document.getElementById('fact-category').textContent = f.category;
+      document.getElementById('fact-index').textContent = `0${factIdx + 1} / 0${WILD_FACTS.length}`;
+      document.getElementById('fact-title').textContent = f.title;
+      document.getElementById('fact-body').textContent = f.body;
+      document.getElementById('fact-metric-label').textContent = f.metricLabel;
+      document.getElementById('fact-metric-val').textContent = f.metricVal;
+      document.getElementById('fact-metric-bar').style.width = f.metricPct;
+      document.getElementById('fact-species-ref').textContent = f.ref;
+    });
+
+    const CHRONICLES = [
+      {
+        day: 'Lunes',
+        tag: 'Lunes de Alta Montaña',
+        title: 'El Fantasma de las Cornisas del Karakórum',
+        species: 'Leopardo de las Nieves (Panthera uncia)',
+        wiki: 'Snow_leopard',
+        sci: 'Panthera uncia',
+        habitat: 'Cordillera Alpina · 5,500 m',
+        text: 'Entre riscos verticales donde el oxígeno cae a la mitad, Panthera uncia emplea almohadillas recubiertas de pelo denso que distribuyen su peso sobre la nieve virgen como raquetas naturales.',
+        barLabel: 'Techo altitudinal registrado',
+        barVal: '5,500 m s. n. m.',
+        barPct: '95%',
+        query: 'Leopardo+de+las+Nieves'
+      },
+      {
+        day: 'Martes',
+        tag: 'Martes de Ríos y Manglares',
+        title: 'Soberanos Anfibios del Pantanal Sudamericano',
+        species: 'Jaguar (Panthera onca)',
+        wiki: 'Jaguar',
+        sci: 'Panthera onca',
+        habitat: 'Humedal Neotropical',
+        text: 'Lejos de evitar el agua, los jaguares del Pantanal patrullan riberas y se sumergen sigilosamente para interceptar caimanes yacaré con una precisión craneal fulminante.',
+        barLabel: 'Potencia mandibular relativa',
+        barVal: '1,500 PSI',
+        barPct: '100%',
+        query: 'Jaguar'
+      },
+      {
+        day: 'Miércoles',
+        tag: 'Miércoles de Cazadores Nocturnos',
+        title: 'Emboscadas Bajo el Dosel Monzónico',
+        species: 'Tigre de Bengala (Panthera tigris)',
+        wiki: 'Bengal_tiger',
+        sci: 'Panthera tigris',
+        habitat: 'Bosque Monzónico & Sunderbans',
+        text: 'Sus manchas blancas auriculares llamadas ocelos funcionan como señales visuales de seguimiento para las crías en la espesura nocturna y disuaden ataques por la espalda.',
+        barLabel: 'Masa muscular adulta',
+        barVal: 'Hasta 260 kg',
+        barPct: '96%',
+        query: 'Tigre+de+Bengala'
+      },
+      {
+        day: 'Jueves',
+        tag: 'Jueves de Velocistas de Sabana',
+        title: 'Cinemática Pura Sobre las Llanuras del Serengueti',
+        species: 'Guepardo (Acinonyx jubatus)',
+        wiki: 'Cheetah',
+        sci: 'Acinonyx jubatus',
+        habitat: 'Sabana Abierta Africana',
+        text: 'Durante una persecución a máxima velocidad, el guepardo pasa más de la mitad del tiempo suspendido completamente en el aire gracias a dos fases de vuelo por cada zancada.',
+        barLabel: 'Velocidad máxima verificada',
+        barVal: '115 km/h',
+        barPct: '100%',
+        query: 'Guepardo'
+      },
+      {
+        day: 'Viernes',
+        tag: 'Viernes de Monte Mediterráneo',
+        title: 'De la Extinción Inminente al Renacer Ibérico',
+        species: 'Lince Ibérico (Lynx pardinus)',
+        wiki: 'Iberian_lynx',
+        sci: 'Lynx pardinus',
+        habitat: 'Dehesa y Matorral Mediterráneo',
+        text: 'La reconexión de corredores ecológicos en Sierra Morena, Montes de Toledo y Doñana permitió reclasificar a Lynx pardinus de En Peligro a Vulnerable en 2024.',
+        barLabel: 'Población silvestre actual',
+        barVal: '+2,000 individuos',
+        barPct: '84%',
+        query: 'Lince'
+      },
+      {
+        day: 'Sábado',
+        tag: 'Sábado de Estepas Gélidas',
+        title: 'Camuflaje Pétreo en las Tierras Altas de Mongolia',
+        species: 'Gato de Pallas (Otocolobus manul)',
+        wiki: "Pallas's_cat",
+        sci: 'Otocolobus manul',
+        habitat: 'Estepa Rocosa Continental',
+        text: 'Sus orejas redondeadas de inserción baja le permiten espiar sobre rocas bajas sin alterar la silueta del horizonte frente a águilas reales y presas.',
+        barLabel: 'Resistencia térmica invernal',
+        barVal: '-50 °C',
+        barPct: '92%',
+        query: 'Pallas'
+      },
+      {
+        day: 'Domingo',
+        tag: 'Domingo de Américas Silvestres',
+        title: 'El Felino de las Mil Cordilleras: De Yukón a Patagonia',
+        species: 'Puma (Puma concolor)',
+        wiki: 'Cougar',
+        sci: 'Puma concolor',
+        habitat: ' Rango Panamericano',
+        text: 'Ningún otro mamífero terrestre silvestre del hemisferio occidental abarca tantos ecosistemas como el puma: desde bosques boreales canadienses hasta los fiordos magallánicos.',
+        barLabel: 'Salto vertical desde reposo',
+        barVal: '5.5 metros',
+        barPct: '88%',
+        query: 'Puma'
+      }
+    ];
+
+    const chronicleTabs = document.getElementById('chronicle-tabs');
+    const chroniclePhoto = document.getElementById('chronicle-photo');
+    let activeChronicle = 0;
+
+    function selectChronicle(idx) {
+      activeChronicle = idx;
+      const c = CHRONICLES[idx];
+
+      chronicleTabs.innerHTML = CHRONICLES.map((item, i) => `
+        <button
+          type="button"
+          data-chronicle="${i}"
+          class="p-3 rounded-2xl border text-left transition-all ${
+            i === idx
+              ? 'bg-[#f59e0b] text-[#0b110e] border-[#f59e0b] shadow-lg'
+              : 'bg-[#141e18] text-stone-300 border-white/10 hover:border-[#f59e0b]/40'
+          }"
+        >
+          <span class="block text-[10px] font-extrabold uppercase tracking-widest ${i === idx ? 'text-[#0b110e]/80' : 'text-[#f59e0b]'}">${item.day}</span>
+          <span class="block text-xs font-bold mt-0.5 line-clamp-1">${item.tag.replace(item.day + ' de ', '')}</span>
+        </button>
+      `).join('');
+
+      document.getElementById('chronicle-habitat').textContent = c.habitat;
+      document.getElementById('chronicle-day-badge').textContent = c.tag;
+      document.getElementById('chronicle-species').textContent = c.species;
+      document.getElementById('chronicle-title').textContent = c.title;
+      document.getElementById('chronicle-text').textContent = c.text;
+      document.getElementById('chronicle-bar-label').textContent = c.barLabel;
+      document.getElementById('chronicle-bar-val').textContent = c.barVal;
+      document.getElementById('chronicle-bar-fill').style.width = c.barPct;
+      document.getElementById('chronicle-link').href = `catalogo.html?q=${c.query}`;
+
+      chroniclePhoto.classList.remove('opacity-100');
+      chroniclePhoto.classList.add('opacity-0');
+      chroniclePhoto.parentElement.classList.add('photo-skeleton');
+      chroniclePhoto.alt = `Fotografía de ${c.species}`;
+      mountImageWithSkeleton(chroniclePhoto, c.species, c.wiki, c.sci, '#f59e0b', false);
+
+      chronicleTabs.querySelectorAll('[data-chronicle]').forEach((btn) => {
+        btn.addEventListener('click', () => selectChronicle(Number(btn.dataset.chronicle)));
+      });
+    }
+
+    selectChronicle(0);
+
+    const DOSSIER_SPECIES = {
+      'tigre-bengala': {
+        common: 'Tigre de Bengala',
+        sci: 'Panthera tigris',
+        wiki: 'Bengal_tiger',
+        iucn: 'En peligro (EN)',
+        iucnClass: 'bg-[#ea580c] text-white',
+        speedTxt: '65 km/h',
+        speedPct: '57%',
+        biteTxt: '1,050 PSI',
+        bitePct: '70%',
+        weightTxt: '180 – 260 kg',
+        weightPct: '100%',
+        habitat: 'Selvas monzónicas, praderas aluviales y manglares de Sunderbans (Asia meridional)',
+        diet: 'Ciervos chital y sambar, gaures, jabalíes y búfalos acuáticos',
+        desc: 'Superdepredador solitario dotado de extraordinaria potencia en el tren anterior y gran capacidad natatoria para cruzar estuarios.'
+      },
+      'leopardo-nieves': {
+        common: 'Leopardo de las Nieves',
+        sci: 'Panthera uncia',
+        wiki: 'Snow_leopard',
+        iucn: 'Vulnerable (VU)',
+        iucnClass: 'bg-[#f59e0b] text-[#0b110e]',
+        speedTxt: '64 km/h',
+        speedPct: '56%',
+        biteTxt: '500 PSI',
+        bitePct: '35%',
+        weightTxt: '32 – 55 kg',
+        weightPct: '22%',
+        habitat: 'Estepas alpinas y crestas rocosas de Asia Central entre 3,000 y 5,500 m s. n. m.',
+        diet: 'Carnero azul del Himalaya (bharal), íbices siberianos y marmotas',
+        desc: 'Especialista del criobioma montañoso con pelaje gris humo moteado que lo vuelve invisible entre líquenes y nieve.'
+      },
+      'jaguar': {
+        common: 'Jaguar',
+        sci: 'Panthera onca',
+        wiki: 'Jaguar',
+        iucn: 'Vulnerable / NT Regional',
+        iucnClass: 'bg-[#f59e0b] text-[#0b110e]',
+        speedTxt: '80 km/h',
+        speedPct: '70%',
+        biteTxt: '1,500 PSI',
+        bitePct: '100%',
+        weightTxt: '65 – 120 kg',
+        weightPct: '48%',
+        habitat: 'Bosques húmedos neotropicales, cuencas amazónicas y humedales del Pantanal',
+        diet: 'Capibaras, caimanes, pecaríes y tortugas de río',
+        desc: 'Tercer felino más corpulento del mundo y ápice indiscutido de las Américas, célebre por sus rosetas con puntos internos.'
+      },
+      'guepardo': {
+        common: 'Guepardo',
+        sci: 'Acinonyx jubatus',
+        wiki: 'Cheetah',
+        iucn: 'Vulnerable (VU)',
+        iucnClass: 'bg-[#f59e0b] text-[#0b110e]',
+        speedTxt: '115 km/h',
+        speedPct: '100%',
+        biteTxt: '475 PSI',
+        bitePct: '32%',
+        weightTxt: '35 – 65 kg',
+        weightPct: '25%',
+        habitat: 'Sabanas abiertas y llanuras semiáridas de África subsahariana y núcleo relicto en Irán',
+        diet: 'Gacelas de Thomson, impalas, crías de antílope y liebres',
+        desc: 'depredador diurno aerodinámico con lagrimales negros que absorben el resplandor solar y pulmones de alta capacidad.'
+      },
+      'lince-iberico': {
+        common: 'Lince Ibérico',
+        sci: 'Lynx pardinus',
+        wiki: 'Iberian_lynx',
+        iucn: 'Vulnerable (VU · 2024)',
+        iucnClass: 'bg-[#10b981] text-[#0b110e]',
+        speedTxt: '70 km/h',
+        speedPct: '61%',
+        biteTxt: '320 PSI',
+        bitePct: '22%',
+        weightTxt: '9 – 14 kg',
+        weightPct: '8%',
+        habitat: 'Monte y matorral mediterráneo de España y Portugal',
+        diet: 'Especialista estricto en conejo europeo (Oryctolagus cuniculus)',
+        desc: 'Ejemplo mundial de restauración biológica gracias a la cría ex situ, reintroducción y restauración de hábitat.'
+      }
+    };
+
+    const dossierModal = document.getElementById('dossier-modal');
+    const dossierMainImg = document.getElementById('dossier-main-img');
+    const dossierThumbs = document.getElementById('dossier-thumbs');
+
+    async function openDossier(key) {
+      const sp = DOSSIER_SPECIES[key];
+      if (!sp) return;
+
+      document.getElementById('dossier-title').textContent = sp.common;
+      document.getElementById('dossier-sci').textContent = sp.sci;
+      document.getElementById('dossier-desc').textContent = sp.desc;
+      document.getElementById('dossier-habitat').textContent = sp.habitat;
+      document.getElementById('dossier-diet').textContent = sp.diet;
+      document.getElementById('dossier-speed-txt').textContent = sp.speedTxt;
+      document.getElementById('dossier-speed-bar').style.width = sp.speedPct;
+      document.getElementById('dossier-bite-txt').textContent = sp.biteTxt;
+      document.getElementById('dossier-bite-bar').style.width = sp.bitePct;
+      document.getElementById('dossier-weight-txt').textContent = sp.weightTxt;
+      document.getElementById('dossier-weight-bar').style.width = sp.weightPct;
+      document.getElementById('dossier-cat-link').href = `catalogo.html?q=${encodeURIComponent(sp.common)}`;
+
+      const iucnEl = document.getElementById('dossier-iucn');
+      iucnEl.textContent = `UICN: ${sp.iucn}`;
+      iucnEl.className = `inline-block px-2.5 py-0.5 rounded-full text-[11px] font-extrabold uppercase mb-1.5 ${sp.iucnClass}`;
+
+      dossierMainImg.classList.remove('opacity-100');
+      dossierMainImg.classList.add('opacity-0');
+      dossierMainImg.parentElement.classList.add('photo-skeleton');
+      dossierThumbs.innerHTML = '<span class="text-xs text-stone-400">Cargando galería naturalista...</span>';
+      dossierModal.classList.remove('hidden');
+
+      const gallery = await fetchSpeciesGallery(sp.wiki, sp.sci, true);
+      const fallback = createEditorialFallbackSvg(sp.common, sp.sci, '#f59e0b');
+      const items = gallery.length > 0 ? gallery : [{ url: fallback, credit: 'Ilustración Vectorial Editorial' }];
+
+      function setGalleryIndex(i) {
+        const chosen = items[i];
+        dossierMainImg.onload = () => {
+          dossierMainImg.parentElement.classList.remove('photo-skeleton');
+          dossierMainImg.classList.remove('opacity-0');
+          dossierMainImg.classList.add('opacity-100');
+        };
+        dossierMainImg.onerror = () => {
+          dossierMainImg.onerror = null;
+          dossierMainImg.src = fallback;
+          dossierMainImg.parentElement.classList.remove('photo-skeleton');
+          dossierMainImg.classList.remove('opacity-0');
+          dossierMainImg.classList.add('opacity-100');
+        };
+        dossierMainImg.src = chosen.url;
+        dossierMainImg.alt = `${sp.common} - ${chosen.credit}`;
+        document.getElementById('dossier-photo-source').textContent = `Fuente: ${chosen.credit}`;
+      }
+
+      setGalleryIndex(0);
+
+      dossierThumbs.innerHTML = items.map((g, idx) => `
+        <button
+          type="button"
+          data-gal-idx="${idx}"
+          class="px-3 py-1.5 rounded-lg border text-xs font-bold transition-colors ${
+            idx === 0 ? 'bg-[#f59e0b] text-[#0b110e] border-[#f59e0b]' : 'bg-[#141e18] text-stone-300 border-white/10 hover:border-[#f59e0b]/50'
+          }"
+        >
+          Foto ${idx + 1} · ${g.credit.split(' ')[0]}
+        </button>
+      `).join('');
+
+      dossierThumbs.querySelectorAll('[data-gal-idx]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.galIdx);
+          setGalleryIndex(idx);
+          dossierThumbs.querySelectorAll('[data-gal-idx]').forEach((b, j) => {
+            b.className = `px-3 py-1.5 rounded-lg border text-xs font-bold transition-colors ${
+              j === idx ? 'bg-[#f59e0b] text-[#0b110e] border-[#f59e0b]' : 'bg-[#141e18] text-stone-300 border-white/10 hover:border-[#f59e0b]/50'
+            }`;
+          });
+        });
+      });
+    }
+
+    document.querySelectorAll('[data-open-dossier]').forEach((card) => {
+      card.addEventListener('click', () => openDossier(card.dataset.openDossier));
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openDossier(card.dataset.openDossier);
+        }
+      });
+    });
+
+    document.getElementById('close-dossier-btn').addEventListener('click', () => {
+      dossierModal.classList.add('hidden');
+    });
+
+    dossierModal.addEventListener('click', (e) => {
+      if (e.target === dossierModal) dossierModal.classList.add('hidden');
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal-item').forEach((el) => observer.observe(el));
+
+    requestAnimationFrame(() => {
+      setTimeout(() => {
+        document.querySelectorAll('.bio-bar').forEach((bar) => {
+          bar.style.width = bar.dataset.width;
+        });
+      }, 200);
+    });
+  </script>
+</body>
+</html>
